@@ -105,13 +105,6 @@ Restore:
 Configure the boot system command and save the configuration.
 
 
-**Router privilege levels:**
-Cisco IOS provides 16 privilege levels (0–15).
-1. Level 0: Provides minimum access to basic commands.
-2. Level 1: Provides normal user EXEC mode for basic monitoring.
-3. Level 15: Provides full administrative access to configure and manage the router.
-Levels 2–14 can be customized according to user roles.
-
 **Telnet Configuration:**
 ```
 Router(config)# line vty 0 4 (Configure the VTY lines)
@@ -155,12 +148,61 @@ privilege exec level (set a router's privilege level)
 privilege level X (change the privilege level of a Cisco router user)
 
 copy tftp running-config (command to restore configuration from a TFTP server)
-copy flash tftp (backup IOS to TFTP)
+copy flash: tftp: (backup IOS to TFTP)
 
 service password-encryption (To encrypt all passwords in the running configuration)
 enable secret (setting an encrypted privileged EXEC mode password)
 
 copy running-config startup-config (Saves config permanently)
+
+
+# M1
+
+**Fixed time password based authentication:**
+limits login attempts and automatically terminates inactive sessions after a fixed time
+
+Backup procedure: Router# copy flash: tftp:
+1. Check the available files in flash memory.
+2. Identify the correct IOS image filename.
+3. Connect to the TFTP server.
+4. Execute the backup command.
+5. Enter the server IP address and destination filename.
+
+Restore procedure: Router# copy tftp: flash:
+1. Ensure the TFTP server contains the required IOS image.
+2. Check the available space in router flash memory.
+3. Execute the restore command.
+4. Enter the TFTP server IP address and source filename.
+5. Verify that the image has been copied successfully.
+
+
+**Router privilege levels:**
+Cisco IOS provides 16 privilege levels (0–15).
+1. Level 0: Provides minimum access to basic commands such as logout and enable.
+2. Level 1: Provides normal user EXEC mode for basic monitoring commands such as ping and show version.
+3. Level 15: Provides full administrative access to configure and manage the router.
+Levels 2–14 can be customized according to user roles.
+```
+Router(config)# username SupportTech privilege 5 secret Support@123
+Router(config)# username SeniorAdmin privilege 15 secret Admin@123
+Router# show privilege
+```
+
+NTP operates over UDP port 123
+Configuration:
+```
+Router(config)# ntp server 192.168.10.100 (Configure the NTP server)
+Router(config)# access-list 10 permit 192.168.10.100 (Restrict NTP access using an ACL)
+Router(config)# ntp access-group peer 10 
+Router# show ntp status (Verify NTP synchronization)
+Router# show ntp associations
+```
+
+
+
+
+
+
 
 
 
