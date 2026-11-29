@@ -123,18 +123,6 @@ Router(config-line)# transport input telnet (Allow Telnet access)
   - Skipping startup-config boots the router with a blank/default configuration and no enabled secret or login passwords blocking you, while leaving the saved configuration safely untouched in NVRAM. After changing confreg 0x2142, you enter reset in ROMMON to reboot into setup mode
 - Reset Password: Load the original configuration into RAM, configure a new password, restore the register to 0x2102 and save the configuration.
 
-**Practical**
-While Booting press Ctrl+c (To enter in rommon mode)
-```
-rommon> confreg 0x2142 (To configure a Cisco router to bypass the startup configuration during its next boot)
-rommon> reset (To reboots the Cisco device directly from the ROM Monitor (ROMMON) mode.)
-copy startup-config running-config
-enable password abc
-wr
-conf t
-(config)#config-register 0x2102 (To boot securely which was not possible after doing confreg 0x2142, and prevent no authentication from next time onwards)
-```
-
 ## Commands
 show cdp neighbors (To display CDP information on a cisco router)
 cdp run (Enables CDP)
@@ -198,9 +186,20 @@ Router# show ntp status (Verify NTP synchronization)
 Router# show ntp associations
 ```
 
+**Password Recovery:**
+While Booting press Ctrl+c (To enter in rommon mode)
+```
+rommon> confreg 0x2142 (To configure a Cisco router to bypass the startup configuration during its next boot)
+rommon> reset (To reboots the Cisco device directly from the ROM Monitor (ROMMON) mode.)
+copy startup-config running-config
+enable password abc
+wr
+conf t
+(config)#config-register 0x2102 (To boot securely which was not possible after doing confreg 0x2142, and prevent no authentication from next time onwards)
+```
 
 
-
+M1 till 10
 
 
 
