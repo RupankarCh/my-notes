@@ -1,5 +1,3 @@
-# Passive Interface
-Disable routing updates.
 
 # RSPAN (Remote Switched Port Analyzer) 
 A Cisco networking technology that allows to monitor network traffic from remote switches. It copies traffic from a source switch and sends it to a monitoring device through an RSPAN VLAN.
@@ -146,6 +144,10 @@ copy running-config startup-config (Saves config permanently)
 
 # M1
 
+**Passive Interface**
+Disable routing updates by preventing routing protocol control packets from being sent through a selected interface.
+
+
 **Fixed time password based authentication:**
 limits login attempts and automatically terminates inactive sessions after a fixed time
 
@@ -173,6 +175,7 @@ Levels 2–14 can be customized according to user roles.
 ```
 Router(config)# username SupportTech privilege 5 secret Support@123
 Router(config)# username SeniorAdmin privilege 15 secret Admin@123
+Router(config)# privilege exec level 5 show running-config (Assign selected command to level 5)
 Router# show privilege
 ```
 
