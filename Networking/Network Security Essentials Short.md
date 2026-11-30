@@ -63,18 +63,6 @@ Working:
 4. The device combines the network prefix with an interface identifier to generate its IPv6 address.
 5. The device performs Duplicate Address Detection (DAD) to check whether the address is already in use.
 
-# Network Prefix (/24): 
-Represents the **fixed portion of an IP address**. For example, in 192.168.1.0/24, the first 24 bits are the network address, and the remaining 8 bits are available for host devices (IPs from 192.168.1.1 to 192.168.1.254).
-
-# Prefix List (Router Tool): 
-A firewall-like or routing filter rule set used by network administrators. It tells a router: "Allow or deny traffic/routing updates coming from these specific network prefixes.
-
-# Distribute list 
-An **access control tool used in routing protocols** (like OSPF, EIGRP, or BGP) **to filter routing updates**. It functions like a firewall rule for routes, it prevents a router from advertising certain prefixes to its neighbors, or from accepting certain prefixes into its routing table.
-
-# Route map 
-A tool used in enterprise networking (commonly on Cisco platforms) to filter and manipulate traffic or routing information. **Think of it as a smart, programmable script (similar to an if/then/else statement) that combines Access Control Lists (ACLs) and actions.**
-
 # Dynamic ARP Inspection (DAI) 
 A Layer 2 security feature that prevents ARP spoofing (ARP poisoning) by intercepting, logging, and validating all ARP packets on a network.
 
@@ -202,9 +190,55 @@ conf t
 ```
 
 
-M1 till 10
+# M2
+AAA is a network security framework 
+<img width="574" height="410" alt="image" src="https://github.com/user-attachments/assets/24a71579-9246-41a0-b92c-e86b3c39b60c" />
+
+**Route map**
+A tool used in enterprise networking (commonly on Cisco platforms) to filter and manipulate traffic or routing information. **Think of it as a smart, programmable script (similar to an if/then/else statement) that combines Access Control Lists (ACLs) and actions.**
+Working of Route Maps:
+- **Match condition**: Identifies specific traffic or routes using ACLs, Prefix Lists, next-hop addresses or interface information.
+- **Set action**: Defines what action should be taken when traffic matches the condition.
+- **Traffic control**: Can redirect selected traffic through a particular next-hop router.
+- **Flexible routing**: Different types of traffic can follow different paths.
+- **Sequential evaluation**: Route Map entries are checked according to their sequence numbers.
 
 
+# Distribute list 
+An **access control tool used in routing protocols** (like OSPF, EIGRP, or BGP) **to filter routing updates**. It functions like a firewall rule for routes, it prevents a router from advertising certain prefixes to its neighbors, or from accepting certain prefixes into its routing table.
+
+<img width="567" height="496" alt="image" src="https://github.com/user-attachments/assets/ebbd70b9-69a2-485f-8a55-6564098d999c" />
+
+**Network Prefix (/24):** 
+Represents the **fixed portion of an IP address**. For example, in 192.168.1.0/24, the first 24 bits are the network address, and the remaining 8 bits are available for host devices (IPs from 192.168.1.1 to 192.168.1.254).
+
+**Prefix List (Router Tool):** 
+A firewall-like or routing filter rule set used by network administrators. It tells a router: "Allow or deny traffic/routing updates coming from these specific network prefixes.
+Advantages of Prefix Lists:
+- Specifically designed for routing prefix filtering.
+- Can match exact subnet mask lengths or ranges.
+- Uses ge and le operators for flexible matching.
+- Efficient for large routing tables.
+- Uses sequence numbers for easier modification.
+
+ACL performs Packet filtering and route filtering.
+Prefix List performs route filtering only.
+
+Effectiveness of Packet Filtering:
+- Blocks unwanted network traffic.
+- Restricts access to sensitive resources.
+- Controls communication between network segments.
+- Reduces unnecessary traffic
+- Helps enforce organizational security policies.
+
+
+Importance of route filtering:
+- Prevents route leakage: Stops private or sensitive internal network prefixes from being advertised to external networks.
+- Controls route redistribution: Ensures that only authorized routes are exchanged between different routing protocols, such as RIP and EIGRP.
+- Prevents routing loops: Reduces the risk of incorrect routing information creating routing loops.
+- Improves network security: Prevents unwanted routing updates from being accepted or advertised.
+- Reduces routing table size: Removes unnecessary routes and helps improve routing management.
+- Maintains network stability: Ensures that routers receive only the required routing information.
 
 
 
