@@ -240,6 +240,14 @@ Importance of route filtering:
 - Reduces routing table size: Removes unnecessary routes and helps improve routing management.
 - Maintains network stability: Ensures that routers receive only the required routing information.
 
+# M3
+
+**limitations of NAT:**
+- Breaks end-to-end connectivity: difficult for external devices to contact an internal device directly
+- Inbound connection problems
+- Port forwarding required
+- Application compatibility
+- Protocol compatibility: IPsec, can face difficulties when NAT modifies packet information
 
 
 
