@@ -281,3 +281,21 @@ Importance of route filtering:
 
 
 # M4
+
+**Dual-stack deployment**
+- Enable both protocols.
+- Configure IP addressing
+- Configure firewall policies: Create separate IPv4 ACLs and IPv6 traffic-filter rules.
+- Protect IPv6 infrastructure: Enable RA Guard and DHCPv6 Guard to prevent unauthorized Router Advertisements and DHCPv6 servers.
+- Implement encryption and monitoring: Use IPsec for secure communication and monitor both IPv4 and IPv6 traffic for suspicious activities.
+
+
+
+
+
+
+
+
+
+
+
