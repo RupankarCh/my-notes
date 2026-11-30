@@ -289,13 +289,43 @@ Importance of route filtering:
 - Protect IPv6 infrastructure: Enable RA Guard and DHCPv6 Guard to prevent unauthorized Router Advertisements and DHCPv6 servers.
 - Implement encryption and monitoring: Use IPsec for secure communication and monitor both IPv4 and IPv6 traffic for suspicious activities.
 
+<img width="576" height="536" alt="image" src="https://github.com/user-attachments/assets/87c1837e-dc84-4991-af45-c21045b3d539" />
+
+**Frame Relay**
+- Frame Relay is a Layer 2 packet-switched WAN technology.
+- It uses virtual circuits to connect different branch offices.
+- DLCI (Data Link Connection Identifier) identifies a virtual circuit.
+- LMI (Local Management Interface) monitors the status of virtual circuits.
+- CIR (Committed Information Rate) defines the minimum bandwidth guaranteed by the service provider.
+
+**VPN Tunnelling**
+- VPN stands for Virtual Private Network.
+- It creates a virtual tunnel between remote networks or users.
+- It encapsulates network traffic for transmission across public networks.
+- IPsec provides encryption, integrity and peer authentication.
+- GRE can carry different network-layer protocols, including multicast traffic, but does not provide encryption by itself.
+
+**NAT64 and DNS64 allow IPv6-only users to communicate with IPv4-only servers.**
+**Attackers may use Protocol 41 or Teredo tunnels to bypass traditional IPv4 firewall inspection.**
+
+Dual threats: organization **operates IPv4 and IPv6 together but does not apply equal security controls** to both protocols.
+threats:
+- Security policy desynchronization: An organization may protect IPv4 traffic with strong firewall rules but leave IPv6 traffic unmonitored.
+- Rogue Router Advertisement attacks: Attackers can send **unauthorized Router Advertisements and change the default gateway of IPv6 devices**.
+- Firewall bypassing: Attackers may **use IPv6 tunnels such as Protocol 41 or Teredo to bypass traditional IPv4 firewall** controls.
+- Data exfiltration: Attackers may use **unmonitored IPv6 connections to transfer confidential information outside the organization**.
+- Unauthorized network access: **Weak IPv6 filtering can allow attackers to access internal resources** without passing through proper security checks.
 
 
 
-
-
-
-
+IPv6 Security components:
+- IPv6 Access Control Lists (ACLs): Filter IPv6 packets and control access to internal network resources.
+- IPsec: Provides **authentication, integrity and encryption** for secure communication.
+- RA Guard: **Prevents unauthorized Router Advertisement packets from reaching user devices**.
+- DHCPv6 Guard: **Blocks unauthorized DHCPv6 servers** from assigning incorrect network configurations.
+- ICMPv6 Filtering: **Controls ICMPv6 traffic while allowing essential functions such as Neighbor Discovery**.
+- Routing Protocol Security: Uses authentication and IPsec protection to prevent unauthorized routing updates.
+- Monitoring and Logging: Tracks IPv6 traffic and helps detect suspicious network activities.
 
 
 
