@@ -249,5 +249,35 @@ Importance of route filtering:
 - Application compatibility
 - Protocol compatibility: IPsec, can face difficulties when NAT modifies packet information
 
+**Policy-Based Routing (PBR):**
+- It forwards selected traffic **according to administrator-defined policies**.
+- It can identify traffic using **source IP addresses and access control lists**.
+- Route maps use match conditions to identify traffic.
+- The set ip next-hop command specifies where matched traffic should be forwarded.
+- It can **override normal routing decisions** when the policy matches.
+
+**Standard Routing:**
+- It normally **forwards packets based on their destination IP addresses**.
+- It uses the **routing table to select the best available route**.
+- It can use protocols such as OSPF, EIGRP and RIP to learn routes.
+- It automatically adapts to routing changes according to the protocol.
+- It is suitable for **general network communication**.
+
+**NAT control parameters:**
+- Inside interface: Identifies the internal network interface using ip nat inside.
+- Outside interface: Identifies the external network interface using ip nat outside.
+- Inside local address: Represents the **private IP address of an internal device**.
+- Inside global address: Represents the **public IP address used for translation**.
+- NAT pool and overload: A pool provides public IP addresses for Dynamic NAT, while overload enables PAT using port numbers.
+
+**PBR control parameters:**
+- Access Control List (ACL): Identifies the traffic that should follow a policy.
+- Match command: Defines the **conditions for selecting traffic**.
+- Set command: Defines the action, such as selecting a specific next-hop IP.
+- Route map: Combines match conditions and set actions.
+- Interface application: The **ip policy route-map** command applies the policy to an interface.
+
+<img width="549" height="521" alt="image" src="https://github.com/user-attachments/assets/a0c6d819-1758-403d-8330-e09f3f0c4d7e" />
 
 
+# M4
