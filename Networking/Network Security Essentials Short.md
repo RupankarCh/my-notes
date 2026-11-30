@@ -204,7 +204,7 @@ Working of Route Maps:
 - **Sequential evaluation**: Route Map entries are checked according to their sequence numbers.
 
 
-# Distribute list 
+**Distribute list:** 
 An **access control tool used in routing protocols** (like OSPF, EIGRP, or BGP) **to filter routing updates**. It functions like a firewall rule for routes, it prevents a router from advertising certain prefixes to its neighbors, or from accepting certain prefixes into its routing table.
 
 <img width="567" height="496" alt="image" src="https://github.com/user-attachments/assets/ebbd70b9-69a2-485f-8a55-6564098d999c" />
