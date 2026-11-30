@@ -22,10 +22,6 @@ A LAN technology in which computers are connected in a logical ring topology. It
 # EtherChannel
 A networking technology that combines multiple physical Ethernet links into one logical connection.
 
-# DHCP Snooping
-**monitor and filter DHCP messages to prevent rogue DHCP servers**. It's an L2 security feature used in networking switches to protect against unauthorized DHCP servers. It divides switch ports into two categories: trusted and untrusted. DHCP server messages received on untrusted ports are blocked.
-It maintains a DHCP snooping binding table containing IP address, MAC address, VLAN and switch port information.
-
 # STP 
 A L2 network protocol to prevent switching loops
 Working:
@@ -34,9 +30,6 @@ Working:
 3. Each non-root switch selects its best path towards the Root Bridge.
 4. STP blocks redundant paths to prevent switching loops.
 5. If an active link fails, STP can activate an alternative path.
-
-# BPDU Guard 
-A Security feature used with STP to protect a network against unauthorized switches and switching loops.
 
 # Secure Neighbor Discovery (SEND) in IPv6
 security extension of IPv6 Neighbor Discovery Protocol(NDP). It protects communication between neighboring IPv6 devices from spoofing and other attacks.
@@ -62,9 +55,6 @@ Working:
 3. The router responds with a Router Advertisement (RA) message containing network prefix information.
 4. The device combines the network prefix with an interface identifier to generate its IPv6 address.
 5. The device performs Duplicate Address Detection (DAD) to check whether the address is already in use.
-
-# Dynamic ARP Inspection (DAI) 
-A Layer 2 security feature that prevents ARP spoofing (ARP poisoning) by intercepting, logging, and validating all ARP packets on a network.
 
 
 
@@ -328,4 +318,53 @@ IPv6 Security components:
 - Monitoring and Logging: Tracks IPv6 traffic and helps detect suspicious network activities.
 
 
+# M5
 
+CHAP (Challenge Handshake Authentication Protocol) is the **security check that proves your router actually knows your ISP password without ever sending the password across the wire.**
+
+**Role of PPPoE in securing WAN access for remote users:**
+- User authentication: CHAP to verify the identity of remote users
+- Secure connection establishment between customer's router and ISP
+- CHAP authentication
+- Session management
+- IP address assignment: assign an IP address to the customer's WAN interface.
+
+**DHCP Snooping**
+**monitor and filter DHCP messages to prevent rogue DHCP servers and DHCP starvation attacks**. It's an L2 security feature used in networking switches to protect against unauthorized DHCP servers. It divides switch ports into two categories: trusted and untrusted. DHCP server messages received on untrusted ports are blocked. It maintains a **DHCP snooping binding table containing IP address, MAC address, VLAN and switch port information**.
+
+Port Security: prevent MAC flooding and unauthorized MAC access.
+
+**BPDU Guard** 
+A Security feature used with STP to protect a network against unauthorized switches and switching loops. It **stops any BPDU message from arriving on a port that should only connect to end devices** (like laptops, printers, or phones).
+
+**L2 Security for endpoint:**
+- VLAN Segmentation
+- Port Security
+- DHCP Snooping
+- Dynamic ARP Inspection (DAI) Layer 2 security feature that Checks ARP packets against trusted MAC-to-IP address bindings to prevent ARP spoofing and poisoning by intercepting, logging, and validating all ARP packets on a network.
+- STP Security: **Root Guard and BPDU Guard** protect the Spanning Tree topology from unauthorized switches and malicious BPDU messages.
+
+Layer-2 encapsulation: Uses WAN protocols such as HDLC, PPP, Frame Relay or Metro Ethernet to encapsulate data.
+
+**SPAN Configuration:** (Assume: Source port: GigabitEthernet 0/5, Destination port: GigabitEthernet 0/20, Monitoring device: IDS or Wireshark laptop)
+1. Switch(config)# monitor session 1 source interface GigabitEthernet 0/5 both (copies both incoming and outgoing traffic from the source port.)
+2. Switch(config)# monitor session 1 destination interface GigabitEthernet 0/20 (sends the copied traffic to the monitoring device)
+3. Connect an IDS appliance or a computer running Wireshark to GigabitEthernet 0/20.
+4. Switch# show monitor session 1 (Verify the configuration)
+
+<img width="574" height="431" alt="image" src="https://github.com/user-attachments/assets/182d488d-142b-490e-8b5e-fd8a2ab6d5ac" />
+
+
+**Root Guard:**
+- Used on downstream switch-to-switch links, usually trunk ports.
+- Prevents an unauthorized downstream switch from becoming the Root Bridge.
+- Allows normal BPDUs but blocks superior BPDUs.
+- Places the affected port into a root-inconsistent state.
+- Automatically recovers when superior BPDUs stop arriving.
+
+**BPDU Guard:**
+- Used on end-user access ports.
+- Protects against unauthorized switches connected to user-facing ports.
+- Shuts down the port if it receives a BPDU.
+- Places the interface into an err-disabled state.
+- Usually requires manual recovery using shutdown and no shutdown, unless automatic recovery is configured.
