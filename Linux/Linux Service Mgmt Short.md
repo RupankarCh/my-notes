@@ -83,3 +83,65 @@ host station1 {
 5. Set the client network configuration to use DHCP
 
    
+
+# M3
+
+**Apache Configuration**
+1. sudo dnf install httpd -y
+2. sudo vi /etc/httpd/conf/httpd.conf (Open the main configuration file)
+Configure Directives: Set important directives:
+- ServerRoot – Specifies the server's main directory.
+- DocumentRoot – Specifies the directory containing website files.
+- Listen – Specifies the port on which Apache listens.
+- ServerName – Specifies the server hostname.
+3. sudo systemctl enable --now httpd
+4. sudo firewall-cmd --permanent --add-service=http
+sudo firewall-cmd --permanent --add-service=https
+sudo firewall-cmd --reload
+5. sudo httpd -t
+sudo systemctl status httpd
+
+**Components required for hosting a secure Apache website:**
+- Apache HTTPD
+- mod_ssl Module: SSL/TLS support in Apache to provide encrypted communication.
+- SSL/TLS Certificate
+- Private Key: used during TLS encryption and must be stored securely on the server.
+- Firewall
+- Authentication: restricts access to selected website pages using user credentials.
+
+**Name-based virtual hosting configuration:**
+1. Create separate directories
+mkdir -p /var/www/html/company1
+mkdir -p /var/www/html/company2
+2. Create website files
+3. Configure virtual hosts
+4. Restart Apache
+
+1. Mail Transfer Agent (MTA):
+- sending and transferring emails between mail servers.
+- uses SMTP (Simple Mail Transfer Protocol).
+- It routes emails towards the recipient's mail server.
+- Examples: Postfix, Sendmail and Exim.
+
+2. Mail Delivery Agent (MDA):
+- It receives emails from the MTA for local delivery.
+- It delivers and stores emails in the recipient's mailbox.
+- It helps organize email messages in the mailbox.
+- Example: Dovecot can provide mail delivery functionality.
+
+3. Mail User Agent (MUA):
+- application used by users to send and receive emails.
+- compose, read, reply to and forward emails.
+- Examples: Microsoft Outlook and Thunderbird.
+- retrieve and read the email using IMAP or POP3
+
+purpose of Sendmail
+- Email Transfer
+- SMTP Support
+- Email Routing
+- Mail Queue Management
+- Email Delivery Support
+
+
+<img width="562" height="501" alt="image" src="https://github.com/user-attachments/assets/05397183-3006-452a-b929-2b2f0c3f41b1" />
+
