@@ -179,4 +179,43 @@ NFS permissions and options:
 - async: server may reply before data is written to the disk
 - no_subtree_check: Disables subtree checking.
 
+SAMBA is an open-source software suite allows Windows and Linux clients to access shared folders hosted on a Linux server, SMB stands for **Server Message Block**, while CIFS stands for **Common Internet File System**.
+purposes of SAMBA
+- file shareing
+- printer sharing
+- user authentication
+- Remote File Management
+- Windows Network Integration: Helps Linux systems integrate with Windows workgroups and Active Directory environments.
+- Network Browsing: Supports network browsing through NetBIOS services.
+- WINS Support: Can provide Windows Internet Name Service (WINS) name resolution.
+- Cross-Platform Support
+- Network Communication: Uses a request-response process between clients and servers.
+- Centralized Management
+Configuration:
+Suppose:
+- SAMBA Server IP: 192.168.1.10
+- Shared Folder: /sambashare
+- Share Name: public
+Server:
+```
+sudo dnf install samba samba-client -y
+sudo mkdir -p /sambashare (Create a Shared Directory)
+sudo vi /etc/samba/smb.conf
+Add the following configuration:
+[public]
+    path = /sambashare
+    browsable = yes
+    writable = yes
+    guest ok = yes
+sudo systemctl enable --now smb
+```
+Client: 
+```
+smbclient //192.168.1.10/public (Connect to the shared folder using on Linux)
+\\192.168.1.10\public (Connect to the shared folder using on Windows)
+```
+
+
+
+
 
