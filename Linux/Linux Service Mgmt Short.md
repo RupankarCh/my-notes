@@ -247,5 +247,27 @@ Operating modes:
 - Enforcing Mode: policies enforced, logs recorded
 - Permissive Mode: policies not enforced, logs recorded, testing and troubleshooting
 - Disabled Mode: policies not enforced, logs not recorded
+```
+sudo restorecon /var/www/html/index.html (Restore the default context of a file)
+sudo restorecon -Rv /var/www/html (Restore contexts recursively for a directory)
+ls -Z /var/www/html (Check)
+getenforce (Check SELinux mode)
+sudo ausearch -m AVC -ts recent (Identify denied actions)
+getsebool -a (Check SELinux Boolean settings)
+```
+<img width="570" height="618" alt="image" src="https://github.com/user-attachments/assets/e70a02b7-bc8b-4486-849e-a314d3cc9fac" />
 
-till 5
+
+
+
+
+
+
+
+
+
+
+
+
+
+
