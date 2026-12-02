@@ -145,3 +145,38 @@ purpose of Sendmail
 
 <img width="562" height="501" alt="image" src="https://github.com/user-attachments/assets/05397183-3006-452a-b929-2b2f0c3f41b1" />
 
+# M4
+
+Configuration NFS:
+Suppose:
+- NFS Server IP: 192.168.1.10
+- NFS Client IP: 192.168.1.20
+- Shared Directory: /shared
+- Client Mount Point: /mnt/nfs
+Server:
+```
+sudo dnf install nfs-utils -y
+sudo mkdir -p /shared (To Create a Shared Directory)
+sudo vi /etc/exports (add the entry "/shared 192.168.1.20(rw,sync,root_squash)")
+sudo exportfs -rav
+sudo systemctl enable --now nfs-server
+```
+Client:
+```
+sudo dnf install nfs-utils -y
+sudo mkdir -p /mnt/nfs (To Create a mount point)
+sudo mount 192.168.1.10:/shared /mnt/nfs (Mount the server's shared directory)
+df -h
+```
+
+
+NFS permissions and options:
+- Read-Only(ro)
+- Read-Write(rw)
+- root_squash: requests made by the root user on the client into an unprivileged user on the server, safe.
+- no_root_squash: client's root user to have root-level access to the exported directory
+- sync: server replies only after data has been written to the disk
+- async: server may reply before data is written to the disk
+- no_subtree_check: Disables subtree checking.
+
+
