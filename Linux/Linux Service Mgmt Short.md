@@ -216,6 +216,36 @@ smbclient //192.168.1.10/public (Connect to the shared folder using on Linux)
 ```
 
 
+# M5
+
+IP tables firewall configuration:
+```
+sudo iptables -L -n -v (Check existing rules)
+sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT (Choose a chain INPUT/OUTPUT/FORWARD and action ACCEPT/DROP/REJECT)
+sudo iptables -A INPUT -j DROP
+sudo iptables -L -n (Verify rules)
+```
+allow web traffic while blocking unauthorized connections
+```
+sudo iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT (Allow established connections)
+sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+sudo iptables -A INPUT -i lo -j ACCEPT (Allow loopback traffic)
+sudo iptables -P INPUT DROP (Block other incoming connections)
+sudo iptables -L -n -v
+```
 
 
+SElinux Controlls how users and processes access files and system resources.
+File Contexts:
+- security label assigned to a file or directory
+Boolean Settings:
+- Booleans are switches that **enable or disable specific SELinux policy features**.
+- They allow administrators to change certain security permissions without modifying the entire policy.
+How They Work Together File contexts **identify the security type of files, control access to files**, Boolean settings **control whether particular actions are permitted, control specific policy permissions** by SELinux policy.
+Operating modes:
+- Enforcing Mode: policies enforced, logs recorded
+- Permissive Mode: policies not enforced, logs recorded, testing and troubleshooting
+- Disabled Mode: policies not enforced, logs not recorded
 
+till 5
