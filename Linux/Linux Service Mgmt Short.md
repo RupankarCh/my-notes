@@ -166,6 +166,9 @@ Client:
 sudo dnf install nfs-utils -y
 sudo mkdir -p /mnt/nfs (To Create a mount point)
 sudo mount 192.168.1.10:/shared /mnt/nfs (Mount the server's shared directory)
+vim /etc/fstab
+192.168.1.10:/shared_data   /mnt/nfs_share   nfs   defaults,_netdev   0 0 (To permanently mount)
+mount -a 
 df -h
 ```
 
