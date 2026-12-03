@@ -261,6 +261,69 @@ getsebool -a (Check SELinux Boolean settings)
 <img width="570" height="618" alt="image" src="https://github.com/user-attachments/assets/e70a02b7-bc8b-4486-849e-a314d3cc9fac" />
 
 
+# Sort
+file system information is stored in Super block
+Procfs  filesystem can be used to change certain kernel parameters at runtime using sysctl command
+quota used to view disk quotas for a user
+Delimiting and synchronization of data exchange is provided by Session layer
+/etc/sysconfig/network  configuration file would you set the hostname
+/etc/resolv.conf DNS client configuration file
+setup Command to configure network in Linux
+BOOTPROTO=none Static
+netstat displays open network connections
+dig  resolves a domain to an IP
+'rndc reload' is used to Transfer zone file
+PTR record is not stored in a forward lookup zone
+Refresh setting tells the secondary DNS when to contact and update from the primary DNS
+Serial setting tells the secondary DNS that the primary DNS has changed
+CNAME  is used to define a domain alias
+Zone is defined in  /etc/named.conf  file of the primary DNS server
+DNS zone files are typically stored in  /var/named
+DHCP uses UDP port  67  for sending data to the server
+DHCP clients and servers on the same subnet communicate via  UDP broadcas
+chkconfig used to start a service from runlevel
+/etc/httpd/conf/httpd.conf Main Apache configuration file
+/var/log/httpd/error_log Apache error log location
+ServerName  Directive to set hostname
+Module cached sized used with mod_proxy, Apache proxy support
+access.log and error.log Apache log files maintained
+Options -Indexes Prevent directory listing
+mod_rewrite  Rewrite URLs
+Purpose of ProxyPass Forward requests
+/etc/httpd/conf.d/vhost.conf Virtual host config file
+SMTP uses 25 TCP port
+SMTP session may not include One HTTP transaction
+/etc/postfix/main.cf Main Postfix configuration file on RHEL 8
+Dovecot IMAP/POP3 server
+/etc/dovecot/conf.d/10-auth.conf file configures user authentication in Dovecot
+143  Default IMAP port
+myorigin  Postfix directive specifies the outgoing email domain
+/etc/dovecot/conf.d/10-ssl.conf Dovecot file specifies SSL certificate and key locations
+openssl req -new -x509 generate a self-signed SSL certificate
+mail_location in Dovecot specify  Format and location of users' mailboxes
+File access protocols operate in Application layer of the OSI model
+mount -F nfs linux:/sf /opt/sf  mounts the directory /sf from server linux on local mount point /opt/sf
+/etc/exports  defines shared directories and permissions for an NFS
+server
+NFS servers Are stateless
+CIFS runs over  TCP/IP
+CIFS is statefull, authentication is done by kerberos and ntlm
+testparm /etc/smb.conf  tests the syntax of the default Samba configuration file
+Mangle table is used to alter IP headers in iptables
+NAT is used for masquerading
+POSTROUTING chain is used for NAT masquerading
+/etc/init.d/iptables save, service iptables save to save iptables rules
+getsebool -l | grep httpd View all httpd Booleans
+Temporarily disable SELinux setenforce 0, echo 0 > /selinux/enforce
+List active zones --get-active-zones
+Remove SSH service  --remove-service=ssh --permanent
+Display detailed public zone info  --list-al
+Block Size: A /26 prefix leaves $32 - 26 = 6$ host bits. That gives a block size of $2^6 = 64$ addresses per subnet (subnet mask 255.255.255.192).
+NFS lacks client/server support, Windows Active Directory/NTFS permission
+Samba integrates directly with Windows workgroups and Active Directory domains
+SMB/CIFS(Common Internet File System) bridging file, authentication, and print sharing seamlessly between Windows and Linux/UNIX hosts.
+sync: server replies only after data has been written to the disk
+async: server may reply before data is written to the disk
 
 
 
