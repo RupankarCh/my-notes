@@ -368,3 +368,20 @@ Layer-2 encapsulation: Uses WAN protocols such as HDLC, PPP, Frame Relay or Metr
 - Shuts down the port if it receives a BPDU.
 - Places the interface into an err-disabled state.
 - Usually requires manual recovery using shutdown and no shutdown, unless automatic recovery is configured.
+
+# Sort
+privilege exec level to set a router privilege level
+cdp run command. Enables cdp
+no cdp enable to disable cdp on a specific interface
+privilege level X to change privilege level of a cisco router
+ip policy route-map to apply route map to an interface
+ip nat inside to place nat inside on an interface
+Access list source on a policy based routing
+ip nat pool to define nat pool
+Root Guard blocks BPDUs received on ports that should not be root ports, preventing 
+unauthorized root bridge election
+Root Switch switch is selected as the reference point in an STP-enabled network
+"service timestamps log datetime msec" ntp fix
+(Private IP : Private Port) ↔ (Public IP : Translated Port)
+On Route Map match statements identify specific traffic or routes, set statements to modify attributes or forwarding behavior when a match occurs.
+CDP reveals hostname, IP addresses, connected interface ports, hardware platform, and IOS version
