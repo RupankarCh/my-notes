@@ -54,6 +54,7 @@ Types watermarking based on visibility, robustness and detection methods:
 - Robustness: remain detectable even after modifications or attacks
 - Imperceptibility: embedded watermark should not noticeably affect the quality of the original media.
 - Embedding capacity: amount of information that can be stored inside digital media.
+- Blind Extraction: Does not require the original host media during watermark detection.
 
 Common Performance Metrics:
 - MSE (Mean Squared Error): Measures the **difference between original and watermarked media**.
