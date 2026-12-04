@@ -98,6 +98,15 @@ Watermarks are embedded by modifying pixel values, less resistant to geometric a
 
 Discrete Cosine Transformation(DCT) allows convert image information from spatial domain into frequency coefficients.
 
+Advantages of Transform-Domain Watermarking:
+1. Spatial Domain modifies pixel values directly while Transform-Domain Modifies frequency coefficients.
+2. Provides better robustness against signal processing attacks.
+3. Improves resistance to compression and filtering.
+4. Allows embedding in selected frequency components.
+5. Helps maintain a balance between imperceptibility and robustness.
+6. Supports reliable watermark detection.
+   
+
 Polar Coordinate Domain:
 - Represents image information using distance (radius) and angle.
 - It helps handle geometric transformations such as rotation and scaling.
@@ -121,6 +130,12 @@ Spread spectrum coding is a **watermarking technique** inspired by digital commu
 
 Redundant watermark embedding is a technique in which the same watermark information is embedded multiple times in different locations.
 
+Geometric Watermarking Models:
+- Template-Based Model: Uses a special template or reference pattern.
+- Feature-Based Model: Uses stable image features such as corners, edges and key points.
+- Transform-Invariant Model: Uses mathematical transformations such as DFT and other invariant representations.
+
+
 ---
 # M3
 
@@ -135,12 +150,56 @@ Perceptually significant coefficients are **frequency components that can be mod
 --- 
 # M4
 
+Selective Authentication: verifies only important parts of digital content while allowing acceptable modifications in other areas.
 
+Localization: It identifies the exact region where unauthorized modification or tampering has occurred
 
+Restoration: It is the process of recovering or reconstructing the original content of a damaged region.
 
+Common Attacks:
+- Compression Attack
+- Cropping Attack
+- Forgery Attack: Inserts a fake watermark to claim false ownership.
 
+LSB (Least Significant Bit) steganography is a technique that hides secret information by modifying the last bit of image pixel values.
 
+LSB Substitution: Hides secret bits in the least significant bits of image pixels.
 
+embedding optimization techniques:
+- Cost Function: Selects pixels with minimum modification impact.
+- Adaptive Embedding based on location
+- Genetic Algorithms (GA)
+- Particle Swarm Optimization (PSO)
 
+Collusion attack occurs when **attackers compare multiple differently watermarked copies of the same digital content to estimate and remove the watermark**.
+
+---
+# Numericals
+
+**LSB substitution**
+Convert pixels to binary (64, 32, 16, 8, 4, 2, 1)/(For even decimal right binary will be 0, for odd 1)
+Change the last bit of each pixel's binary number with corresponding message bit. 
+
+**BitErrorRate(BER)**
+BER=incorrect bits/total number of bits transmitted
+
+**Watermark Detection Accuracy**
+Accuracy = (TP + TN) ÷ (TP + TN + FP + FN) * 100
+
+**Geometric/Coordinate transformation**
+<img width="247" height="122" alt="image" src="https://github.com/user-attachments/assets/df42be2a-19ed-42ea-9693-30034d40c0c4" />
+cos = 0, sin = 1
+Where:
+- (x, y) = Original coordinates.
+- (x', y') = New coordinates.
+- θ = Rotation angle.
+
+**Hamming (7,4)**
+Parity bits are placed at positions 1,2,4,8,16
+S1 (positions 1,3,5,7): 0 ⊕ 1 ⊕ 1 ⊕ 1 = 1  (odd → error)
+S2 (positions 2,3,6,7): 1 ⊕ 1 ⊕ 1 ⊕ 1 = 0  (even → OK)
+S3 (positions 4,5,6,7): 0 ⊕ 1 ⊕ 1 ⊕ 1 = 1  (odd → error)
+Syndrome S3 S2 S1 = 101₂ = 5  → error at position 5
+Flip bit 5: 0110111 → 0110011
 
 
