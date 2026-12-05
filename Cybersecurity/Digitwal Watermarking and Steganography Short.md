@@ -174,6 +174,27 @@ embedding optimization techniques:
 Collusion attack occurs when **attackers compare multiple differently watermarked copies of the same digital content to estimate and remove the watermark**.
 
 ---
+# M5
+
+Advanced embedding optimization techniques:
+1. Cost Function: Assigns a numerical cost to each possible embedding location. A lower cost means less expected distortion.
+2. Syndrome Coding: Uses techniques such as Syndrome-Trellis Codes (STCs) to reduce the number of modifications needed for embedding.
+3. Heuristic Search: Genetic Algorithms (GA) and Particle Swarm Optimization (PSO) can search for suitable embedding locations.
+4. Feature Analysis: Analyses edges, textures and smooth regions before embedding.
+5. Distortion Minimization: Selects embedding changes that preserve the original media quality.
+
+Performance measurement:
+- PSNR: Higher PSNR indicates better image quality.
+- MSE: Lower MSE indicates less distortion.
+
+types of steganalysis algorithms:
+- Statistical Steganalysis
+- Signature-Based Steganalysis: Searches for known patterns or signatures produced by particular embedding algorithms.
+- Feature-Based Steganalysis
+- Machine Learning-Based Steganalysis
+- Deep Learning-Based Steganalysis: Uses CNNs and other deep learning models.
+
+---
 # Numericals
 
 **LSB substitution**
