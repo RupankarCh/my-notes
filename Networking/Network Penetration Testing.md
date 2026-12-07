@@ -41,5 +41,47 @@ Securing Corporate SNMP Deployments:
 ---
 # M2
 
+Brute Force Tools:
+| Tool | Main Purpose |
+|---|---|
+| Hydra | Online password testing |
+| Medusa | Parallel login testing |
+| Ncrack | Network authentication testing |
+| Metasploit | Exploitation and security testing framework |
+
+Prevention of SSH Brute-Force Attacks:
+- Key-Based Authentication
+- Multi-Factor Authentication (MFA)
+- Fail2Ban
+- Firewall Restrictions
+- VPN Access
+- Continuous Monitoring
+
+Windows 7 Exploitation Workflow Using Reverse HTTP Payload:
+Main Tools:
+1. msfvenom: Used to generate custom penetration-testing payloads.
+2. Metasploit Framework: Used to configure listeners and manage testing sessions.
+Workflow:
+1. Identify the Target
+2. Understand Payload Configuration(Payload Type, LHOST, LPORT)
+3. Payload Generation
+4. Configure Metasploit(Start msfconsole, Select the multi/handler module, Configure the matching payload type, Set the listener address and port)
+5. Establish the Testing Session
+
+| Feature | Reverse TCP | Reverse HTTPS |
+|---|---|---|
+| Protocol | TCP | HTTPS |
+| Encryption | Not provided by default | SSL/TLS |
+| Common Port | 4444 | 443 |
+| Traffic Inspection | Easier | More difficult |
+| Communication | Direct TCP | HTTPS-based |
+| Firewall Filtering | Depends on rules | May use permitted HTTPS traffic |
+
+Security Risks of Improperly Exposed Ports:
+- Unauthorized Access
+- Brute-Force Attacks
+- Vulnerability Exploitation
+- Data Theft
+- Denial-of-Service Attacks
 
 
