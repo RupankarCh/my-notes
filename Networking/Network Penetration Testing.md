@@ -21,8 +21,25 @@ TCP Connect Scan (-sT, Does not require raw-packet privileges) If Connection fai
 - Closed port replies with RST
 - If no reply arrives before the timeout, Nmap marks the port filtered
 
+**Simple Network Management Protocol (SNMP)** is an application-layer protocol used to **monitor and manage network devices** such as routers, switches, servers and printers.
+| Feature | SNMPv1 | SNMPv2c | SNMPv3 |
+|---|---|---|---|
+| Authentication | Community string | Community string | User-based |
+| Encryption | No | No | Yes |
+| Integrity | No cryptographic protection | No cryptographic protection | Yes |
+| Security | Low | Low | High |
+| Performance | Basic | Improved | Improved |
+| Access Control | Limited | Limited | Advanced |
 
+Securing Corporate SNMP Deployments:
+- SNMPv3 authPriv: authentication and encryption
+- ACLs: Allow requests only from trusted IP addresses
+- Management VLAN: Separate SNMP traffic from normal user traffic
+- Enable Logging and Monitoring
+- Disable SNMP on devices that do not require monitoring
 
+---
+# M2
 
 
 
