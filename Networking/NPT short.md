@@ -228,5 +228,11 @@ Security Weaknesses of Legacy NetBIOS Communication:
 - Unauthorized Access
 - Internal Reconnaissance
 
+Functions of HAL:(Hardware Abstraction Layer (HAL) is a component of Windows that separates the operating system kernel from hardware-specific details.)
+- Hardware Independence
+- Processor Communication
+- Memory Management Support
+- Input/Output Operations
+- System Compatibility
 
 
