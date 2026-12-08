@@ -69,27 +69,21 @@ Cloud services are delivered in different ways to suit various business needs, b
 
 <img width="1136" height="334" alt="image" src="https://github.com/user-attachments/assets/86ac24fd-c8e9-4f96-9353-99106206cda1" />
 
-
-**AWS Services to maintain Hybrid Cloud Architecture:**
-- AWS Outpost: Delivers fully managed physical AWS hardware racks or servers directly into your on-premises data center so you can run native AWS services locally with consistent APIs and ultra-low latency.
-- VMware Cloud on AWS: Allows you to seamlessly migrate, extend, and manage existing on-premises VMware vSphere workloads directly on dedicated AWS cloud infrastructure using the same VMware tools
-- AWS Local Zones: Places core AWS compute, storage, and database infrastructure in major metro areas close to end users to deliver single-digit millisecond latency without needing your own physical data center
-- AWS Snow Family: Provides rugged, portable physical devices for offline bulk data migration and local edge computing in remote or disconnected environments with limited network connectivity
-
-### Types of Cloud Computing:
+### Types of Cloud service models:
 
 **Infrastructure as a Service (IaaS)**
-- Provide Building Blocks for cloud IT
+- You get access to fundamental computing resources like virtual machines, storage, and networking. You manage the operating system and applications. Example Providers Amazon Web Services EC2, Microsoft Azure VM.
 - **Provides networking, computers, data storage space**
 - Highest level of flexibility
 - Easy parallel with traditional on-premises IT and easily adaptable from a on premise to cloud
 
 **Platform as a Service (PaaS)**
-- **Removes the need for your organization to manage the underlying infrastructure**
-- Focus on the deployment and management of your applications
+- **Removes the need for your organization to manage the underlying infrastructure**. You get a platform to build, run, and manage applications. 
+- Example providers: Heroku, Google App Engine, Microsoft Azure App service.
 
 **Software as a Service (SaaS)**
-- Completed product that is run and managed by the service provider
+- You get a ready-to-use software application managed by your CSP delivered over the internet.
+- Example services: Google Docs, Microsoft 365, Dropbox.
 <img width="1653" height="1026" alt="Screenshot 2026-03-20 214919" src="https://github.com/user-attachments/assets/08f2873c-13fc-426e-8e5c-3c10985c8faa" />
 
 <img width="1115" height="279" alt="image" src="https://github.com/user-attachments/assets/7d1da321-70ab-40c2-9718-a5a1f9902364" />
@@ -100,11 +94,6 @@ Cloud services are delivered in different ways to suit various business needs, b
 - Compute: Pay for compute time
 - Storage: Pay for data stored in the Cloud
 - Data transfer OUT of the Cloud: is charged, Data transfer IN is free
-
-# Every CSP provides the Followings services
-- **Infrastructure as a Service (IaaS):** You get access to fundamental computing resources like virtual machines, storage, and networking. You manage the operating system and applications. Example Providers Amazon Web Services EC2, Microsoft Azure VM.
-- **Platform as a Service (PaaS):** You get a platform to build, run, and manage applications without the complexity of managing the underlying infrastructure. Example providers: Heroku, Google App Engine, Microsoft Azure App service.
-- **Software as a Service (SaaS):** You get a ready-to-use software application delivered over the internet. Example services: Google Docs, Microsoft 365, Dropbox.
 
 # Overview of AWS, Azure & GCP service ecosystems
 ## CSPs (Cloud Service Providers)
