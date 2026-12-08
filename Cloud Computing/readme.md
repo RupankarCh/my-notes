@@ -15,6 +15,28 @@ Cloud computing is the **on-demand delivery of IT resources and applications ove
 - **Vertical Scalability:** Increase in the **power of current infrastructure**.
 - **Horizontal Scalability:** Increase in the **number of current infrastructure**. example service-**Auto Scaling Group, Load Balancer**
 
+Advantages of High Availability:
+- Fault tolerance and reliability
+- Minimal downtime and business continuity
+- Scalability and performance optimization
+- Data protection and security
+- Cost efficiency
+- Data protection and security
+
+Advantages of Elasticity:
+- Automatic scaling
+- Cost optimization
+- Improved performance
+- Operational efficiency
+- Business agility
+
+**Advantages of Agility:**
+- Faster time-to-market
+- Flexibility and innovation
+- Scalability and adaptability
+- Cost efficiency
+- Competitive advantage
+
 # Server:
 A server consists of Compute, Memory, Storage, Database, Network. 
 
