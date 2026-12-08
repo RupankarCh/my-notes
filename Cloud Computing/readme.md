@@ -15,13 +15,91 @@ Cloud computing is the **on-demand delivery of IT resources and applications ove
 - **Vertical Scalability:** Increase in the **power of current infrastructure**.
 - **Horizontal Scalability:** Increase in the **number of current infrastructure**. example service-**Auto Scaling Group, Load Balancer**
 
+# Server:
+A server consists of Compute, Memory, Storage, Database, Network. 
+
+Problems with traditional IT approach
+- Pay for the rent for the data center
+- Pay for power supply, cooling, maintenance
+- Adding and replacing hardware takes time
+- Scaling is limited
+- Hire 24/7 team to monitor the infrastructure
+- How to deal with disasters? (earthquake, power shutdown, fire.. .)
+
+# Cloud Computing:
+What is Cloud Computing?
+- **Cloud computing is the on-demand delivery of compute power, database storage, applications, and other IT resources.** Through a cloud services platform with pay-as-you-go pricing
+- You can provision exactly the right type and size of computing resources you need
+- You can access as many resources as you need, almost instantly
+- Simple way to access servers, storage, databases and a set of application services
+- CSP owns and maintains the network-connected hardware required for these application services, while you provision and use what you need via a web application.
+
 # Cloud Deployment Models
-Cloud services are delivered in different ways to suit various business needs.
-- **Public Cloud**: This is the most common model. **Cloud services are owned and operated by a third-party provider and delivered over the public internet**. All hardware, software, and other supporting infrastructure are managed by the provider. Examples include AWS, Azure, and GCP.
-- **Private Cloud**: A **cloud environment dedicated to a single organization**. It can be physically located on the company's premises or hosted by a third-party provider. This model offers greater control and security but comes with higher costs.
-- **Hybrid Cloud**: A **mix of public and private cloud environments**.A common use case is running mission-critical applications on a private cloud while using the public cloud for less sensitive tasks like web development or big data analytics.
-- **Cloud Bursting**: is a strategy where an oraganization uses its **private cloud for normal workloads but "bursts" into the public cloud to handle temporary spikes in traffic**.
-- **Strategic Workload Placement**: Use the **private cloud for sensitive**, mission-critical data while leveraging the **public cloud for high-scale web applications**.
+Cloud services are delivered in different ways to suit various business needs, balancing control, cost, scalability, and security.
+
+**1. Public Cloud**
+
+* **Definition:** Cloud resources owned and operated by a third-party cloud service provider and delivered over the public internet.
+* **Architecture:** **Multi-tenant** (shared physical hardware). All hardware, software, and supporting infrastructure are managed by the provider.
+* **Characteristics:** Most common model; flexible and cost-effective.
+* **Examples:** AWS, Microsoft Azure, Google Cloud Platform (GCP).
+
+**2. Private Cloud**
+
+* **Definition:** A cloud environment dedicated to a single organization and not exposed to the public. Can be physically located on-premises or hosted by a third party.
+* **Architecture:** **Single-tenant** (dedicated physical hardware).
+* **Characteristics:** Complete control, high security for sensitive applications, and tailored to specific business needs—at higher costs.
+* **Examples:** Banking systems, Rackspace private deployments.
+
+**3. Hybrid Cloud**
+
+* **Definition:** A mix of public cloud, private cloud, and/or on-premises environments working together.
+* **Characteristics:** Keeps control over sensitive assets in private/on-premises infrastructure while gaining the flexibility, scale, and cost-effectiveness of the public cloud.
+* **Common Use Cases & Strategies:**
+* **Strategic Workload Placement:** Run sensitive, mission-critical data and applications on a private cloud or on-premises servers, while using the public cloud for high-scale web applications, web development, or big data analytics.
+* **Cloud Bursting:** Run normal workloads on a private cloud and "burst" into the public cloud to handle temporary traffic spikes.
+
+**Quick Comparison**
+
+| Model | Tenancy / Ownership | Key Advantage | Trade-Off / Best For |
+| --- | --- | --- | --- |
+| **Public** | Multi-tenant; third-party owned | Scale, convenience, cost-effectiveness | Shared hardware; less direct control |
+| **Private** | Single-tenant; single organization | Maximum control, security, customization | Higher cost |
+| **Hybrid** | Combined public + private / on-premises | Balance of security/control and elasticity | Added integration complexity |
+
+<img width="1136" height="334" alt="image" src="https://github.com/user-attachments/assets/86ac24fd-c8e9-4f96-9353-99106206cda1" />
+
+
+**AWS Services to maintain Hybrid Cloud Architecture:**
+- AWS Outpost: Delivers fully managed physical AWS hardware racks or servers directly into your on-premises data center so you can run native AWS services locally with consistent APIs and ultra-low latency.
+- VMware Cloud on AWS: Allows you to seamlessly migrate, extend, and manage existing on-premises VMware vSphere workloads directly on dedicated AWS cloud infrastructure using the same VMware tools
+- AWS Local Zones: Places core AWS compute, storage, and database infrastructure in major metro areas close to end users to deliver single-digit millisecond latency without needing your own physical data center
+- AWS Snow Family: Provides rugged, portable physical devices for offline bulk data migration and local edge computing in remote or disconnected environments with limited network connectivity
+
+### Types of Cloud Computing:
+
+**Infrastructure as a Service (IaaS)**
+- Provide Building Blocks for cloud IT
+- **Provides networking, computers, data storage space**
+- Highest level of flexibility
+- Easy parallel with traditional on-premises IT and easily adaptable from a on premise to cloud
+
+**Platform as a Service (PaaS)**
+- **Removes the need for your organization to manage the underlying infrastructure**
+- Focus on the deployment and management of your applications
+
+**Software as a Service (SaaS)**
+- Completed product that is run and managed by the service provider
+<img width="1653" height="1026" alt="Screenshot 2026-03-20 214919" src="https://github.com/user-attachments/assets/08f2873c-13fc-426e-8e5c-3c10985c8faa" />
+
+<img width="1115" height="279" alt="image" src="https://github.com/user-attachments/assets/7d1da321-70ab-40c2-9718-a5a1f9902364" />
+<img width="947" height="610" alt="image" src="https://github.com/user-attachments/assets/65d11996-122b-438d-be90-d1fed7229845" />
+
+
+## Pricing
+- Compute: Pay for compute time
+- Storage: Pay for data stored in the Cloud
+- Data transfer OUT of the Cloud: is charged, Data transfer IN is free
 
 # Every CSP provides the Followings services
 - **Infrastructure as a Service (IaaS):** You get access to fundamental computing resources like virtual machines, storage, and networking. You manage the operating system and applications. Example Providers Amazon Web Services EC2, Microsoft Azure VM.
@@ -33,6 +111,7 @@ Cloud services are delivered in different ways to suit various business needs.
 The cloud is not a single technology; it's a vast ecosystem of services. The three market leaders AWS, Azure, and GCP each have a unique philosophy but offer similar core functionalities.
 
 - **AWS (Amazon Web Services):** As the pioneer, AWS has the **most mature and extensive service catalog**. It has a reputation for offering a deep and broad range of services, from basic compute and storage to advanced machine learning, robotics, and quantum computing. It's often seen as a **developer-centric platform**, giving users a high degree of granular control.
+<img width="394" height="568" alt="image" src="https://github.com/user-attachments/assets/bd77e3b5-3aa5-4510-aa7b-6abe2044e48e" />
 - **Azure (Microsoft Azure):** With its strong background in enterprise software, Azure is a **powerful choice for businesses already invested in Microsoft's ecosystem**. It integrates seamlessly with Windows Server, Active Directory, and Visual Studio. Azure has focused on providing a comprehensive PaaS (Platform as a Service) offering and has made significant strides in hybrid cloud capabilities.
 - **GCP (Google Cloud Platform):** Leveraging Google's own internal infrastructure, GCP is a leader in big data, machine learning, and containerization. Its services for **data analytics**, such as **BigQuery and Cloud AI Platform, are top-tier**. GCP is often favored by tech startups and **companies with a strong focus on data-driven innovation**.
 
@@ -440,3 +519,4 @@ The Challenges of Microservices
 - Infrastructure as Code: **Defining your logs and alerts in YAML/Terraform** so they are automatically deployed with your app.
 - **Predictive Maintenance**: Using historical trends to **alert you weeks before a disk is expected to run out of space**.
 - **Closed-Loop Systems**: Building **architectures that monitor themselves and correct errors without human intervention**.
+
