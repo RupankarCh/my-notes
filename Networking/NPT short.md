@@ -204,3 +204,28 @@ One Windows machine that is connected to both networks your and company's networ
 | 137 | UDP | NetBIOS Name Service |
 | 138 | UDP | NetBIOS Datagram Service |
 | 139 | TCP | NetBIOS Session Service |
+
+---
+# M3
+
+Standard DLL Search Order:
+- Application Directory
+- System Directory
+- 16-bit System Directory
+- Windows Directory
+- Current Working Directory
+- PATH Environment Variable
+
+NetBIOS
+- Name Service(UDP Port 137, Converts computer names into IP addresses)
+- Datagram Service(UDP Port 138, Provides connectionless communication)
+- Session Service(TCP Port 139, Provides reliable, connection-oriented communication)
+
+Security Weaknesses of Legacy NetBIOS Communication:
+- Information Leakage
+- No Encryption
+- NBNS Poisoning
+- Unauthorized Access
+- Internal Reconnaissance
+
+
