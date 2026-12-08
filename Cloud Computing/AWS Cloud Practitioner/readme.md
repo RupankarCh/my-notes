@@ -1,8 +1,6 @@
 **AMAZON or AWS before Service name:**
 A service that are **core, standalone, or foundational. can be used independently tends to be prefixed with Amazon** like Amazon S3 or Amazon Detective or Amazon Cognito. **Services that are supportive, utility-like, or orchestration tools tend to get the AWS prefix.**
 
-<img width="394" height="568" alt="image" src="https://github.com/user-attachments/assets/bd77e3b5-3aa5-4510-aa7b-6abe2044e48e" />
-
 **Availability Zone:** two or more data centers.
 **Edge Location:** Point of Presence (PoP) in the AWS global network located close to end users—typically in major cities worldwide—that caches content, terminates connections, and runs lightweight edge logic to reduce latency.
 
@@ -103,77 +101,6 @@ Common Data Migration Strategies at AWS:
 - AWS Migration Hub: Centralizes tracking and management of migration projects.
 - AWS License Manager: Helps enforce licensing rules and track compliance during migration.
 - AWS Snowball DataSync: Assist in migrating large-scale workloads efficiently while maintaining data integrity.
-
-# Server:
-A server consists of Compute, Memory, Storage, Database, Network. 
-
-Problems with traditional IT approach
-- Pay for the rent for the data center
-- Pay for power supply, cooling, maintenance
-- Adding and replacing hardware takes time
-- Scaling is limited
-- Hire 24/7 team to monitor the infrastructure
-- How to deal with disasters? (earthquake, power shutdown, fire.. .)
-
-# Cloud Computing:
-What is Cloud Computing?
-- **Cloud computing is the on-demand delivery of compute power, database storage, applications, and other IT resources.** Through a cloud services platform with pay-as-you-go pricing
-- You can provision exactly the right type and size of computing resources you need
-- You can access as many resources as you need, almost instantly
-- Simple way to access servers, storage, databases and a set of application services
-- CSP owns and maintains the network-connected hardware required for these application services, while you provision and use what you need via a web application.
-
-## Private Cloud:
-- Cloud services used by a single organization, not exposed to the public. **Single-tenant: Dedicated physical hardware.**
-- Complete control
-- Security for sensitive applications
-- Meet specific business needs
-- e.g., rackspace, bank system
-
-
-## Public Cloud:
-- Cloud resources **owned and operated by a third-party cloud service provider** delivered over the Intemet. Multi-tenant: Shared physical hardware.
-- e.g., GCP, AWS, Azure
-
-## Hybrid:
-- Public + Private + On Premises
-- Keep some servers on premises and extend some capabilities to the Cloud.
-- Control over sensitive assets in your private infrastructure
-- Flexibility and cost-effectiveness of the public cloud.
-
-<img width="1136" height="334" alt="image" src="https://github.com/user-attachments/assets/86ac24fd-c8e9-4f96-9353-99106206cda1" />
-
-
-**AWS Services to maintain Hybrid Cloud Architecture:**
-- AWS Outpost: Delivers fully managed physical AWS hardware racks or servers directly into your on-premises data center so you can run native AWS services locally with consistent APIs and ultra-low latency.
-- VMware Cloud on AWS: Allows you to seamlessly migrate, extend, and manage existing on-premises VMware vSphere workloads directly on dedicated AWS cloud infrastructure using the same VMware tools
-- AWS Local Zones: Places core AWS compute, storage, and database infrastructure in major metro areas close to end users to deliver single-digit millisecond latency without needing your own physical data center
-- AWS Snow Family: Provides rugged, portable physical devices for offline bulk data migration and local edge computing in remote or disconnected environments with limited network connectivity
-
-### Types of Cloud Computing:
-
-**Infrastructure as a Service (IaaS)**
-- Provide Building Blocks for cloud IT
-- **Provides networking, computers, data storage space**
-- Highest level of flexibility
-- Easy parallel with traditional on-premises IT and easily adaptable from a on premise to cloud
-
-**Platform as a Service (PaaS)**
-- **Removes the need for your organization to manage the underlying infrastructure**
-- Focus on the deployment and management of your applications
-
-**Software as a Service (SaaS)**
-- Completed product that is run and managed by the service provider
-<img width="1653" height="1026" alt="Screenshot 2026-03-20 214919" src="https://github.com/user-attachments/assets/08f2873c-13fc-426e-8e5c-3c10985c8faa" />
-
-<img width="1115" height="279" alt="image" src="https://github.com/user-attachments/assets/7d1da321-70ab-40c2-9718-a5a1f9902364" />
-<img width="947" height="610" alt="image" src="https://github.com/user-attachments/assets/65d11996-122b-438d-be90-d1fed7229845" />
-
-
-## Pricing
-- Compute: Pay for compute time
-- Storage: Pay for data stored in the Cloud
-- Data transfer OUT of the Cloud: is charged, Data transfer IN is free
 
 ## Billing and Cost Management:
 AWS savings plans offer up to 72% savings compared to on-demand pricing.
