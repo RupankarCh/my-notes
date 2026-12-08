@@ -14,28 +14,6 @@ A service that are **core, standalone, or foundational. can be used independentl
 - Reducing Data Center Costs
 - Global Reach in Minutes: Extensive global infrastructure, Rapid deployment, Low latency, Scalability and flexibility.
 
-Advantages of High Availability:
-- Fault tolerance and reliability
-- Minimal downtime and business continuity
-- Scalability and performance optimization
-- Data protection and security
-- Cost efficiency
-- Data protection and security
-
-Advantages of Elasticity:
-- Automatic scaling
-- Cost optimization
-- Improved performance
-- Operational efficiency
-- Business agility
-
-**Advantages of Agility:**
-- Faster time-to-market
-- Flexibility and innovation
-- Scalability and adaptability
-- Cost efficiency
-- Competitive advantage
-
 **AMS Well-Architected Six Pillars:**
 Operational Excellence Design Principles:
 - Organize teams around business outcomes
@@ -101,6 +79,12 @@ Common Data Migration Strategies at AWS:
 - AWS Migration Hub: Centralizes tracking and management of migration projects.
 - AWS License Manager: Helps enforce licensing rules and track compliance during migration.
 - AWS Snowball DataSync: Assist in migrating large-scale workloads efficiently while maintaining data integrity.
+
+**AWS Services to maintain Hybrid Cloud Architecture:**
+- **AWS Outpost**: Delivers fully managed physical AWS hardware racks or servers directly into your on-premises data center so you can run native AWS services locally with consistent APIs and ultra-low latency.
+- **VMware Cloud on AWS**: Allows you to seamlessly migrate, extend, and manage existing on-premises VMware vSphere workloads directly on dedicated AWS cloud infrastructure using the same VMware tools
+- **AWS Local Zone**s: Places core AWS compute, storage, and database infrastructure in major metro areas close to end users to deliver single-digit millisecond latency without needing your own physical data center
+- **AWS Snow Family**: Provides rugged, portable physical devices for offline bulk data migration and local edge computing in remote or disconnected environments with limited network connectivity
 
 ## Billing and Cost Management:
 AWS savings plans offer up to 72% savings compared to on-demand pricing.
