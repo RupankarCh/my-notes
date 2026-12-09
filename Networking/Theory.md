@@ -30,7 +30,7 @@ These **ports are traditionally assigned to common, fundamental network services
 |  Port | Protocol/Service | Purpose                 |
 | ----: | ---------------- | ----------------------- |
 | 20/21 | FTP              | File transfer           |
-|    22 | SSH,SFTP         | Secure remote login, Secure File Transfer Protocol |
+|    22 | SSH,SFTP         | Secure remote login, Secure File Transfer Protocol(Transfer files using SSH) |
 |    23 | Telnet           | Remote login (insecure) |
 |    25 | SMTP             | Sending email           |
 |    53(TCP+UDP) | DNS              | Domain-name resolution  |
@@ -38,6 +38,7 @@ These **ports are traditionally assigned to common, fundamental network services
 |   110 | POP3             | Receiving email         |
 |   143 | IMAP             | Receiving email         |
 |   443 | HTTPS            | Secure web traffic      |
+|  3389 | RDP (Remote Desktop Protocol) | log into a Windows instance   |
 
 DNS uses both TCP and UDP on port 53:
 - UDP 53 → normally used for **regular DNS queries because it's fast and has low overhead**.
