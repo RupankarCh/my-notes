@@ -1657,25 +1657,25 @@ Remember these five groups:
 
 ---
 
-## AWS Firewall & Network Security Notes
+# AWS Firewall & Network Security Notes
 
 AWS uses a **defense-in-depth** model rather than a single firewall product, placing controls across network layers, subnets, instances, and web applications.
 
-### 1. Network Access Control Lists (NACLs)
+**1. Network Access Control Lists (NACLs)**
 
 * **Scope & Layer:** Subnet-level firewall inside a VPC operating at **Layers 3/4** (IPs, ports, protocols).
 * **State & Rules:** **Stateless** (return traffic must be explicitly permitted) and supports both **Allow** and **Deny** rules.
 * **Evaluation Order:** Rules are evaluated in ascending numerical order (lowest rule number first), stopping at the **first match**. A `*` (catch-all) rule at the end denies unmatched traffic.
 * **Association:** Each subnet maps to **one and only one** NACL, though multiple subnets can share the same NACL. Default NACLs allow all traffic; custom NACLs deny all traffic until rules are added.
 
-### 2. Security Groups (SGs)
+**2. Security Groups (SGs)**
 
 * **Scope & Layer:** Instance/resource-level virtual firewall operating at **Layers 3/4**, enforced at the hypervisor level on Elastic Network Interfaces (`eth0` and additional ENIs).
 * **State & Rules:** **Stateful** (allowed inbound/outbound connection state is tracked automatically so return traffic is permitted) and **"Allow only"**—there are **no explicit deny rules**.
 * **Evaluation Order:** All applicable rules are evaluated before deciding whether to allow traffic.
 * **Key Advantage:** Can reference other **Security Group IDs** as sources/destinations (ideal for dynamic auto-scaling tiers like web → app → database) rather than static IP CIDRs.
 
-### 3. AWS Network Firewall
+## AWS Network Firewall
 
 * **Scope & Layer:** Managed **VPC-level** stateful network firewall and **Intrusion Detection and Prevention System (IDS/IPS)** deployed via firewall endpoints in dedicated subnets.
 * **Key Capabilities:**
@@ -1684,21 +1684,20 @@ AWS uses a **defense-in-depth** model rather than a single firewall product, pla
 * Useful for filtering east-west traffic between VPCs/subnets and north-south egress/ingress traffic.
 
 
-
-### 4. AWS WAF (Web Application Firewall)
+## AWS WAF (Web Application Firewall)
 
 * **Scope & Layer:** Protects **Layer 7 (HTTP/HTTPS)** web traffic on resources such as **Application Load Balancers (ALBs)**, **Amazon CloudFront**, **API Gateway**, and **AWS AppSync**.
 * **What It Inspects:** Deep packet/request inspection to mitigate **SQL injection (SQLi)**, **cross-site scripting (XSS)**, request smuggling/forgeries, bots, and volumetric/HTTP flood patterns (often paired with **AWS Shield** for DDoS protection).
 * **Matching Conditions:** IPv4/IPv6 addresses, originating countries (geo-match), headers/cookies/query strings/body, string or regex patterns, request size constraints, and managed rule groups (including SQLi and XSS rules).
 
-### 5. AWS Firewall Manager
+## AWS Firewall Manager
 
 * **Role:** Central policy management service built on **AWS Organizations** that enforces firewall rules consistently across multiple AWS accounts and VPCs.
 * **What It Manages:** Common Security Group baselines, **AWS WAF** policies, **AWS Network Firewall** policies, **AWS Shield Advanced** protections, and VPC security controls from a delegated administrator account.
 
 ---
 
-#### Quick Comparison
+**Quick Comparison**
 
 | Service | Primary Scope | Stateful / Stateless | Rule Types | Best For |
 | --- | --- | --- | --- | --- |
@@ -1726,18 +1725,23 @@ A resource hub that provides answers to frequently asked questions from AWS cust
 ## AWS Security Blog:
 An official AWS resource that provides insights, best practices, and technical guidance on cloud security
 
-Here are simple, short definitions for each service:
+## Amazon CloudFront (CDN):
+A global **Content Delivery Network** that caches static and dynamic web content (images, videos, APIs, scripts) at edge locations worldwide so users get fast, low-latency delivery closer to them.
 
-## **Amazon CloudFront (CDN):** A global **Content Delivery Network** that caches static and dynamic web content (images, videos, APIs, scripts) at edge locations worldwide so users get fast, low-latency delivery closer to them.
+## Amazon Route 53: 
+A scalable **cloud DNS (Domain Name System)** and traffic-routing service that translates domain names (like `example.com`) into IP addresses and directs user traffic using routing policies and health checks.
 
-## **Amazon Route 53:** A scalable **cloud DNS (Domain Name System)** and traffic-routing service that translates domain names (like `example.com`) into IP addresses and directs user traffic using routing policies and health checks.
+## Amazon Cognito: 
+An **identity and user-management service** that handles sign-up, sign-in, access control, and social/enterprise login (like Google or SAML) for web and mobile apps.
 
-## **Amazon Cognito:** An **identity and user-management service** that handles sign-up, sign-in, access control, and social/enterprise login (like Google or SAML) for web and mobile apps.
+## AWS Transit Gateway:
+A **central network hub (cloud router)** that connects multiple VPCs, on-premises networks, and VPNs together in one place instead of wiring up dozens of separate point-to-point connections.
 
-## **AWS Transit Gateway:** A **central network hub (cloud router)** that connects multiple VPCs, on-premises networks, and VPNs together in one place instead of wiring up dozens of separate point-to-point connections.
+## AWS Site-to-Site VPN:
+A **secure, encrypted IPsec connection** over the public internet linking an on-premises network or branch office to an AWS VPC or Transit Gateway.
 
-## **AWS Site-to-Site VPN:** A **secure, encrypted IPsec connection** over the public internet linking an on-premises network or branch office to an AWS VPC or Transit Gateway.
+## AWS Direct Connect:
+A **dedicated, private physical network connection** from an on-premises data center to AWS that bypasses the public internet for more consistent bandwidth and lower latency.
 
-## **AWS Direct Connect:** A **dedicated, private physical network connection** from an on-premises data center to AWS that bypasses the public internet for more consistent bandwidth and lower latency.
-
-## **Amazon Kinesis:** A **real-time streaming data service** used to collect, buffer, and process high-throughput data streams (like logs, clickstreams, or IoT telemetry) as they arrive.
+## Amazon Kinesis:
+A **real-time streaming data service** used to collect, buffer, and process high-throughput data streams (like logs, clickstreams, or IoT telemetry) as they arrive.
