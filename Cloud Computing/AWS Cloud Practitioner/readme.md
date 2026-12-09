@@ -109,10 +109,12 @@ It is set to get alert whenever you reach threashold budget.
 
 # Accessing AWS
 - To access AWS, you have three options:
-  - AWS Management Console (protected by password + MFA)
-  - **AWS CloudShell** is a browser based terminal provided by AWS to manage AWS console
-  - AWS Command Line Interface (CLI): protected by access keys
-  - AWS Software Developer Kit (SDK) - for code: protected by access keys
+  - AWS Management Console (protected by password + MFA)A browser-based visual interface used to browse, launch, and manage AWS resources. Best for exploration, visual monitoring, and one-off tasks.**AWS CloudShell** is accessed through the AWS Management Console, though it functions as a browser-based AWS CLI environment.
+  - AWS Command Line Interface (CLI): A terminal tool for running commands and scripting repetitive actions across AWS services, protected by access keys
+  - AWS Software Developer Kit (SDK) - for code: Language-specific libraries (such as Python/Boto3, Java, Node.js, or Go) that wrap AWS APIs and handle request signing so applications can interact with services directly from code, protected by access keys
+
+## AWS CloudShell:
+It is accessed through the AWS Management Console, though it functions as a browser-based AWS CLI environment.
 
 **Create Access Keys:**
 IAM>Users>username>Create Access Key
@@ -134,7 +136,7 @@ IAM>Users>username>Create Access Key
 **Commands AWS CLI**
 ```
 aws --version     #To see the version of AWS CLI
-aws configure     #To configure AWS CLI
+aws configure     #To configure AWS CLI (You must have Access Key, Access Key ID from IAM or Identity Center)
 aws iam list-users    #To list all users
 ```
 
@@ -431,10 +433,13 @@ Lambda> Functions> function_name> Triggers, Add trigger> Select the trigger, Add
 Notes:
 - a function needs an IAM role to write on cloudwatch.
 
-# Networkin
+# Networking
 ## VPC: 
 your own private, logically isolated virtual network inside the AWS cloud where you launch and connect your resources
 
+* **Availability Zone:** one or more discrete data centers with redundant power,networking, and connectivity. (each region has minimum 3 and maximum 6 AZ). They're separate from each other, so that they're isolated from disasters.
+* **Edge Location:** Point of Presence (PoP) in the AWS global network located close to end users—typically in major cities worldwide—that caches content, terminates connections, and runs lightweight edge logic to reduce latency.
+* **Region:** A **cluster of Datacenters.**
 
 **Practical Creating VPC:**
 ```
@@ -451,7 +456,9 @@ Create internet gateway> Name tag> create > attach to VPC> Auto assign public IP
 - Azure-NSG
 - GCP-Firewall Rules
 
-## NAT
+**AWS NAT Gateway:** 
+A managed Network Address Translation service that lets resources in a private subnet start outbound connections to external destinations—like the public internet, other VPCs, or on-premises networks—while blocking unsolicited inbound connections from outside.
+
 | Feature                             | Custom NAT EC2 | AWS NAT Gateway     |
 | ----------------------------------- | -------------- | ------------------- |
 | Runs on EC2                         | ✅              | ❌                   |
@@ -1230,7 +1237,7 @@ CloudWatch> Metrics, All metrics, EC2 to check specific EC2 metrics.
 **4. AWS Encryption and Key Management**
 
 ## 4.1 AWS KMS (Key Management Service)
-**Definition:** AWS KMS is a managed service that allows you to create, manage, and control cryptographic keys used for encryption and decryption.
+**Definition:** AWS KMS is a managed service that allows you to create, manage, and control cryptographic keys that protect your data through encryption. KMS manages those keys safely.
 
 **Uses:**
 - Encrypting data.
@@ -1669,11 +1676,28 @@ AWS uses a **defense-in-depth** model rather than a single firewall product, pla
 * **Association:** Each subnet maps to **one and only one** NACL, though multiple subnets can share the same NACL. Default NACLs allow all traffic; custom NACLs deny all traffic until rules are added.
 
 **2. Security Groups (SGs)**
-
+Control how traffic is allowed into or out of our EC2 Instances. 
 * **Scope & Layer:** Instance/resource-level virtual firewall operating at **Layers 3/4**, enforced at the hypervisor level on Elastic Network Interfaces (`eth0` and additional ENIs).
 * **State & Rules:** **Stateful** (allowed inbound/outbound connection state is tracked automatically so return traffic is permitted) and **"Allow only"**—there are **no explicit deny rules**.
 * **Evaluation Order:** All applicable rules are evaluated before deciding whether to allow traffic.
 * **Key Advantage:** Can reference other **Security Group IDs** as sources/destinations (ideal for dynamic auto-scaling tiers like web → app → database) rather than static IP CIDRs.
+* EC2> Network Security> Secrity Groups
+
+**They regulate:**
+- Access to Ports
+- Authorised IP ranges — IPv4 and IPv6
+- Control of inbound network (from other to the instance)
+- Control of outbound network (from the instance to other)
+- Can be attached to multiple instances
+
+**Good to Know Security Groups:**
+- Locked down to a region /VPC combination
+- Does live "outside" the EC2 — if traffic is blocked the EC2 instance won't see it
+- It's good to maintain one separate security group for SSH access
+- All inbound traffic is blocked by default
+- All outbound traffic is authorised by default
+- A new security group is created everytime we create a new EC2 Instance
+- 0.0.0.0/0 means anywhere
 
 ## AWS Network Firewall
 
