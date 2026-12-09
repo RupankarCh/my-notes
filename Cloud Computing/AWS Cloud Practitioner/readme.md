@@ -1,8 +1,6 @@
+# Introduction to AWS:
 **AMAZON or AWS before Service name:**
 A service that are **core, standalone, or foundational. can be used independently tends to be prefixed with Amazon** like Amazon S3 or Amazon Detective or Amazon Cognito. **Services that are supportive, utility-like, or orchestration tools tend to get the AWS prefix.**
-
-**Availability Zone:** two or more data centers.
-**Edge Location:** Point of Presence (PoP) in the AWS global network located close to end users—typically in major cities worldwide—that caches content, terminates connections, and runs lightweight edge logic to reduce latency.
 
 **Right sizing Concept:** the process of optimizing cloud resources by ensuring that instance types and sizes match workload performance and capacity requirements at the lowest possible cost. e.g., tolls CloudWatch, Cost Explorer(Explore right sizing recommendation)
 
@@ -39,7 +37,11 @@ Operational Excellence Design Principles:
 - Serverless computing
 - Auto Scaling Resources
 
-## Cloud Adoption Framework
+**Shared Responsibility Model:**
+It splits cloud security and compliance into two parts: AWS handles security of the cloud, while you handle security in the cloud. Your exact duties depend on which AWS services you use and how much infrastructure you manage yourself.
+<img width="1746" height="813" alt="Screenshot 2026-03-20 212330" src="https://github.com/user-attachments/assets/9e2f0c6e-1e57-4d12-a79e-a27b066327f9" />
+
+# Cloud Adoption and Migration
 **Cloud Adoption Resources**
 - AWS Professional Services: A global team of AWS experts assist customers.
 - AWS Well-Architected Framework: Helps organizations understand pros and cons of cloud adoption
@@ -62,8 +64,7 @@ Cloud Adoption Strategies
 - Align cloud initiatives with business objectives
 - Cultivate a culture of continuous improvement
 
-## Cloud Migration
-Best Cloud Migration Strategies (7Rs):
+**Cloud Migration Strategies (7Rs):**
 - Retire: Decommissioning application that are no longer needed
 - Retain: Keep the applications that are not ready for migration.
 - Rehost: moving applications to aws with minimal changes.
@@ -101,23 +102,6 @@ Billing and Cost Management> Free Tire
 
 **Budget:** (Billing and Cost Management> Budget)
 It is set to get alert whenever you reach threashold budget.
-
-
-Terms AWS Regions: A region is a **cluster of Datacenters.**
-
-# Scinario Based Questions:
-
-How to Choose Best Region for your task?
-Based on Factors: 
-1.Compliance of the Country. 
-2.Proximity(Latency): if most users will be Indian then region my be India. 
-3.Available Service based on Regions(Not all regions have all services). 
-4.Pricing varies in each region.
-or you can check [Regional Service Table](https://aws.amazon.com/about-aws/global-infrastructure/regional-product-services/)
-
-Terms Availability zone: Each availability zone (AZ) is **one or more discrete data centers with redundant power,networking, and connectivity.** (each region has minimum 3 and maximum 6 AZ). They're separate from each other, so that they're isolated from disasters.
-
-<img width="1746" height="813" alt="Screenshot 2026-03-20 212330" src="https://github.com/user-attachments/assets/9e2f0c6e-1e57-4d12-a79e-a27b066327f9" />
 
 # Classic Ports to know
 - 22 = SSH (Secure Shell) - log into a Linux instance
