@@ -97,14 +97,7 @@ Cloud services are delivered in different ways to suit various business needs, b
 <img width="1115" height="279" alt="image" src="https://github.com/user-attachments/assets/7d1da321-70ab-40c2-9718-a5a1f9902364" />
 <img width="947" height="610" alt="image" src="https://github.com/user-attachments/assets/65d11996-122b-438d-be90-d1fed7229845" />
 
-
-## Pricing
-- Compute: Pay for compute time
-- Storage: Pay for data stored in the Cloud
-- Data transfer OUT of the Cloud: is charged, Data transfer IN is free
-
-# Overview of AWS, Azure & GCP service ecosystems
-## CSPs (Cloud Service Providers)
+# Overview of CSPs (Cloud Service Providers) service ecosystems:
 The cloud is not a single technology; it's a vast ecosystem of services. The three market leaders AWS, Azure, and GCP each have a unique philosophy but offer similar core functionalities.
 
 - **AWS (Amazon Web Services):** As the pioneer, AWS has the **most mature and extensive service catalog**. It has a reputation for offering a deep and broad range of services, from basic compute and storage to advanced machine learning, robotics, and quantum computing. It's often seen as a **developer-centric platform**, giving users a high degree of granular control.
@@ -113,8 +106,8 @@ The cloud is not a single technology; it's a vast ecosystem of services. The thr
 - **Azure (Microsoft Azure):** With its strong background in enterprise software, Azure is a **powerful choice for businesses already invested in Microsoft's ecosystem**. It integrates seamlessly with Windows Server, Active Directory, and Visual Studio. Azure has focused on providing a comprehensive PaaS (Platform as a Service) offering and has made significant strides in hybrid cloud capabilities.
 - **GCP (Google Cloud Platform):** Leveraging Google's own internal infrastructure, GCP is a leader in big data, machine learning, and containerization. Its services for **data analytics**, such as **BigQuery and Cloud AI Platform, are top-tier**. GCP is often favored by tech startups and **companies with a strong focus on data-driven innovation**.
 
-## Services:
-### Compute: Services for running applications
+**Services:**
+## Compute: Services for running applications
 - **Virtual Machines (EC2, Azure VMs, Compute Engine)** users rent virtualized hardware where they have full control over the OS and software stack.
 - **Serverless Functions** (Lambda, Azure Functions, Cloud Functions) A "Function-as-a-Service"(FaaS) model, where developers upload code and the provider handles all server management, scaling, and execution.
   - **a cloud-native model where developers deploy code without managing servers**, as the cloud provider automatically provisions, scales, and manages the infrastructure.
@@ -122,7 +115,7 @@ The cloud is not a single technology; it's a vast ecosystem of services. The thr
 - **Batch Processing:** High-performance computing (HPC) services designed to run thousands of parallel jobs for complex simulations or data processing tasks.
 - **Edge Computing**:(AWS Wavelength, Azure Stack Edge) Extending compute power closer to the user or IoT devices to reduce latency for real-time applications.
 
-### Storage and Content Delivery:
+## Storage and Content Delivery:
 - **Object storage:(AWS S3, Azure Blob and GCP Cloud Storage)** **scalable, internet-accessible storage for large files and unstructured data  like photos, videos, and backups.**, Unlike traditional file systems that organize data in a hierarchy of folders, **object storage manages data as objects in a flat structure**, which makes it ideal for handling massive amounts ofunsttuctured data. While the terminology differs—**S3 uses "Buckets," Azure uses"Containers," and GCS uses "Buckets"** —the concept is the same, a top-level logical unit used to organize objects and apply security policies.
   - **Amazon S3:** Automatically **replicating data across multiple physical facilities within a region**, ensuring that data loss is statistically near-impossible.
   - **Azure Blob Storage:** Optimized for "Binary Large Objects," this service excels at **serving contentdirectly to browsers and streaming media.**
@@ -132,7 +125,7 @@ The cloud is not a single technology; it's a vast ecosystem of services. The thr
 - **Cold Storage (Archiving):(Amazon S3 Glacier)** Extremely low-cost tiers (like  designed fordata that is rarely accessed but must be kept for long-term compliance or backup.
 - **Content Delivery Networks (CDN): (CloudFront, AzureCDN)** A global network of "Edge Locations" that **caches content closer to users to speed up the delivery** of web pages and video streams.
 
-### Databases
+## Databases
 Choosing between a relational and a NoSQL database **depends on your application's specific needs**. **Relational databases** are best for applications that require **structured data and transactional integrity**. while **NoSQL databases** are ideal for flexible, scalable **applications that handle large amounts of unstructured data**.
 
 - **RDS (Relational Database Service)(AWS RDS, Azure SQL Cloud SQL):**
@@ -170,7 +163,7 @@ How data is handled from creation to eventual deletion.
 **Lifecycle Policies:**
 You can **automate the movement of data between these tiers** using lifecycle policies. These are **rule-based policies that automatically transfer or delete objects based on a set of criteria**. For example, you can set a rule to move a file from a hot tier to a cool tier after 30 days and then to an archive tier after 90 days. This automation ensures that you are always using the most cost-effective storage class for your data, without any manual intervention. Effective data lifecycle management is critical for **cost optimization**, as it prevents you from paying for expensive, high-performance storage for data that is rarely used.
 
-##### Data Classification and Tiering:
+**Data Classification and Tiering:**
 Not all data is equally valuable or accessed with the same frequency. Cloud providers offer **different storage tiers to match your data's access patterns with the right cost**. Storage cost decreases and retieval cost increases for less frequently accessed data. 
 
 - **Hot Tier**: For **frequently accessed data** that requires low latency. It has the highest storage cost but the lowest access cost.
@@ -196,7 +189,7 @@ Not all data is equally valuable or accessed with the same frequency. Cloud prov
 - Security Guardrails: Private networking ensures your database is never exposed directly to the internet.
 - Storage Hyperscale: Move from gigabytes to petabytes without ever migrating your database engine.
 
-### Networking
+## Networking
 Cloud networking **transitions physical hardware into a Software-Defined Network (SDN)**. This allows for the creation of complex, multi-tier architectures that are highly isolated yet globally accessible.
 
 **Networking and Security:**
@@ -280,16 +273,22 @@ Why to use
 - Provide SSL termination (HTTPS) for your website
 - High availability across zones
 
-#### Practical
+**Practical:**
 **Creating VPC** 
+```
 Create VPC> VPC only> Name tag> IPv4 CIDR manual input(You decide the CIDR)/IPAM allocated IPv4 CIDR block(AWS IP Address Manager (IPAM) automatically allocates a CIDR block from a predefined IP pool.)> No IPv6 CIDR  block(resources inside that VPC cannot receive private/public IPv6 addresses from that VPC subnetting model.)>  Create VPC.
+```
 
 **Creating Subnet**
+```
 Create Subnet> Select VPC> Subnet Name> Select Availability Zone> Selct IPv4 Subnet CIDR block> Create Subnet
+```
 
 **Creating and Connecting Internet Gateway with VPC**
+```
 Creating Internet Gateway> Name Tag> Create Internet Gateway
 Internet Gateways> Select the IGW> Actions> Attach to VPC> Select the VPC> Attach Internet Gateway
+```
 
 # Serverless Computing:
 Serverless computing is **a cloud computing model in which the cloud provider automatically manages the servers, infrastructure, scaling, and maintenance, allowing developers to focus only on writing and deploying application code.** No need for capacity planning, patching and infrasructure maitenance. **Costs are calculated based on execution duration (milliseconds)and the number of requests**. It also provdides scaling, Ideal for startups and projects with unpredictable or"spiky" traffic patterns.
