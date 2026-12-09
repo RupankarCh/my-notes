@@ -780,10 +780,10 @@ CloudWatch> Metrics, All metrics, EC2 to check specific EC2 metrics.
 **CloudWatch Alarms** (Automated Alerts)
 **Alarm monitors one metric, Triggers action when threshold breached**.
 
-1.Three states: 0K (normal), ALARM (threshold exceeded), INSUFFICIENT_DATA
-2.Threshold types: Static (CPU > 80%) or Anomaly detection (Al-based)
-3.Actions: Send notification (SNS), Auto-scale resources, Stop/Terminate instance
-4.Evaluation: Choose how many periods must breach before alarming
+1. Three states: 0K (normal), ALARM (threshold exceeded), INSUFFICIENT_DATA
+2. Threshold types: Static (CPU > 80%) or Anomaly detection (Al-based)
+3. Actions: Send notification (SNS), Auto-scale resources, Stop/Terminate instance
+4. Evaluation: Choose how many periods must breach before alarming
 
 
 # AWS Lambda
@@ -793,23 +793,23 @@ Instead of managing servers, operating systems, scaling, or deployment infrastru
 - Auto scaling
 - Pay per execution (You don't need to pay even when nobody is using your app)
 
-## When to Use Serverless:
+**When to Use Serverless:**
 - Event-driven apps
 - APIs
 - Automation
 - File processing
 
-## When not to use Serverless:
+**When not to use Serverless:**
 - Long running tasks
 - Full control needed
 - Constant Workloads
 
-## CSP's Serverless Service Names
+**CSP's Serverless Service Names**
 - AWS-Lambda
 - Azure-Functions
 - GCP-Cloud Functions
 
-## Terms
+**Terms**
 - **ECR (Elastic Container Registry)** is a private repository that **stores and manages Docker container images**.Similar to Docker Hub, but managed by AWS.
 - **ECS(Elastic Container Service)** is the **orchestration service** that deploys, runs, and scales those containers.
 - **FaaS (Function as a Service)** cloud computing model where you **write and deploy small pieces of code called functions**, and the **cloud provider runs them only when triggered by an event**.
@@ -819,34 +819,34 @@ Instead of managing servers, operating systems, scaling, or deployment infrastru
 - **EventBridge** executes at a perticular time
 - GCP **Pub/Sub** Public means send message, Subscribe means receive message
 
-## AWS Lambda Function Creation Flow (Practical)
+**AWS Lambda Function Creation Flow (Practical)**
+```
 Lambda> Create function> Name it> select runtime> Create Function> Configuration> Triggers> Add trigger> Select Trigger, Bucket Name, Event Type, click I acknowledge, Add > Permissions> Resource-based policy statements, Add permissions> Enter Statement ID> Enter Principal> Select Action> Save> Code, Write Code> Deploy> Test 
+```
 
-## Scenario: If you build a WhatsApp notification system, which would you choose and why?
-
-### Why AWS Lambda
+**Why AWS Lambda**
 - Deep integrations (API Gateway, SQS, SNS, EventBridge)
 - Highly scalable & reliable
 - Strong IAM security
 - Widely used in production systems
 
-#### Architecture:
+**Architecture:**
 User Action> API Gateway> Lambda> SQS> Lambda> WhatsApp API
 
-### Why Azure Functions 
+**Why Azure Functions** 
 - Easy to develop (especially .NET)
 - Built-in bindings (less code)
 - Great for enterprise/internal tools
 
-#### Architecture:
+**Architecture:**
 HTTP Trigger> Function> Queue> Function> WhatsApp API
 
-### Why Google Cloud Functions
+**Why Google Cloud Functions**
 - Fast deployment
 - Cost-effective
 - Strong event-driven model (Pub/Sub)
 
-#### Architeqture:
+**Architeqture:**
 Event> Pub/Sub> Function> WhatsApp API
 
 GCP Generation 1 (Gen 1) and Generation 2 (Gen 2) refer to two different runtimes/architectures for serverless functions.
@@ -869,7 +869,7 @@ servers that forward internet traffic to multiple servers downstream.
 ## ELB (Elastic Load Balancer) Service
 managed load balancer.
 
-### Why ELB
+**Why ELB**
 - **auto upgrades, maintenance, high availability**
 - **Less Configuration** but more costly compared to load balancer configuration on EC2 Instances.
 
@@ -878,7 +878,7 @@ managed load balancer.
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/e56cd2f0-ccd5-42b0-b6d8-0c2f91114e66" />
 
 
-### Types of load balancer in AWS
+**Types of load balancer in AWS**
 - Application Load Balancer (HTTP/HTTPS only) - Layer 7
 - Network Load Balancer (TCP/UDP) - Layer 4
 - Gateway Load Balancer (GENEVE protocol on IP Packets) - Layer 3
@@ -892,7 +892,7 @@ managed load balancer.
 | **Network Load Balancer (NLB)**     | Layer 4 (Transport)   | High-performance apps, TCP/UDP traffic | TCP, UDP, TLS                | Ultra-low latency, static IP, handles millions of requests/sec |
 | **Gateway Load Balancer (GWLB)**    | Layer 3 + 4           | Security appliances, firewalls         | IP packets (GENEVE)          | Routes traffic through virtual firewalls / IDS / IPS           |
 
-Load Balancer Creation Practical:
+**Load Balancer Creation Practical:**
 Create 2 Instances with Amzon Linux> Don't select key pair because we dont need SSH capability we can use EC2 Instance Connect if we ever need to> Select existing security group, launch wizard 1(which will allows HTTP traffic and SSH traffic into our EC2 Instance> Add EC2 User Data in Advanced details
 ```
 #!/bin/bash
@@ -911,19 +911,20 @@ Note: You can check your instance heath by going to EC2> Target groups> Specific
 
 Outcome: Now you can access the website using the DNS name of the load balancer each time you refresh the website is switched between those two different instances.
 
-# Auto Scaling Groups (Saves Cost)
+**Auto Scaling Groups (Saves Cost)**
 - Scale Out (Add EC2 instances) to match an increased load
 - Scale in (remove EC2 instances) to match a decreased load
 - Automatically register new instances to a load balancer
 - Replace unhealthy instances
 
-Types of Scaling Strategies for ASG:
+**Types of Scaling Strategies for ASG:**
 - Manual Scaling
 - Dynamic Scaling: Respond to changing demand (e.g., Simple/Step Scaling: when a CloudWatch alarm is triggered (example CPU>70%) then add 2 units, Target Tracking Scaling: I want the average ASG CPU to stay at around 40%, Scheduled Scaling: Anticipate a scaling based on known usage patterns)
 - Predictive Scaling: Uses ML to predict future traffic ahead of time based on past records.
 
 
-## Pratical
+**Pratical**
+```
 EC2> Auto Scaling Groups, Create an Auto Scaling Group> Name It, Create a Launch Template> Name It, Select Instance Configuration, Enter the User Data, Create Launch Template> Select the Launch template, Next> Select the AZ you want the instances to be, and Balanced best effort, Next> Attach to an existing load balancer if load balancer already created, select target groups, Turn on Elastic Load Balancing health checks, Next> Desired capacity 2, max capacity can be hire than desired capacity, Next> Next> Next> Create Auto Scaling Group.
 
 EC2> Target Group> Click on the ASG> Health checks> Edit, (To change the health check timings)
@@ -935,8 +936,9 @@ EC2> Auto Scaling groups> ASG_name> Click on one Instance, Terminate Instance (T
 EC2> Auto Scaling groups> ASG_name> Details, Edit (To change the capacity of the ASG)
 
 EC2> Auto Scaling groups, Select the ASG and Delete (To terminate the instances)
+```
 
-## * **Custom VPC:** A private, isolated virtual network you create in the cloud to securely host and organize your resources.
+* **Custom VPC:** A private, isolated virtual network you create in the cloud to securely host and organize your resources.
 * **Public Subnet:** A designated range of IP addresses within a VPC that has a route directly to the internet.
 * **Internet Gateway:** A VPC component that enables communication and traffic flow between resources inside your VPC and the internet.
 * **Route Table:** A set of rules (routes) that determines where network traffic from your subnet or gateway is directed.
