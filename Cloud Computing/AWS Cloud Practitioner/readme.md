@@ -1275,12 +1275,58 @@ CloudWatch> Metrics, All metrics, EC2 to check specific EC2 metrics.
 
 # 5. AWS Identity and Access Management (IAM)
 
-### 5.1 AWS IAM
-**Definition:** AWS Identity and Access Management (IAM) controls who can access AWS resources and what actions they can perform.
+**AWS IAM**
+AWS Identity and Access Management (IAM) controls who can access AWS resources and what actions they can perform.
 
 **Remember:** IAM = Who can access what?
 
-### 5.2 IAM Users
+**IAM Guidelines & Best Practices:**
+- Don't use the root account except for AWS account setup
+- One physical user = One AWS user
+- Assign users to groups and assign permissions to groups
+- Create a strong password policy
+- Use and enforce the use of Multi Factor Authentication (MFA)
+- Create and use Roles for giving permissions to AWS services
+- Use Access Keys for Programmatic Access (CLI / SDK)
+- Audit permissions of your account using IAM Credentials Report & IAM Access Advisor
+- Never Share IAM users and Access Advisors
+
+**Shared Responsibility Model for IAM:**
+AWS Responsible for:
+- Infrastructure (global network security)
+- Configuration and vulnerability analysis
+- Compliance validation
+User Responsible for:
+- Users, Groups, Roles, Policies management and monitoring
+- Enable MFA on all accounts
+- Rotate all your keys often Use IAM tools to apply appropriate permissions
+- Analyze access patterns & review ermissions
+- Data protection
+- Application security
+- Identity & access management (IAM)
+- Configuration management
+- Patch management
+- Monitoring & logging
+
+<img width="1233" height="593" alt="Screenshot 2026-03-23 225741" src="https://github.com/user-attachments/assets/494f9eab-47e6-4a89-88c7-c4f77c187e3f" />
+
+**Best Use:**
+**Users and Groups:**
+- Root account created by default, shouldn't be used or shared
+- Users are people within your organization, and can be grouped
+- Groups only contain users, not other groups
+- Users don't have to belong to a group, and user can belong to multiple group
+
+**IAM Permissions:**
+- Users and Groups can be assigned a JSON documents called policies
+- These policies define the permissions of the users
+- In AWS you apply the least privilege principle: don't give more permissions than a user needs
+**Principal = "Who is allowed to access/use this function?"**
+
+**Multi-Session Support**
+It is used to **login to different accounts simultaniously on same window** of a browser.
+
+**IAM Users**
 **Definition:** An IAM user is an identity created within an AWS account for a person or application that requires AWS access.
 
 **Example:** Creating an IAM user for a developer.
@@ -1298,37 +1344,102 @@ CloudWatch> Metrics, All metrics, EC2 to check specific EC2 metrics.
 
 **Remember:** Groups = Manage permissions for multiple users.
 
-### 5.4 IAM Roles
+**IAM Roles**
 **Definition:** An IAM role is an identity with specific permissions that trusted users, applications, or AWS services can temporarily assume.
 
 **Example:** An EC2 instance assumes an IAM role to access an S3 bucket without storing permanent access keys.
 
 **Remember:** Role = Temporary AWS permissions.
 
-### 5.5 IAM Policies
-**Definition:** IAM policies are JSON documents that define which AWS actions are allowed or denied.
+**Creating a Role**
+```
+IAM> Roles> Create Role>AWS Service> Select Service> Next> Attach Policy> Next> Name Role> Create Role
+```
 
+**Attaching a Role to a Instance**
+```
+Select the instance Actions> Security> Modify> Select the Role and Update IAM role
+```
+
+**IAM Policies**
+**Definition:** IAM policies are JSON documents that define which AWS actions are allowed or denied.
+- Inline Policies: Policies for a Single user.
+- Group Policies: Policies for users of a perticular group
 **Example:** Allowing a user to read objects from an S3 bucket but not delete them.
 
 **Remember:** Policy = Rules of access.
 
-### 5.6 IAM Access Analyzer
+**IAM Access Analyzer**
 **Definition:** IAM Access Analyzer identifies unintended resource sharing and unused permissions to help maintain least-privilege access.
 
 **Remember:** Access Analyzer = Finds unnecessary access.
 
-### 5.7 IAM Identity Center (AWS SSO)
+**IAM Identity Center (AWS SSO)**
 **Definition:** IAM Identity Center provides centralized single sign-on (SSO) access to multiple AWS accounts and business applications.
 
 **Remember:** Identity Center = One login for multiple AWS accounts and applications.
 
-### IAM vs IAM Identity Center
+**IAM vs IAM Identity Center**
 
 | IAM | IAM Identity Center |
 |---|---|
 | Manages identities and permissions within AWS accounts. | Centrally manages workforce access across multiple AWS accounts. |
 | Supports IAM users, groups, and roles. | Supports centralized SSO. |
 | Commonly used for AWS resource access management. | Commonly used for employee access management. |
+
+**IAM Password Policy** (IAM>Account Settings>Edit Password Policy)
+- Strong passwords = higher security for your account
+- In AWS, you can setup a password policy:
+    - Set a minimum password length
+    - Require specific character types:
+      - including uppercase letters
+      - lowercase letters
+      - numbers
+      - non-alphanumeric characters
+    - Allow all IAM users to change their own passwords
+    - Require users to change their password after some time (password expiration)
+    - Prevent password re-use
+
+**Multi Factor Authentication MFA** (IAM>Security Credentials)
+- Users who have root access to your account and can possibly change configurations or delete resources in your AWS account.To be safe you want to protect your Root Accounts and IAM users, Use MFA = password you know + security device you own. Main benefit of MFA: if a password is stolen or hacked. the account is not compromised
+- MFA Device Options in AWS: Virtual MFA Device(Authy,Google Authenticator), Universal 2nd Factor (U2F) Security Key, Hardware Key Fob MFA Device.
+
+**IAM Security Tools**
+- IAM Credentials Report (account-level)
+    - a report that lists all your account's users and the status of their various credentials
+
+- IAM Access Advisor (user-level)
+    - Access advisor shows the service permissions granted to a user and when those services were last accessed.
+    - You can use this information to revise your policies.
+
+**Creating a Credential Report**
+```
+IAM> Credential Report> Download Credential Report>
+```
+
+**Creating IAM Access Advisor**
+```
+IAM> users> username> Access Advisor
+```
+Summary chart for **AWS IAM**:
+
+| Aspect / Feature | What It Means / Does | Key Detail or Rule |
+| --- | --- | --- |
+| **Service Scope** | Global identity & access control | Enforces authentication & authorization + **Least Privilege** |
+| **Root User** | Account owner identity | Lock down, enable MFA, avoid daily use |
+| **IAM Users & Groups** | Users = people/apps; Groups = collections of users | Groups **cannot** be nested inside other groups |
+| **IAM Roles** | Temporary credentials for services/apps/federation | No static password/keys; used by EC2, Lambda, CloudFormation |
+| **Principal** | Entity making a request or allowed access | User, role, service, or federated identity |
+| **Policies (JSON)** | Define `Effect`, `Principal`, `Action`, `Resource`, `Condition` | **Explicit `Deny` always overrides `Allow**` |
+| **Policy Types** | **Managed** (AWS/Customer reusable) vs. **Inline** (1-to-1 with identity) | Inline policies are deleted with the user/group/role |
+| **Multi-Session Support** | Sign in to multiple AWS identities/accounts at once | Works within the **same browser window** |
+| **Password Policy** | Rules for IAM user passwords | Length, character types, expiry, reuse block, self-change |
+| **MFA** | Password + 2nd factor | Virtual app (Google Authenticator/Authy), U2F key, or hardware fob |
+| **Access Methods** | **Console** (pass + MFA), **CLI** (access keys/STS), **SDK** (code/Boto3), **CloudShell** (browser CLI) | CLI is built on the Python SDK; CloudShell runs in-browser |
+| **CLI Setup & Check** | `aws --version` → `aws configure` → `aws iam list-users` | Access Key ID = username; Secret Access Key = password |
+| **Role Attachment** | Create role (`IAM` → `Roles`) & attach (`EC2` → `Actions` → `Security` → `Modify IAM role`) | Needs `iam:PassRole` when passing roles to services |
+| **Credentials Report** | **Account-level** audit of users & credential status | Shows passwords, MFA status, access key age/rotation |
+| **Access Advisor** | **Principal-level** view of granted vs. last-used services | Helps remove unused permissions over time |
 
 ---
 
