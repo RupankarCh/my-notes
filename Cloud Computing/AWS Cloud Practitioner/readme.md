@@ -397,8 +397,7 @@ A type of temporary storage that comes physically attached to the host machine r
 | Persistence | ❌ Temporary      | ✅ Permanent   |
 | Use Case    | Cache, temp data | OS, s |
 
-## EC2 Shared Responsibility Model:
-
+**EC2 Shared Responsibility Model:**
 AWS Manages:
 - Infrastructure
 - Replication of data for EFS drives and EBS volumes.
@@ -556,7 +555,6 @@ Lambda> Functions> function_name> Triggers, Add trigger> Select the trigger, Add
 ```
 Notes:
 - a function needs an IAM role to write on cloudwatch.
-- 
 
 # Networking
 ## VPC 
