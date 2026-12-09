@@ -557,7 +557,8 @@ Notes:
 - a function needs an IAM role to write on cloudwatch.
 
 # Networkin
-## VPC: your own private, logically isolated virtual network inside the AWS cloud where you launch and connect your resources
+## VPC: 
+your own private, logically isolated virtual network inside the AWS cloud where you launch and connect your resources
 
 
 **Practical Creating VPC:**
@@ -589,40 +590,21 @@ Create internet gateway> Name tag> create > attach to VPC> Auto assign public IP
 ## ELASTIC IP (EIP): 
 A static public IPv4 address in AWS that you can associate with an EC2 instance or other supported resources and keep even when the underlying instance is stopped or restarted.
 
-
 ---
 
-# AWS Databases & Storage Notes
-
+# AWS Databases & Storage:
 A **database** stores, organizes, and retrieves structured or semi-structured data efficiently.
 
-* **Data Access Flow:** `App` → `Firewall / Security Group` → `Database`
-* **Why Databases Beat Raw Storage (S3, EBS, EFS, Instance Store):**
-* Structured/indexed storage for fast querying and searching.
-* Defined relationships and ACID/transactional guarantees (depending on engine).
-* Rapid provisioning, high availability, and vertical/horizontal scaling.
-* Automated backups, restores, upgrades, and AWS-managed OS patching.
-
-
-
-### Managed vs. Unmanaged (Self-Managed) Databases
-
+**Managed vs. Unmanaged (Self-Managed) Databases:**
 * **Unmanaged (DB on EC2):** Full OS/root/SSH access and custom engine control, but you handle installation, OS patching, backups, clustering, and failover manually.
 * **Managed (RDS, Aurora, DynamoDB, etc.):** AWS automates provisioning, OS patching, continuous backups with **Point-in-Time Recovery (PITR)**, CloudWatch/Performance Insights monitoring, Read Replicas, Multi-AZ failover, and maintenance windows. *(Trade-off: no SSH access to the underlying host.)*
 
 ---
 
-## 1. Relational Databases (SQL / OLTP)
+**1. Relational Databases (SQL / OLTP)**
+Data is organized into **tables (rows & columns)** with fixed schemas, primary/foreign keys, and SQL queries. example of managed SQL services on AWS Amazon RDS, Amazon Aurora.
 
-Data is organized into **tables (rows & columns)** with fixed schemas, primary/foreign keys, and SQL queries.
-
-| Cloud Provider | Managed SQL Service |
-| --- | --- |
-| **AWS** | Amazon RDS, Amazon Aurora |
-| **Azure** | Azure SQL Database |
-| **GCP** | Cloud SQL, Cloud Spanner |
-
-### Amazon RDS (Relational Database Service)
+## Amazon RDS (Relational Database Service)
 
 * **Supported Engines:** MySQL, PostgreSQL, MariaDB, Oracle, Microsoft SQL Server, IBM Db2, and Amazon Aurora.
 * **Instance Roles:** **Primary (Master)** handles reads and writes; **Read Replicas (Standby/Slave)** handle read-only traffic.
@@ -631,17 +613,14 @@ Data is organized into **tables (rows & columns)** with fixed schemas, primary/f
 * **Read Replicas (Read Scalability):** Asynchronous replication (up to **15** replicas) to offload read-heavy traffic; replicas can be promoted to standalone databases.
 * **Multi-Region Read Replicas:** Cross-region replication for regional disaster recovery and low-latency local global reads (writes still route to the primary region; incurs cross-region data transfer costs).
 
-
-
-### Amazon Aurora & Aurora Serverless
+## Amazon Aurora & Aurora Serverless
 
 * **Architecture:** AWS-proprietary, cloud-optimized relational engine compatible with **MySQL** (up to 5x faster than standard RDS MySQL) and **PostgreSQL** (up to 3x faster than standard RDS PostgreSQL).
 * **Storage & Cost:** Distributed, fault-tolerant storage auto-scales in **10 GB** increments up to **256 TB** across 3 AZs (6 copies). Costs roughly ~20% more than standard RDS, often offset by higher throughput.
 * **Aurora Serverless:** Automatically starts up, shuts down, and scales compute capacity per second based on demand—ideal for intermittent, unpredictable, or dev/test workloads with zero capacity planning.
 * **Aurora DSQL:** Serverless, distributed SQL database (PostgreSQL-compatible) designed for virtually unlimited horizontal scale and active-active multi-region strong consistency.
 
-### Engine Selection Cheat Sheet
-
+**Engine Selection Cheat Sheet**
 | Workload / Use Case | Recommended Service / Engine |
 | --- | --- |
 | Simple web application | RDS MySQL / MariaDB |
@@ -653,7 +632,7 @@ Data is organized into **tables (rows & columns)** with fixed schemas, primary/f
 
 ---
 
-## 2. NoSQL Databases (Non-Relational)
+**2. NoSQL Databases (Non-Relational)**
 
 Flexible schemas (key-value, document, wide-column, graph) built for massive horizontal scale and low-latency access. *(Cross-cloud equivalents: AWS DynamoDB, Azure Cosmos DB, GCP Firestore / Bigtable.)*
 
@@ -665,33 +644,58 @@ Flexible schemas (key-value, document, wide-column, graph) built for massive hor
 * **DynamoDB Global Tables:** Multi-region, **active-active** replication allowing local reads and writes in every participating AWS Region.
 
 
-* **Amazon DocumentDB:** Managed JSON document database (**MongoDB-compatible**). Uses Aurora-style decoupled storage that auto-scales in **10 GB** increments across 3 AZs.
-* **Amazon Keyspaces:** Managed, serverless **Apache Cassandra-compatible** wide-column database.
-* **Amazon Neptune:** Managed **Graph** database (replicated across 3 AZs, up to 15 read replicas) optimized for highly connected relationships—social networks, fraud detection, recommendation engines, and knowledge graphs.
+## Amazon DocumentDB:
+Managed JSON document database (**MongoDB-compatible**). Uses Aurora-style decoupled storage that auto-scales in **10 GB** increments across 3 AZs.
+
+## Amazon Keyspaces:
+Managed, serverless **Apache Cassandra-compatible** wide-column database.
+
+## Amazon Neptune:
+Managed **Graph** database (replicated across 3 AZs, up to 15 read replicas) optimized for highly connected relationships—social networks, fraud detection, recommendation engines, and knowledge graphs.
 
 ---
 
-## 3. In-Memory & Caching Services
+**3. In-Memory & Caching Services**
 
-* **Amazon ElastiCache:** Managed **in-memory caching** supporting **Valkey**, **Redis OSS**, and **Memcached**. Offloads read-heavy database queries and stores ephemeral session state with sub-millisecond latency.
-* **Amazon MemoryDB:** Durable, **in-memory primary database** (compatible with Valkey and Redis OSS) that uses a Multi-AZ transactional log so data persists safely across restarts while keeping microsecond read performance.
+## Amazon ElastiCache:
+Managed **in-memory caching** supporting **Valkey**, **Redis OSS**, and **Memcached**. Offloads read-heavy database queries and stores ephemeral session state with sub-millisecond latency.
+
+## Amazon MemoryDB:
+Durable, **in-memory primary database** (compatible with Valkey and Redis OSS) that uses a Multi-AZ transactional log so data persists safely across restarts while keeping microsecond read performance.
 
 ---
 
-## 4. Analytics, Data Warehousing & Specialized Databases
+**4. Analytics, Data Warehousing & Specialized Databases**
 
-* **Amazon Redshift & Redshift Serverless:**
-* **OLAP** (Online Analytical Processing) petabyte-scale data warehouse using **columnar storage** and **Massively Parallel Processing (MPP)** with a PostgreSQL-based SQL interface.
-* **Redshift Serverless** automatically provisions and scales compute for variable BI/reporting workloads without cluster management.
+## Amazon Redshift:
+A fully managed, petabyte-scale cloud data warehouse service designed for fast data analytics and business intelligence (BI) using standard SQL.
 
+## OLAP(Online Analytical Processing):
+petabyte-scale data warehouse using **columnar storage** and **Massively Parallel Processing (MPP)** with a PostgreSQL-based SQL interface.
 
-* **Amazon Athena:** Serverless interactive SQL query engine (built on Trino/Presto) that queries data directly in **Amazon S3** (CSV, JSON, ORC, Avro, **Parquet**). Priced at **$5.00 per TB scanned**—use columnar/compressed formats like Parquet and partitioning to cut scan costs.
-* **Amazon EMR (Elastic MapReduce):** Managed big-data clusters running **Apache Hadoop, Spark, Hive, HBase, Presto, and Flink** on EC2 (supports Spot Instances & auto-scaling) for large-scale data processing and ML.
-* **AWS Glue:** Serverless **ETL** (Extract, Transform, Load) service and central **Glue Data Catalog** used by Athena, Redshift, and EMR to discover schemas.
-* **Amazon QuickSight:** Serverless, ML-powered **Business Intelligence (BI)** service for interactive dashboards (per-session pricing) integrating with S3, Athena, RDS, Aurora, and Redshift.
-* **Amazon Timestream:** Serverless **time-series database** for IoT telemetry, metrics, and event logs—automatically tiers recent data in memory and historical data to magnetic storage.
-* **Amazon Managed Blockchain:** Managed service to join public networks or build private consortium networks using **Hyperledger Fabric** or **Ethereum**.
-* **AWS Database Migration Service (DMS):** Migrates databases to AWS with minimal downtime (source stays live during migration). Supports **homogeneous** (e.g., Oracle → Oracle) and **heterogeneous** (e.g., SQL Server → Aurora, using the AWS Schema Conversion Tool) migrations.
+## Redshift Serverless:
+automatically provisions and scales compute for variable BI/reporting workloads without cluster management.
+
+## Amazon Athena:
+Serverless interactive SQL query engine (built on Trino/Presto) that queries data directly in **Amazon S3** (CSV, JSON, ORC, Avro, **Parquet**). Priced at **$5.00 per TB scanned**—use columnar/compressed formats like Parquet and partitioning to cut scan costs.
+
+## Amazon EMR (Elastic MapReduce):
+Managed big-data clusters running **Apache Hadoop, Spark, Hive, HBase, Presto, and Flink** on EC2 (supports Spot Instances & auto-scaling) for large-scale data processing and ML.
+
+## AWS Glue:
+Serverless **ETL** (Extract, Transform, Load) service and central **Glue Data Catalog** used by Athena, Redshift, and EMR to discover schemas.
+
+## Amazon QuickSight:
+Serverless, ML-powered **Business Intelligence (BI)** service for interactive dashboards (per-session pricing) integrating with S3, Athena, RDS, Aurora, and Redshift.
+
+## Amazon Timestream:
+Serverless **time-series database** for IoT telemetry, metrics, and event logs—automatically tiers recent data in memory and historical data to magnetic storage.
+
+## Amazon Managed Blockchain:
+Managed service to join public networks or build private consortium networks using **Hyperledger Fabric** or **Ethereum**.
+
+## AWS Database Migration Service (DMS):
+Migrates databases to AWS with minimal downtime (source stays live during migration). Supports **homogeneous** (e.g., Oracle → Oracle) and **heterogeneous** (e.g., SQL Server → Aurora, using the AWS Schema Conversion Tool) migrations.
 
 ---
 
@@ -723,8 +727,7 @@ Flexible schemas (key-value, document, wide-column, graph) built for massive hor
 
 ---
 
-## 7. Appendix: Amazon S3 (Object Storage) Basics
-
+## Amazon S3 (Object Storage) Basics:
 Unlike hierarchical file systems, **Amazon S3** uses a **flat namespace** where objects sit inside globally uniquely named buckets.
 
 * **Object Anatomy:** **Key** (full object path/name) + **Value/Data** (0 bytes up to **5 TB** per object) + **Metadata** (system & custom key-value tags) + optional **Version ID**.
