@@ -556,17 +556,21 @@ Lambda> Functions> function_name> Triggers, Add trigger> Select the trigger, Add
 Notes:
 - a function needs an IAM role to write on cloudwatch.
 
-# Networking
-## VPC 
-### Creating VPC
+# Networkin
+## VPC: your own private, logically isolated virtual network inside the AWS cloud where you launch and connect your resources
+
+
+**Practical Creating VPC:**
+```
 VPC> Create VPC> VPC only> Name tag> IPv4 CIDR manual input> 
 Create Subnet> 
 Create EC2 instance with the VPC and Subnet created
+```
 
-### AWS Internet Access Flow for a VPC
+**AWS Internet Access Flow for a VPC:**
 Create internet gateway> Name tag> create > attach to VPC> Auto assign public IP> Name the security group>
 
-## Network Security
+**Network Security**
 - AWS-Security Groups
 - Azure-NSG
 - GCP-Firewall Rules
@@ -582,7 +586,7 @@ Create internet gateway> Name tag> create > attach to VPC> Auto assign public IP
 | Automatic infrastructure redundancy | ❌              | ✅                   |
 | You pay EC2 + other resources       | ✅              | NAT Gateway pricing |
 
-## What is ELASTIC IP (EIP): 
+## ELASTIC IP (EIP): 
 A static public IPv4 address in AWS that you can associate with an EC2 instance or other supported resources and keep even when the underlying instance is stopped or restarted.
 
 
