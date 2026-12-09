@@ -324,6 +324,17 @@ Event-Driven Architecture (EDA) is an **architectural approach where the flow of
 - **Data Transformation**: Automatically cleaning or reformatting data as it enters a"Data Lake."
 - **IoT Backend**: Handling massive bursts of telemetry data from thousands of connected devices simultaneously.
 
+# Server:
+A server consists of Compute, Memory, Storage, Database, Network. 
+
+Problems with traditional IT approach
+- Pay for the rent for the data center
+- Pay for power supply, cooling, maintenance
+- Adding and replacing hardware takes time
+- Scaling is limited
+- Hire 24/7 team to monitor the infrastructure
+- How to deal with disasters? (earthquake, power shutdown, fire.. .)
+
 # Microservices Architecture:
 **Breaking a large application into small, independent, and specialized services. Services can be updated, tested, and deployed without rebooting the entire application. Communication happens over the network via standardized protocols (APIs).**
 
