@@ -727,37 +727,6 @@ Migrates databases to AWS with minimal downtime (source stays live during migrat
 
 ---
 
-## Amazon S3 (Object Storage) Basics:
-Unlike hierarchical file systems, **Amazon S3** uses a **flat namespace** where objects sit inside globally uniquely named buckets.
-
-* **Object Anatomy:** **Key** (full object path/name) + **Value/Data** (0 bytes up to **5 TB** per object) + **Metadata** (system & custom key-value tags) + optional **Version ID**.
-* **Durability & Availability:** S3 Standard automatically replicates objects across **at least 3 Availability Zones** within a region (99.999999999% — 11 nines of durability).
-* **Core Features:**
-* **Versioning:** Preserves, retrieves, and restores every version of an object (protects against accidental deletes/overwrites).
-* **Access Control:** Managed via **IAM Policies** (user/role permissions) and **S3 Bucket Policies** (resource-based JSON policies); **Block Public Access** is enabled by default.
-* **CORS (Cross-Origin Resource Sharing):** Browser security mechanism allowing a web page hosted in one origin/bucket to request resources from another origin/bucket.
-
-
-* **Static Website Hosting Steps:**
-1. Create a bucket and upload `index.html` and static assets.
-2. Open `Bucket` → `Properties` → **Static website hosting** → `Enable` → specify `index.html`.
-3. Open `Bucket` → `Permissions` → edit **Block public access** and uncheck *Block all public access*.
-4. Attach a public read **Bucket Policy** (recommended over legacy ACLs):
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": "*",
-      "Action": "s3:GetObject",
-      "Resource": "arn:aws:s3:::BUCKET_NAME/*"
-    }
-  ]
-}
-
-```
-
 # AWS CloudWatch (Metrics, Alarms, Dashboards)
 **CloudWatch monitors everything in real-time and enables centralized logging, automatically collects metrics from EC2, CPU, Lambda invocations, RDS connections.**
 
@@ -951,13 +920,24 @@ EC2> Auto Scaling groups, Select the ASG and Delete (To terminate the instances)
 <img width="1117" height="425" alt="image" src="https://github.com/user-attachments/assets/03f5cd9d-79e0-456e-b483-7134a1bba0c0" />
 
 # S3
+- Unlike hierarchical file systems, **Amazon S3** uses a **flat namespace** where objects sit inside globally uniquely named buckets.
 - allows people to store objects in buckets.
 - Buckets are defined at the region level but it's a global service.
 -  Naming
   - Shared Global Namespace - has a globally unique name (across all regions all accounts)
-  - Account Regional Namespace - allows for "reuse" of the same bucket name across regions
+  - Account Regional Namespace - allows for "reuse" of the same bucket name across regions.
+- * **Durability & Availability:** S3 Standard automatically replicates objects across **at least 3 Availability Zones** within a region (99.999999999% — 11 nines of durability).
+- **Core Features:**
+- **Versioning:** Preserves, retrieves, and restores every version of an object (protects against accidental deletes/overwrites).
+- **Access Control:** Managed via **IAM Policies** (user/role permissions) and **S3 Bucket Policies** (resource-based JSON policies); **Block Public Access** is enabled by default.
+- **CORS (Cross-Origin Resource Sharing):** Browser security mechanism allowing a web page hosted in one origin/bucket to request resources from another origin/bucket.
 
-Use Cases:
+**Terms:**
+- **Durability: How many times a object is going to be available and not lost by Amazon S3**. It's 11 9s which means (99.999999999% Durability for all storage classes)
+- **Availability: Measures how readily available a S3 service is**. S3 has 99.99% availability which means not available 53 minutes a year.
+
+
+**Use Cases:**
 - Backup and storage
 - Disaster Recovery
 - Archive
@@ -967,9 +947,10 @@ Use Cases:
 - Data lakes and big data analytics
 - Software Delivery
 
-Objects:
+**Objects:**
 Every file is the key there is no concepts of directories here. Max object size is 50TB, if uploading more than 5GB must use multi-part upload.
 - Objects(files) have a key
+- Object Anatomy: Key (full object path/name) + Value/Data (0 bytes up to 5 TB per object) + Metadata (system & custom key-value tags) + optional Version ID.
 - **The key IS the full path to the object**.:
   - s3://my-bucket/my_file.txt
 - The key is composed of prefix + object name
@@ -977,7 +958,7 @@ Every file is the key there is no concepts of directories here. Max object size 
 - Tags (Unicode key / value pair — up to IO) — useful for security / lifecycle
 - Version ID (if versioning is enabled) 
 
-Practical S3 Bucket Creation :
+**Practical S3 Bucket Creation :**
 ```
 Create bucket>
 General for Normal use case
@@ -1030,20 +1011,33 @@ Amazon Resource Name (ARN) - Copy and paste the ARN from the Edit bucket policy 
 Paste it into your Policy and Save Changes
 ```
 
-S3 - Static Website Hosting:
+**Practical S3 - Static Website Hosting:**
 - S3 can host static websites and have them accessible on the Internet
 - The website URL will be (depending on the region)
 - You need to make your bucket public readable otherwise you will get 403 error.
 
+* **Static Website Hosting Steps:**
+1. Create a bucket and upload `index.html` and static assets.
+2. Open `Bucket` → `Properties` → **Static website hosting** → `Enable` → specify `index.html`.
+3. Open `Bucket` → `Permissions` → edit **Block public access** and uncheck *Block all public access*.
+4. Attach a public read **Bucket Policy** (recommended over legacy ACLs):
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::BUCKET_NAME/*"
+    }
+  ]
+}
 
-Practical Static Website Hosting:
-```
-S3 > Buckets> <Bucket_name> > Properties > Static Website Hosting, Edit and Enable, Specify the Index document. Save Changes.
-Upload the index file into the bucket.
-Go to properties again to see the website URL
 ```
 
-## Amazon S3 -Versioning
+
+**Amazon S3 -Versioning**
 - You can version your files in Amazon S3
 - It is enabled at the bucket level
 - Same key overwrite will change the "version": l, 2, 3.
@@ -1054,7 +1048,7 @@ Go to properties again to see the website URL
 - Any file that is not versioned prior to enabling versioning, will have version ID as "null"
 - Suspending versioning does not delete the previous versions
 
-Practical Versioning:
+**Practical Versioning:**
 ```
 Buckets > <Bucket_name> > Properties, Bucket Versioning Edit > Enable (To enable versioning in a bucket
 
@@ -1063,7 +1057,7 @@ Buckets > <Bucket_Name>, Objects > Show versions (To see object versions)
 Buckets > <Bucket_Name>, Objects, select the object versioned > Delete (To roll back to previous version, If bucket versioning is enabled object will provide a delete marker on it when attempted to deleted and if the marker is removed we can get back the object)
 ```
 
-## S3 Replication (CRR & SRR)
+**S3 Replication (CRR & SRR)**
 
 - Must **enable Versioning** in source and destination buckets
 - CRR Cross Region Replication
@@ -1076,14 +1070,14 @@ Buckets > <Bucket_Name>, Objects, select the object versioned > Delete (To roll 
 - CRR - compliance, lower latency access, replication across accounts
 - SRR - log aggregation, live replication between production and test accounts
 
-Practical
+**Practical**
 ```
 Create <origin> bucket, Name it, Select Region, Enable Versioning  > Create <target> Bucket, Name it, Select Region(Same or different), Enable Versioning (To create the two bucket)
 
 Management, Create Replication rule > Name it, Status Enabled, Source Bucket Apply to all objects in the bucket, Choose a bucket in this account, Browse Buckets Select the <target_bucket_name>, IAM role create new role, save  (Now you can upload object to the origin bucket and it will be replicated to the target bucket, with same version ID)
 ```
 
-## S3 Storage Classes
+**S3 Storage Classes**
 - Amazon S3 Standard-General Purpose
 - Amazon S3 Standard-Infrequent Access (IA)
 - Amazon S3 One Zone-Infrequent Access
@@ -1092,13 +1086,7 @@ Management, Create Replication rule > Name it, Status Enabled, Source Bucket App
 - Amazon S3 Glacier Deep Archive
 - Amazon S3 Intelligent Tiering
 
-Can move between classes manually or using S3 Lifecycle configurations
-
-**Durability: How many times a object is going to be available and not lost by Amazon S3**. It's 11 9s which means (99.999999999% Durability for all storage classes)
-
-**Availability: Measures how readily available a S3 service is**. S3 has 99.99% availability which means not available 53 minutes a year.
-
-**Use Case of each Class:**
+**Use Case of each Class:** (Can move between classes manually or using S3 Lifecycle configurations)
 - **Infrequent** Access: **data that is less frequently accessed, but requires rapid access when needed**, Lower cost than S3 Standard.
  - Amazon **S3 Infrequent Access (IA)**: 99.9% Availability, Disaster Recovery, Backups etc.
  - Amazon **S3 One Zone-Infrequent Access**: High Durability in a single AZ but data lost when AZ is destroyed. 99.5% Availability
@@ -1138,17 +1126,17 @@ Buckets > <Bucket_name>, Management > Create Life Cycle Rule > Name it, Apply to
 - **Co-locate your storage and compute resources in the same AZ (reduces latency)**
 - Use cases: **latency-sensitive apps, data-intensive apps,Al & ML training, financial modeling, media processing, HPC**... Best integrated with SageMaker Model Training, Athena, EMR, Glue...
 
-## S3 Encryption
+**S3 Encryption**
 - **Server Side** Encryption(Default): Each **uploaded object will be encrypted by amazon S3**
 - **Client Side** Encryption: **User encrypts the file before uploading it**.
 
-## IAM Access Analyzer for S3 
+**IAM Access Analyzer for S3** 
 **Find resources in your account which is shared with other entities.**
 - Ensures that only intended people have access to your S3 buckets
 - Example: publicly accessible bucket, bucket shared with other AWS account...
 - Evaluates S3 Bucket Policies, S3 ACLs, S3 Access Point Policies
 
-## Shared Responsibility Model for S3
+**Shared Responsibility Model for S3**
 
 AWS:
 - **Infrastructure** (global security, durability, availability, sustain concurrent loss of data in two facilities)
@@ -1185,10 +1173,10 @@ Snow family > Create new job, Name it, Choose Job type > Next, Select the Snow d
 - You **pay for device usage and data transfer out of AWS**
 - **Data transfer IN to Amazon S3 is $0.00 per GB**
 
-## S3 Storage Gateway:
+**S3 Storage Gateway:**
 **Bridge between on-premises data and clouud data** in S3. Used for **exposing cloud storage data to on-premises you have to use aws storage gateway**.
 
-## S3 Summary
+**S3 Summary**
 - Buckets vs Objects: Buckets have global unique name, tied to a region
 - S3 security: IAM policy, S3 Bucket Policy (public access), S3 Encryption
 - S3 Websites: host a static website on Amazon S3
