@@ -1273,7 +1273,7 @@ CloudWatch> Metrics, All metrics, EC2 to check specific EC2 metrics.
 
 ---
 
-# 5. AWS Identity and Access Management (IAM)
+# Identity and Access Management (IAM)
 
 **AWS IAM**
 AWS Identity and Access Management (IAM) controls who can access AWS resources and what actions they can perform.
@@ -1331,7 +1331,7 @@ It is used to **login to different accounts simultaniously on same window** of a
 
 **Example:** Creating an IAM user for a developer.
 
-### 5.3 IAM Groups
+**IAM Groups**
 **Definition:** IAM groups allow administrators to organize users based on their roles and assign permissions to multiple users together.
 
 **Common Groups:**
@@ -1445,7 +1445,7 @@ Summary chart for **AWS IAM**:
 
 # 6. AWS Authentication and Access Security
 
-### 6.1 AWS Root Account
+**AWS Root Account**
 **Definition:** The AWS root user is the original identity created when an AWS account is registered and has complete access to that account.
 
 **Important Root Account Activities:**
@@ -1465,7 +1465,7 @@ Summary chart for **AWS IAM**:
 
 **Remember:** Root Account = Complete control over an AWS account.
 
-### 6.2 Password Policy
+**Password Policy**
 **Definition:** An IAM password policy defines rules that users must follow when creating or changing their passwords.
 
 **Common Rules:**
@@ -1477,12 +1477,12 @@ Summary chart for **AWS IAM**:
 
 **Remember:** Password Policy = Rules for strong passwords.
 
-### 6.3 Security Token Service (STS)
+**Security Token Service (STS)**
 **Definition:** AWS Security Token Service (STS) generates temporary security credentials that allow users and applications to access AWS resources.
 
 **Remember:** STS = Temporary security credentials.
 
-### 6.4 AWS Access Keys
+**AWS Access Keys**
 **Definition:** AWS Access Keys are credentials used to authenticate programmatic requests to AWS through the CLI, SDKs, and APIs.
 
 **Two Components:**
@@ -1491,7 +1491,7 @@ Summary chart for **AWS IAM**:
 
 **Remember:** Access Keys = Credentials for programmatic AWS access.
 
-### 6.5 AWS Multi-Factor Authentication (MFA)
+**AWS Multi-Factor Authentication (MFA)**
 **Definition:** MFA adds an additional authentication layer by requiring users to provide another verification method besides their password.
 
 **AWS MFA Options:**
@@ -1505,7 +1505,7 @@ Summary chart for **AWS IAM**:
 
 **Remember:** MFA = Password + Additional verification.
 
-### 6.6 Passkeys
+**Passkeys**
 **Definition:** Passkeys are passwordless authentication credentials based on FIDO standards that use biometrics or a device PIN for secure sign-in.
 
 **Key Benefits:**
@@ -1519,12 +1519,12 @@ Summary chart for **AWS IAM**:
 
 # 7. AWS Access Management Concepts
 
-### 7.1 Identity-Based Policies
+**Identity-Based Policies**
 **Definition:** Identity-based policies are attached to IAM users, groups, or roles to define what actions they can perform on AWS resources.
 
 **Example:** Allowing an IAM user to access an S3 bucket.
 
-### 7.2 Resource-Based Policies
+**Resource-Based Policies**
 **Definition:** Resource-based policies are attached directly to AWS resources and define who can access those resources and what actions they can perform.
 
 **Example:** An S3 bucket policy allowing another AWS account to access the bucket.
@@ -1537,19 +1537,19 @@ Summary chart for **AWS IAM**:
 | Defines what an identity can do. | Defines who can access a resource. |
 | Example: IAM user policy. | Example: S3 bucket policy. |
 
-### 7.3 Cross-Account Roles
+**Cross-Account Roles**
 **Definition:** Cross-account roles allow users or services from one AWS account to access resources in another AWS account without creating separate IAM users in both accounts.
 
 **Remember:** Cross-account role = Access another AWS account securely.
 
-### 7.4 Least Privilege Principle
+**Least Privilege Principle**
 **Definition:** The principle of least privilege means giving users and services only the minimum permissions required to perform their tasks.
 
 **Example:** A developer who only needs to view S3 files should not receive permission to delete buckets.
 
 **Remember:** Least Privilege = Only the permissions you need.
 
-### 7.5 AWS CloudFormation
+# AWS CloudFormation
 **Definition:** AWS CloudFormation is an Infrastructure as Code (IaC) service that creates and manages AWS resources using using JSON or YAML templates.
 
 **Security Benefits:**
@@ -1564,7 +1564,7 @@ Summary chart for **AWS IAM**:
 
 # 8. AWS Systems Manager and Configuration Management
 
-### 8.1 AWS Systems Manager (SSM)
+## AWS Systems Manager (SSM)
 **Definition:** AWS Systems Manager is a centralized service for managing, monitoring, and automating operational tasks across AWS, on-premises, and supported multicloud resources.
 
 **Uses:**
@@ -1576,7 +1576,7 @@ Summary chart for **AWS IAM**:
 
 **Remember:** Systems Manager = Manage servers from one place.
 
-### 8.2 Systems Manager Parameter Store
+**Systems Manager Parameter Store**
 **Definition:** Parameter Store is a centralized service for storing configuration data and secrets in a hierarchical structure.
 
 **Features:**
@@ -1587,7 +1587,7 @@ Summary chart for **AWS IAM**:
 
 **Remember:** Parameter Store = Stores configuration values and secrets.
 
-### Parameter Store vs Secrets Manager
+**Parameter Store vs Secrets Manager**
 
 | Parameter Store | Secrets Manager |
 |---|---|
@@ -1598,7 +1598,7 @@ Summary chart for **AWS IAM**:
 
 ---
 
-# 9. Important AWS Security Concepts – Last-Minute Revision
+**Important AWS Security Concepts – Last-Minute Revision**
 
 | AWS Service / Concept | One-Line Definition |
 |---|---|
@@ -1633,7 +1633,7 @@ Summary chart for **AWS IAM**:
 | CloudFormation | Creates infrastructure using code. |
 | Root Account | Has complete account-level access. |
 
-## 10. Five Important Security Principles to Remember
+**Five Important Security Principles to Remember**
 
 1. **Least Privilege:** Give only the minimum permissions required.
 2. **Defense in Depth:** Use multiple layers of security instead of relying on one.
@@ -1643,7 +1643,7 @@ Summary chart for **AWS IAM**:
 
 ---
 
-### Quick Memory Trick: AWS Security Services
+**Quick Memory Trick: AWS Security Services**
 
 Remember these five groups:
 
@@ -1654,21 +1654,6 @@ Remember these five groups:
 | Monitoring & Logging | CloudTrail, CloudWatch, X-Ray, VPC Flow Logs | Record and monitor activities. |
 | Identity & Access | IAM, STS, Identity Center, MFA | Control who gets access. |
 | Encryption & Secrets | KMS, CloudHSM, Secrets Manager, ACM | Protect data and credentials. |
-
-**Exam tip:** Pay special attention to the differences between:
-- GuardDuty vs Inspector vs Security Hub.
-- CloudTrail vs CloudWatch.
-- IAM User vs IAM Role.
-- IAM vs IAM Identity Center.
-- Identity-Based vs Resource-Based Policies.
-- KMS vs CloudHSM.
-- Parameter Store vs Secrets Manager.
-- Shield Standard vs Shield Advanced.
-
-These comparisons help you understand the services rather than simply memorizing their definitions.
-
-
-Here is a clean, study-ready note organizing your AWS firewall concepts along with key architectural details and distinctions.
 
 ---
 
