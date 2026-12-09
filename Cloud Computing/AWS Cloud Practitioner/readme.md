@@ -1256,7 +1256,7 @@ AWS Security focuses on protecting cloud resources, applications, data, identiti
 
 ---
 
-## 2. AWS Services for Capturing Logs
+**2. AWS Services for Capturing Logs**
 
 | AWS Service | Easy Definition |
 |---|---|
@@ -1312,7 +1312,7 @@ CloudWatch> Metrics, All metrics, EC2 to check specific EC2 metrics.
 
 ---
 
-# 3. AWS Audit and Compliance Services
+**3. AWS Audit and Compliance Services**
 
 ## 3.1 AWS CloudTrail
 **Definition:** AWS CloudTrail records user activities and API calls made through the AWS Management Console, CLI, and SDKs.
@@ -1352,7 +1352,7 @@ CloudWatch> Metrics, All metrics, EC2 to check specific EC2 metrics.
 
 ---
 
-# 4. AWS Encryption and Key Management
+**4. AWS Encryption and Key Management**
 
 ## 4.1 AWS KMS (Key Management Service)
 **Definition:** AWS KMS is a managed service that allows you to create, manage, and control cryptographic keys used for encryption and decryption.
