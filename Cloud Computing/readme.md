@@ -1,6 +1,11 @@
 # Introduction to Cloud Computing
 What is Cloud Computing?
-Cloud computing is the **on-demand delivery of IT resources and applications over the internet with pay-as-you-go pricing**. Instead of owning and maintaining your own physical data centers and servers, you can access computing power, storage, and databases from a cloud provider like Amazon Web Services (AWS), Microsoft Azure, or Google Cloud Platform (GCP). This model offers several benefits, including:
+- **Cloud computing is the on-demand delivery of compute power, database storage, applications, and other IT resources.** Through a cloud services platform with pay-as-you-go pricing
+- You can provision exactly the right type and size of computing resources you need
+- You can access as many resources as you need, almost instantly
+- Simple way to access servers, storage, databases and a set of application services
+- CSP owns and maintains the network-connected hardware required for these application services, while you provision and use what you need via a web application.
+This model offers several benefits, including:
 
 **Features/Benifits of Cloud Computing:**
 - **On-Demand IT Delivery:** Instant access to compute, storage and database resources via internet.
@@ -15,7 +20,7 @@ Cloud computing is the **on-demand delivery of IT resources and applications ove
 - **Vertical Scalability:** Increase in the **power of current infrastructure**.
 - **Horizontal Scalability:** Increase in the **number of current infrastructure**. example service-**Auto Scaling Group, Load Balancer**
 
-Advantages of High Availability:
+**Advantages of High Availability:**
 - Fault tolerance and reliability
 - Minimal downtime and business continuity
 - Scalability and performance optimization
@@ -23,7 +28,7 @@ Advantages of High Availability:
 - Cost efficiency
 - Data protection and security
 
-Advantages of Elasticity:
+**Advantages of Elasticity:**
 - Automatic scaling
 - Cost optimization
 - Improved performance
@@ -36,25 +41,6 @@ Advantages of Elasticity:
 - Scalability and adaptability
 - Cost efficiency
 - Competitive advantage
-
-# Server:
-A server consists of Compute, Memory, Storage, Database, Network. 
-
-Problems with traditional IT approach
-- Pay for the rent for the data center
-- Pay for power supply, cooling, maintenance
-- Adding and replacing hardware takes time
-- Scaling is limited
-- Hire 24/7 team to monitor the infrastructure
-- How to deal with disasters? (earthquake, power shutdown, fire.. .)
-
-# Cloud Computing:
-What is Cloud Computing?
-- **Cloud computing is the on-demand delivery of compute power, database storage, applications, and other IT resources.** Through a cloud services platform with pay-as-you-go pricing
-- You can provision exactly the right type and size of computing resources you need
-- You can access as many resources as you need, almost instantly
-- Simple way to access servers, storage, databases and a set of application services
-- CSP owns and maintains the network-connected hardware required for these application services, while you provision and use what you need via a web application.
 
 # Cloud Deployment Models
 Cloud services are delivered in different ways to suit various business needs, balancing control, cost, scalability, and security.
@@ -91,7 +77,7 @@ Cloud services are delivered in different ways to suit various business needs, b
 
 <img width="1136" height="334" alt="image" src="https://github.com/user-attachments/assets/86ac24fd-c8e9-4f96-9353-99106206cda1" />
 
-### Types of Cloud service models:
+# Types of Cloud service models:
 
 **Infrastructure as a Service (IaaS)**
 - You get access to fundamental computing resources like virtual machines, storage, and networking. You manage the operating system and applications. Example Providers Amazon Web Services EC2, Microsoft Azure VM.
