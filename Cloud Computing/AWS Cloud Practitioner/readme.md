@@ -56,7 +56,7 @@ It splits cloud security and compliance into two parts: AWS handles security of 
 - Launch: Deliver pilots in production and demonstrate incremental business value.
 - Scale: expand pilots and business value to desired scale
 
-Cloud Adoption Strategies
+**Cloud Adoption Strategies:**
 - Catalyze organizational change
 - Accelerate value realization
 - Mitigate transformation risks
@@ -73,7 +73,7 @@ Cloud Adoption Strategies
 - Replatform: Optimizing applications while migrating to aws
 - Refactor or Re-Architect: redesigning applications to fully leverage cloud native capabilities.
 
-Common Data Migration Strategies at AWS:
+**Common Data Migration Strategies at AWS:**
 - Database Migration Service (DMS), which enables continuous replication and supports heterogeneous database migrations
 
 **AWS Migration Services for Licensing Optimization**
@@ -87,7 +87,7 @@ Common Data Migration Strategies at AWS:
 - **AWS Local Zone**s: Places core AWS compute, storage, and database infrastructure in major metro areas close to end users to deliver single-digit millisecond latency without needing your own physical data center
 - **AWS Snow Family**: Provides rugged, portable physical devices for offline bulk data migration and local edge computing in remote or disconnected environments with limited network connectivity
 
-# Billing and Cost Management:
+**Billing and Cost Management:**
 AWS savings plans offer up to 72% savings compared to on-demand pricing.
 
 **Practicals:**
