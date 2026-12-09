@@ -363,6 +363,40 @@ FSx for NetApp ONTAP
 - FSx for Windows: Network File System for Windows servers
 - FSx for Lustre: High Performance Computing Linux file system
 
+# AWS Batch: 
+AWS Batch is a fully managed service that plans, schedules, and executes large-scale, asynchronous batch computing workloads on AWS. a fully managed service that plans, schedules, and executes large-scale, asynchronous batch computing workloads on AWS. It automatically provisions and scales compute resources based on job volume and resource requirements.
+
+- we create Jobs/Tasks
+- We submit job to the queue
+- AWS batch will schedule them based on priority based on available resources.
+- Job Definition-Specify each job should run
+- Environment-Where we execute the jobs.
+
+# AWS Elastic Beanstalk: 
+A fully managed service that simplifies the deployment and scaling of web applications and services. so that developers can focus on coding rather than managing infra.
+
+## AWS Auto Scaling / EC2 Auto Scaling: 
+A Compute / Management service that scales resources (and Auto Scaling Groups and Launch Templates are features inside Amazon EC2).
+
+**AWS Auto Scaling Services:**
+- Auto-Scaling Group
+ - On Demand
+ - Launch Template(Predictively)
+
+**AWS Load Balancing:**
+- **Application Load Balancer (ALB)** for HTTP/HTTPS traffic
+- **Network Load Balancer (NLB)** for TCP/UDP/TLS traffic Layer 4
+- **Classic Load Balancer (CLB)** for EC2
+- **Gateway Load Balancer (GLB)** for managing 3rd party virtual appliances
+
+**AWS Local Zones:** An extension of AWS region where you can run your latency sensitive applications each local zone must be connected to a region. a type of AWS infrastructure deployment that places core compute, storage, database, and other select services close to major population, industry, and IT centers where no full AWS Region exists.
+
+## AWS Outposts:
+AWS Outposts is a fully managed service that extends AWS infrastructure, services, and APIs to on-premises locations, providing a consistent hybrid cloud experience
+
+## AWS Wavelength: 
+Amazon Wavelength is a cloud computing service designed to bring AWS infrastructure closer to mobile users by deploying compute and storage resources at the edge of 5G networks
+
 # Containerization and Orchastration
 ## ECS (Elastic Container Service)
 An AWS-managed container orchestration service that lets you deploy, run, scale, and manage containerized applications without managing your own container control plane. Developers can define and run multi-container applications using Docker Compose, making it easy to transition existing workflows to AWS.
@@ -433,6 +467,9 @@ Lambda> Functions> function_name> Triggers, Add trigger> Select the trigger, Add
 Notes:
 - a function needs an IAM role to write on cloudwatch.
 
+## AWS Fargate: 
+A serverless compute engine that enables users to run containers without managing servers, allowing applications to scale automatically based on demand.
+
 # Networking
 ## VPC: 
 your own private, logically isolated virtual network inside the AWS cloud where you launch and connect your resources
@@ -472,6 +509,33 @@ A managed Network Address Translation service that lets resources in a private s
 ## ELASTIC IP (EIP): 
 A static public IPv4 address in AWS that you can associate with an EC2 instance or other supported resources and keep even when the underlying instance is stopped or restarted.
 
+## AWS Site-to-Site VPN (Managed)
+a fully managed service that creates a secure, encrypted IPsec connection between your on-premises network (such as a data center or branch office) and your Amazon VPCs or AWS Transit Gateway over the public internet using IPsec tunnels. Put Virtual Private Gateway on the route table of a private subnet it will become VPN only subnet.
+
+## AWS Direct Connect:
+Establishes a dedicated, private physical network connection between your on-premises data center, office, or colocation environment and AWS—completely bypassing the public internet.
+
+**AWS Support for Multi-Region Deployments:**
+## Amazon Route 53: 
+A scalable **cloud DNS (Domain Name System)** Routes user DNS traffic across multiple AWS Regions using latency, geolocation, or failover routing policies and health checks.
+
+## AWS Global Accelerator: 
+Directs user traffic over the low-latency AWS private backbone to healthy multi-region endpoints using static anycast IP addresses.
+
+## AWS Transit Gateway:
+A **central network hub (cloud router)** fully managed, regional Layer 3 virtual router that connects multiple VPCs, AWS accounts, on-premises networks, and VPNs across multiple AWS Regions via inter-region peering to centralize multi-region routing, together in one place instead of wiring up dozens of separate point-to-point connections, in a clean hub-and-spoke topology.
+
+- S3 Cross-Region Replication: Automatically copies new or updated S3 objects across different AWS Regions for low-latency regional access, compliance, or disaster recovery.
+- AWS CloudTrail: Records account API activity and management events across all AWS Regions into a central audit log for multi-region visibility and governance.
+
+**Local Gateway (LGW):** a Layer 3 virtual router that connects your AWS Outposts rack subnets to your on-premises network.
+
+**Local Network Interface (LNI):** a Layer 2 logical network interface attached directly to an EC2 instance running on AWS Outposts servers (compact 1U/2U rack-mountable servers).
+
+**Elastic Network Interface (ENI)** is a logical networking component in an Amazon VPC that represents a virtual network card, giving AWS resources like EC2 instances network connectivity.
+
+**Carrier Gateway:** specialized VPC networking component used exclusively with AWS Wavelength to connect edge compute workloads inside a telecom carrier's 5G network to mobile devices and the public internet.
+
 ---
 
 # AWS Databases & Storage:
@@ -480,8 +544,6 @@ A **database** stores, organizes, and retrieves structured or semi-structured da
 **Managed vs. Unmanaged (Self-Managed) Databases:**
 * **Unmanaged (DB on EC2):** Full OS/root/SSH access and custom engine control, but you handle installation, OS patching, backups, clustering, and failover manually.
 * **Managed (RDS, Aurora, DynamoDB, etc.):** AWS automates provisioning, OS patching, continuous backups with **Point-in-Time Recovery (PITR)**, CloudWatch/Performance Insights monitoring, Read Replicas, Multi-AZ failover, and maintenance windows. *(Trade-off: no SSH access to the underlying host.)*
-
----
 
 **1. Relational Databases (SQL / OLTP)**
 Data is organized into **tables (rows & columns)** with fixed schemas, primary/foreign keys, and SQL queries. example of managed SQL services on AWS Amazon RDS, Amazon Aurora.
@@ -1752,20 +1814,22 @@ An official AWS resource that provides insights, best practices, and technical g
 ## Amazon CloudFront (CDN):
 A global **Content Delivery Network** that caches static and dynamic web content (images, videos, APIs, scripts) at edge locations worldwide so users get fast, low-latency delivery closer to them.
 
-## Amazon Route 53: 
-A scalable **cloud DNS (Domain Name System)** and traffic-routing service that translates domain names (like `example.com`) into IP addresses and directs user traffic using routing policies and health checks.
-
 ## Amazon Cognito: 
 An **identity and user-management service** that handles sign-up, sign-in, access control, and social/enterprise login (like Google or SAML) for web and mobile apps.
-
-## AWS Transit Gateway:
-A **central network hub (cloud router)** that connects multiple VPCs, on-premises networks, and VPNs together in one place instead of wiring up dozens of separate point-to-point connections.
-
-## AWS Site-to-Site VPN:
-A **secure, encrypted IPsec connection** over the public internet linking an on-premises network or branch office to an AWS VPC or Transit Gateway.
 
 ## AWS Direct Connect:
 A **dedicated, private physical network connection** from an on-premises data center to AWS that bypasses the public internet for more consistent bandwidth and lower latency.
 
 ## Amazon Kinesis:
 A **real-time streaming data service** used to collect, buffer, and process high-throughput data streams (like logs, clickstreams, or IoT telemetry) as they arrive.
+
+# Automation:
+## Amazon Lightsail: A simplified cloud computing service designed to help users quickly deploy and manage applications and websites
+
+Key Lightsail Features
+- Easy-to-use instances
+- Managed databases
+- Container services
+- Load balancers
+- Block & object storage
+- Integrated Firewall
