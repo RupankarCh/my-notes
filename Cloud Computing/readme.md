@@ -290,10 +290,10 @@ Creating Internet Gateway> Name Tag> Create Internet Gateway
 Internet Gateways> Select the IGW> Actions> Attach to VPC> Select the VPC> Attach Internet Gateway
 ```
 
-# Serverless Computing:
+## Serverless Computing:
 Serverless computing is **a cloud computing model in which the cloud provider automatically manages the servers, infrastructure, scaling, and maintenance, allowing developers to focus only on writing and deploying application code.** No need for capacity planning, patching and infrasructure maitenance. **Costs are calculated based on execution duration (milliseconds)and the number of requests**. It also provdides scaling, Ideal for startups and projects with unpredictable or"spiky" traffic patterns.
 
-## Creating Event-Driven Serverless Apps:
+**Creating Event-Driven Serverless Apps:**
 Event-Driven Architecture (EDA) is an **architectural approach where the flow of an application is driven by events** (changes in state). **Event producers generate events, which are sent through an event broker (such as a message queue or event bus), and event consumers receive and process those events independently.**
 
 **Key Components of the EDA Ecosystem:**
@@ -317,7 +317,7 @@ Event-Driven Architecture (EDA) is an **architectural approach where the flow of
 - **Pay-per-Event**: You are **only billed for the specific resources used to process that one event**.
 - **Audit Trails**: **Every event can be logged**, providing a perfect history of how datamoved through your system.
 
-## When to Go Serverless (Use Cases)
+**When to Go Serverless (Use Cases)**
 - **Web Backends**: Handling API requests for mobile apps or single-page weba pplications.
 - **Real-time Image Processing**: Automatically resizing or watermarking photos the moment they are uploaded.
 - **Chatbots and Assistants**: Processing natural language requests without maintaining a persistent server connection.
@@ -341,7 +341,7 @@ Event-Driven Architecture (EDA) is an **architectural approach where the flow of
 - Complexity: Monoliths have high **code complexity**; Microservices have high "**network and operational" complexity**.
 - Reliability: In a Monolith, one error can crash the system; in Microservices, failure is isolated to a single component.
 
-The Challenges of Microservices
+**The Challenges of Microservices**
 - **Operational Overhead**: Managing 50 services is harder than managing one; it requires **automation (CI/CD) and orchestration (Kubernetes).**
 - **Data Consistency**: Keeping **data in sync across multiple databases** requires careful design (Eventual Consistency).
 - **Networking Hurdle**s: Services need a reliable way to find and talk to each other as frey move across different servers.
@@ -350,8 +350,7 @@ The Challenges of Microservices
 - Deployment Risks: Updating one service shouldn't risk the stability of the entire
 - The **Solution**: Combining Containerization (Docker) with Orchestration(Kubernetes).
 
-
-## Deploying Microservices:
+**Deploying Microservices:**
 **Docker: The Microservices Building Block**
 - Encapsulation: **Packages the service and its exact dependencies into a single, immutable file** (the Image).
 - **Portability**: The same image runs identically on a developer's Mac, a testing server, and the AWS/Azure cloud.
@@ -372,7 +371,8 @@ The Challenges of Microservices
 - Secret & Configuration Management: Securely **injects passwords and API keys into containers without hardcoding them** in the image.
 - Storage Orchestration: **Automatically attaches local or cloud storage** (like EBS or Azure Disk) to containers that need to store data.
 
-# **What is Cloud IAM?**
+# Identity and Access Management(IAM):
+**What is Cloud IAM?**
 - Governance Framework: **Manages digital identities and their levels of access to cloud resources**.
 - The "Who, What, and How": **Authenticates users and authorizes specific actions based on pre-defined conditions**.
 - Centralized Control: Provides a single plane of glass to **manage security across all cloud services** (Compute, Storage, Database).
@@ -399,7 +399,6 @@ The Challenges of Microservices
 - Avoid Wildcards: Instead of s3:* (access to everything in S3), **specify the exact actions like s3 :GetObject**.
 - Condition Keys: Add extra security by **only allowing access if the user is on the corporate IP or using MFA**.
 - Just-in-Time Access: **Only grant elevated permissions for the specific window of time a task requires**.
-
 
 **IAM Governance and Auditing**
 - Credential Reports: Generate **lists of all users in your account and the status of their MFA and passwords**.
