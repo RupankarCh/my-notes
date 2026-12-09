@@ -471,6 +471,13 @@ Notes:
 A serverless compute engine that enables users to run containers without managing servers, allowing applications to scale automatically based on demand.
 
 # Networking
+- **Public Subnet** - Route Table has a internet gateway
+- **VPN only Subnet** - Route Table has a virtual private gateway
+- **Managed prefix list**: A reusable collection of IP address ranges (CIDR blocks) that you can reference in security groups and route tables instead of listing each IP range separately.
+- **DHCP options set:** A group of network configuration settings—such as DNS servers, domain names, and NTP time servers—that are automatically passed to EC2 instances when they launch or renew their IP lease
+- **Internet Gateway(IPv6):** A dual stack IPv4, IPv6 logical gateway, and configure subnet specifically to operate with IPv6.
+- **VPC peering connection:** A direct, one-to-one networking link between two Virtual Private Clouds (VPCs) that lets resources in either network communicate using private IP addresses as if they were on the same network.
+
 ## VPC: 
 your own private, logically isolated virtual network inside the AWS cloud where you launch and connect your resources
 
@@ -505,6 +512,8 @@ A managed Network Address Translation service that lets resources in a private s
 | AWS manages infrastructure          | ❌              | ✅                   |
 | Automatic infrastructure redundancy | ❌              | ✅                   |
 | You pay EC2 + other resources       | ✅              | NAT Gateway pricing |
+
+**Egress only internet gateways:** IPv6 version of NAT gateway.
 
 ## ELASTIC IP (EIP): 
 A static public IPv4 address in AWS that you can associate with an EC2 instance or other supported resources and keep even when the underlying instance is stopped or restarted.
@@ -546,7 +555,20 @@ A **database** stores, organizes, and retrieves structured or semi-structured da
 * **Managed (RDS, Aurora, DynamoDB, etc.):** AWS automates provisioning, OS patching, continuous backups with **Point-in-Time Recovery (PITR)**, CloudWatch/Performance Insights monitoring, Read Replicas, Multi-AZ failover, and maintenance windows. *(Trade-off: no SSH access to the underlying host.)*
 
 **1. Relational Databases (SQL / OLTP)**
-Data is organized into **tables (rows & columns)** with fixed schemas, primary/foreign keys, and SQL queries. example of managed SQL services on AWS Amazon RDS, Amazon Aurora.
+Data is organized into **tables (rows & columns)** with fixed schemas, primary/foreign keys, and SQL queries. example of managed SQL services on AWS Amazon RDS, Amazon Aurora. A relational database is a collection of structured data items with pre-defined relationships between them
+
+**Database ACID Properties:**
+- Atomicity is where a transaction is treated as a single unit of operation, meaning it either completes fully or fails completely
+- Consistency is where transactions must bring the database from one valid state to another, ensuring integrity
+- Isolation is when transactions are executed independently, preventing them from interfering with each other
+- Durability means that once a transaction is successfully committed, the changes are permanently recorded
+
+**Use Case:**
+- E-commerce applications
+- Content management systems (CMS)
+- Enterprise Application
+- Business analytics
+- Financial services
 
 ## Amazon RDS (Relational Database Service)
 
@@ -562,6 +584,8 @@ Data is organized into **tables (rows & columns)** with fixed schemas, primary/f
 * **Architecture:** AWS-proprietary, cloud-optimized relational engine compatible with **MySQL** (up to 5x faster than standard RDS MySQL) and **PostgreSQL** (up to 3x faster than standard RDS PostgreSQL).
 * **Storage & Cost:** Distributed, fault-tolerant storage auto-scales in **10 GB** increments up to **256 TB** across 3 AZs (6 copies). Costs roughly ~20% more than standard RDS, often offset by higher throughput.
 * **Aurora Serverless:** Automatically starts up, shuts down, and scales compute capacity per second based on demand—ideal for intermittent, unpredictable, or dev/test workloads with zero capacity planning.
+ * Serverless v1: On demand auto scaling for workloads that have unpredictable usage pattern.
+ * Serverless v2: Fine grained instant scaling for pay only for resource consumed.
 * **Aurora DSQL:** Serverless, distributed SQL database (PostgreSQL-compatible) designed for virtually unlimited horizontal scale and active-active multi-region strong consistency.
 
 **Engine Selection Cheat Sheet**
@@ -578,7 +602,20 @@ Data is organized into **tables (rows & columns)** with fixed schemas, primary/f
 
 **2. NoSQL Databases (Non-Relational)**
 
-Flexible schemas (key-value, document, wide-column, graph) built for massive horizontal scale and low-latency access. *(Cross-cloud equivalents: AWS DynamoDB, Azure Cosmos DB, GCP Firestore / Bigtable.)*
+Flexible schemas (key-value, document, wide-column, graph) built for massive applications that demand large data volume, low latency, and flexible data models. *(Cross-cloud equivalents: AWS DynamoDB, Azure Cosmos DB, GCP Firestore / Bigtable.)*
+
+**Advantage:**
+- Flexibility: NoSQL databases provide schema-less designs, allowing for rapid development and adaptability to changing data structures
+- Scalability: designed to scale horizontally, distributing data across multiple servers to handle large workloads efficiently
+- High performance: optimized for specific data models, NoSQL databases deliver fast read/write operations
+- Highly functional: offer purpose-built APIs and data types tailored for different use cases
+
+**Use Case:**
+- Real-time data management
+- Session management
+- IoT applications
+- Fraud detection and risk assessment
+- High-traffic web applications
 
 * **Amazon DynamoDB:**
 * Serverless, fully managed **Key-Value & Document** database replicated across 3 AZs.
@@ -595,13 +632,21 @@ Managed JSON document database (**MongoDB-compatible**). Uses Aurora-style decou
 Managed, serverless **Apache Cassandra-compatible** wide-column database.
 
 ## Amazon Neptune:
-Managed **Graph** database (replicated across 3 AZs, up to 15 read replicas) optimized for highly connected relationships—social networks, fraud detection, recommendation engines, and knowledge graphs.
+Managed **Graph** database (replicated across 3 AZs, up to 15 read replicas) optimized for highly connected relationships—social networks, fraud detection, recommendation engines, and knowledge graphs. It can store billions of relationships and querying them with millisecond latency.
+
+**Use cases:**
+- Recommendation engines
+- Knowledge graphs
+- fraud detection
+- Drug discovery
+- Network Security
 
 ---
 
 **3. In-Memory & Caching Services**
+A memory-based database is a high-speed database that stores all data in RAM, eliminating the need for disk access and enabling microsecond read latency and single-digit millisecond write latency.
 
-## Amazon ElastiCache:
+## Amazon Redis ElastiCache:
 Managed **in-memory caching** supporting **Valkey**, **Redis OSS**, and **Memcached**. Offloads read-heavy database queries and stores ephemeral session state with sub-millisecond latency.
 
 ## Amazon MemoryDB:
@@ -640,6 +685,9 @@ Managed service to join public networks or build private consortium networks usi
 
 ## AWS Database Migration Service (DMS):
 Migrates databases to AWS with minimal downtime (source stays live during migration). Supports **homogeneous** (e.g., Oracle → Oracle) and **heterogeneous** (e.g., SQL Server → Aurora, using the AWS Schema Conversion Tool) migrations.
+
+## Schema Conversion Tool (AWS SC T): 
+Offers two schema conversion solutions to make heterogeneous database migrations predictable, fast, secure, and simple.
 
 ---
 
@@ -827,11 +875,8 @@ EC2> Auto Scaling groups, Select the ASG and Delete (To terminate the instances)
 * **Public Subnet:** A designated range of IP addresses within a VPC that has a route directly to the internet.
 * **Internet Gateway:** A VPC component that enables communication and traffic flow between resources inside your VPC and the internet.
 * **Route Table:** A set of rules (routes) that determines where network traffic from your subnet or gateway is directed.
-* **NACL (Network Access Control List):** A stateless subnet-level firewall that controls inbound and outbound traffic using allowed and denied rules.
+* **NACL (Network Access Control List):** A stateless subnet-level firewall that controls inbound and outbound traffic using allowed and denied rules. Operates at the subnet level, useful for blocking specific IP ranges or prefixes.
 * **Security Group:** A stateful virtual firewall at the instance or resource level that controls allowed inbound and outbound traffic.
-
-
-
 
 <img width="1117" height="425" alt="image" src="https://github.com/user-attachments/assets/03f5cd9d-79e0-456e-b483-7134a1bba0c0" />
 
@@ -1738,7 +1783,7 @@ AWS uses a **defense-in-depth** model rather than a single firewall product, pla
 * **Association:** Each subnet maps to **one and only one** NACL, though multiple subnets can share the same NACL. Default NACLs allow all traffic; custom NACLs deny all traffic until rules are added.
 
 **2. Security Groups (SGs)**
-Control how traffic is allowed into or out of our EC2 Instances. 
+Acts as a virtual firewall for individual EC2 instance it control how traffic is allowed into or out of our EC2 Instances. 
 * **Scope & Layer:** Instance/resource-level virtual firewall operating at **Layers 3/4**, enforced at the hypervisor level on Elastic Network Interfaces (`eth0` and additional ENIs).
 * **State & Rules:** **Stateful** (allowed inbound/outbound connection state is tracked automatically so return traffic is permitted) and **"Allow only"**—there are **no explicit deny rules**.
 * **Evaluation Order:** All applicable rules are evaluated before deciding whether to allow traffic.
@@ -1822,6 +1867,9 @@ A **dedicated, private physical network connection** from an on-premises data ce
 
 ## Amazon Kinesis:
 A **real-time streaming data service** used to collect, buffer, and process high-throughput data streams (like logs, clickstreams, or IoT telemetry) as they arrive.
+
+## AWS Resource Access Manager (AWS RAM): 
+A free AWS service that lets you securely share your AWS resources across multiple AWS accounts, within an AWS Organization or Organizational Units (OUs), or with specific IAM roles and users.
 
 # Automation:
 ## Amazon Lightsail: A simplified cloud computing service designed to help users quickly deploy and manage applications and websites
