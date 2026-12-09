@@ -727,34 +727,6 @@ Migrates databases to AWS with minimal downtime (source stays live during migrat
 
 ---
 
-# AWS CloudWatch (Metrics, Alarms, Dashboards)
-**CloudWatch monitors everything in real-time and enables centralized logging, automatically collects metrics from EC2, CPU, Lambda invocations, RDS connections.**
-
-Terms:
-- **Monitoring**: **Tracking known metrics (CPU usage, memory, disk space) against preset thresholds**. e.g., CPU at 75% at 10:00 AM
-- **Observability**: **Proactive and investigative**. It is a system property built from collected telemetry data—specifically logs, metrics, and traces (the three pillars) e.g., **checking why the metrics went higher**.
-
-**Metrics is measurement over time.** 
-Types of Metrics:
-- **Standard metrics**: AWS services send automatically (free, 5-min intervals)
-- **Custom metrics**: You send application-specific data using API (e.g., user logins)
-
-Namespace: Groups metrics by service (AWS/EC2, AWS/Lambda, AWS/RDS)
-
-Click on a running EC2 Instance> Monitoring, Manage detailed monitoring, Enable Detailed monitoring and Confirm.
-
-View Specific Metrics
-CloudWatch> Metrics, All metrics, EC2 to check specific EC2 metrics.
-
-**CloudWatch Alarms** (Automated Alerts)
-**Alarm monitors one metric, Triggers action when threshold breached**.
-
-1. Three states: 0K (normal), ALARM (threshold exceeded), INSUFFICIENT_DATA
-2. Threshold types: Static (CPU > 80%) or Anomaly detection (Al-based)
-3. Actions: Send notification (SNS), Auto-scale resources, Stop/Terminate instance
-4. Evaluation: Choose how many periods must breach before alarming
-
-
 # AWS Lambda
 Serverless
 Instead of managing servers, operating systems, scaling, or deployment infrastructure, you just upload a function and define what should trigger it.
@@ -1194,26 +1166,37 @@ Snow family > Create new job, Name it, Choose Job type > Next, Select the Snow d
 - Data security and encryption
 - Auditing and compliance(AWS Artifact and AWS Config)
 
-## AWS Compliance Services:
-- Amazon GuardDuty: Continuously monitors AWS accounts, workloads, and logs for malicious activity and anomalous behavior.   
-- AWS Config: Tracks, records, and evaluates AWS resource configurations and changes over time against desired settings.   
-- AWS Artifact: Self-service portal for on-demand access to AWS security and compliance reports and legal agreements. 
- - AWS Artifact Reports: Provides downloadable AWS compliance and security documents.
- - AWS Artifact Agreements: Lets you review, accept, and track legal and regulatory agreements for your account or AWS organization.
-- AWS Compliance Center: Hub for researching cloud-related regulatory and compliance requirements.
-- AWS Security Hub: Aggregates and displays a central view of your security posture and compliance status.
-- AWS Audit Manager: Helps continuously audit AWS usage to simplify compliance and risk assessments.
+**AWS Compliance Services:**
+- **Amazon GuardDuty**: Continuously monitors AWS accounts, workloads, and logs for malicious activity and anomalous behavior. 
+- **AWS Security Hub:** Aggregates and displays a central view of your security posture and compliance status.
+- **AWS Audit Manager:** Helps continuously audit AWS usage to simplify compliance and risk assessments.
 
-## AWS License Service:
-- AWS License Manager: Powerful tool designed to help organizations manage their software licenses across AWS and on-premises environments. It also provide builtin dashboards.
+## AWS Config: 
+Tracks, records, and evaluates AWS resource configurations and changes over time against desired settings.   
 
-# AWS Security – Short Notes
+## AWS Artifact: 
+Self-service portal for on-demand access to AWS security and compliance reports and legal agreements. 
+
+## AWS Artifact Reports: 
+Provides downloadable AWS compliance and security documents.
+
+## AWS Artifact Agreements: 
+Lets you review, accept, and track legal and regulatory agreements for your account or AWS organization.
+
+## AWS Compliance Center: 
+Hub for researching cloud-related regulatory and compliance requirements.
+
+**AWS License Service:**
+## AWS License Manager: 
+Powerful tool designed to help organizations manage their software licenses across AWS and on-premises environments. It also provide builtin dashboards.
+
+# AWS Security 
 
 AWS Security focuses on protecting cloud resources, applications, data, identities, and networks from unauthorized access, attacks, and data breaches.
 
-## 1. AWS Security Monitoring and Threat Detection
+**1. AWS Security Monitoring and Threat Detection**
 
-### 1.1 AWS Security Hub
+## 1.1 AWS Security Hub
 **Definition:** AWS Security Hub is a centralized security service that collects security findings from multiple AWS services and provides a single view of your cloud security posture.
 
 **Key Features:**
@@ -1225,7 +1208,7 @@ AWS Security focuses on protecting cloud resources, applications, data, identiti
 
 **Remember:** Security Hub = One dashboard for AWS security.
 
-### 1.2 Amazon GuardDuty
+## 1.2 Amazon GuardDuty
 **Definition:** Amazon GuardDuty is an intelligent threat detection service that continuously monitors AWS environments to identify suspicious activities and potential security threats.
 
 **Data Sources:**
@@ -1242,7 +1225,7 @@ AWS Security focuses on protecting cloud resources, applications, data, identiti
 
 **Remember:** GuardDuty = Detects threats and suspicious activities.
 
-### 1.3 Amazon Inspector
+## 1.3 Amazon Inspector
 **Definition:** Amazon Inspector is an automated vulnerability management service that continuously scans AWS workloads for software vulnerabilities and unintended network exposure.
 
 **Key Features:**
@@ -1253,7 +1236,7 @@ AWS Security focuses on protecting cloud resources, applications, data, identiti
 
 **Remember:** Inspector = Finds vulnerabilities.
 
-### 1.4 AWS Shield
+## 1.4 AWS Shield
 **Definition:** AWS Shield is a managed DDoS protection service that protects AWS applications and resources against Distributed Denial of Service attacks.
 
 **Types:**
@@ -1296,11 +1279,42 @@ AWS Security focuses on protecting cloud resources, applications, data, identiti
 - S3 Logs = Who accessed my bucket?
 - Lambda Logs = What happened during function execution?
 
+## AWS X-Ray: 
+Traces requests across distributed applications to identify performance issues.
+
+## AWS CloudWatch (Metrics, Alarms, Dashboards)
+**CloudWatch monitors everything in real-time and enables centralized logging, automatically collects metrics from EC2, CPU, Lambda invocations, RDS connections.**
+
+Terms:
+- **Monitoring**: **Tracking known metrics (CPU usage, memory, disk space) against preset thresholds**. e.g., CPU at 75% at 10:00 AM
+- **Observability**: **Proactive and investigative**. It is a system property built from collected telemetry data—specifically logs, metrics, and traces (the three pillars) e.g., **checking why the metrics went higher**.
+
+**Metrics is measurement over time.** 
+Types of Metrics:
+- **Standard metrics**: AWS services send automatically (free, 5-min intervals)
+- **Custom metrics**: You send application-specific data using API (e.g., user logins)
+
+Namespace: Groups metrics by service (AWS/EC2, AWS/Lambda, AWS/RDS)
+
+Click on a running EC2 Instance> Monitoring, Manage detailed monitoring, Enable Detailed monitoring and Confirm.
+
+View Specific Metrics
+CloudWatch> Metrics, All metrics, EC2 to check specific EC2 metrics.
+
+**CloudWatch Alarms** (Automated Alerts)
+**Alarm monitors one metric, Triggers action when threshold breached**.
+
+1. Three states: 0K (normal), ALARM (threshold exceeded), INSUFFICIENT_DATA
+2. Threshold types: Static (CPU > 80%) or Anomaly detection (Al-based)
+3. Actions: Send notification (SNS), Auto-scale resources, Stop/Terminate instance
+4. Evaluation: Choose how many periods must breach before alarming
+ 
+
 ---
 
-## 3. AWS Audit and Compliance Services
+# 3. AWS Audit and Compliance Services
 
-### 3.1 AWS CloudTrail
+## 3.1 AWS CloudTrail
 **Definition:** AWS CloudTrail records user activities and API calls made through the AWS Management Console, CLI, and SDKs.
 
 **Uses:**
@@ -1312,7 +1326,7 @@ AWS Security focuses on protecting cloud resources, applications, data, identiti
 
 **Remember:** CloudTrail = Audit trail of AWS activities.
 
-### 3.2 AWS Config
+## 3.2 AWS Config
 **Definition:** AWS Config continuously monitors and records changes in AWS resource configurations to help maintain security and compliance.
 
 **Key Features:**
@@ -1324,7 +1338,7 @@ AWS Security focuses on protecting cloud resources, applications, data, identiti
 
 **Remember:** Config = Tracks configuration changes.
 
-### 3.3 AWS Audit Manager
+## 3.3 AWS Audit Manager
 **Definition:** AWS Audit Manager helps organizations continuously collect and organize evidence to simplify audits and demonstrate compliance.
 
 **Key Features:**
@@ -1340,7 +1354,7 @@ AWS Security focuses on protecting cloud resources, applications, data, identiti
 
 # 4. AWS Encryption and Key Management
 
-### 4.1 AWS KMS (Key Management Service)
+## 4.1 AWS KMS (Key Management Service)
 **Definition:** AWS KMS is a managed service that allows you to create, manage, and control cryptographic keys used for encryption and decryption.
 
 **Uses:**
@@ -1351,22 +1365,22 @@ AWS Security focuses on protecting cloud resources, applications, data, identiti
 
 **Remember:** KMS = Manages encryption keys.
 
-### 4.2 AWS CloudHSM
+## 4.2 AWS CloudHSM
 **Definition:** AWS CloudHSM provides dedicated hardware security modules (HSMs) to generate and manage cryptographic keys with greater control.
 
 **Remember:** CloudHSM = Dedicated hardware for cryptographic keys.
 
-### 4.3 AWS Encryption SDK
+## 4.3 AWS Encryption SDK
 **Definition:** AWS Encryption SDK is a client-side encryption library that helps developers encrypt and decrypt data within their applications.
 
 **Remember:** Encryption SDK = Encrypt data before sending it to AWS.
 
-### 4.4 AWS Certificate Manager (ACM)
+## 4.4 AWS Certificate Manager (ACM)
 **Definition:** AWS Certificate Manager manages(provisioning, managing, and deploying) SSL/TLS certificates to secure network communication.
 
 **Remember:** ACM = Manages SSL/TLS certificates.
 
-### 4.5 AWS Secrets Manager
+## 4.5 AWS Secrets Manager
 **Definition:** AWS Secrets Manager securely stores, retrieves, and automatically rotates sensitive information such as database passwords and API keys.
 
 **Remember:** Secrets Manager = Protects passwords and secrets.
