@@ -1,5 +1,6 @@
 # Scinario Based Questions:
-How to Choose Best Region for your task?
+
+**How to Choose Best Region for your task?**
 Based on Factors: 
 1.Compliance of the Country. 
 2.Proximity(Latency): if most users will be Indian then region my be India. 
