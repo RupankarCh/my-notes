@@ -103,14 +103,6 @@ Billing and Cost Management> Free Tire
 **Budget:** (Billing and Cost Management> Budget)
 It is set to get alert whenever you reach threashold budget.
 
-# Classic Ports to know
-- 22 = SSH (Secure Shell) - log into a Linux instance
-- 21 = FTP (File Transfer Protocol) — upload files into a file share
-- 22 = SFTP (Secure File Transfer Protocol) — upload files using SSH
-- 80 = HTTP — access unsecured websites
-- 443 = HTTPS — access secured websites
-- 3389 = RDP (Remote Desktop Protocol) — log into a Windows instance
-
 # Errors
 - If your application is not accessible (time out), then it's a security group issue
 - If your application gives a "connection refused" error, then it's an application error or it's not launched
@@ -118,7 +110,7 @@ It is set to get alert whenever you reach threashold budget.
 # IAM 
 Identity and Access Management, Global service
 
-## IAM Guidelines & Best Practices
+**IAM Guidelines & Best Practices:**
 - Don't use the root account except for AWS account setup
 - One physical user = One AWS user
 - Assign users to groups and assign permissions to groups
@@ -129,7 +121,7 @@ Identity and Access Management, Global service
 - Audit permissions of your account using IAM Credentials Report & IAM Access Advisor
 - Never Share IAM users and Access Advisors
 
-## Shared Responsibility Model for IAM
+**Shared Responsibility Model for IAM:**
 AWS Responsible for:
 - Infrastructure (global network security)
 - Configuration and vulnerability analysis
@@ -153,7 +145,6 @@ User Responsible for:
 - Groups only contain users, not other groups
 - Users don't have to belong to a group, and user can belong to multiple group
 
-# IAM 
 **IAM Permissions:**
 - Users and Groups can be assigned a JSON documents called policies
 - These policies define the permissions of the users
@@ -185,50 +176,6 @@ It is used to **login to different accounts simultaniously on same window** of a
 **Multi Factor Authentication MFA** (IAM>Security Credentials)
 - Users who have root access to your account and can possibly change configurations or delete resources in your AWS account.To be safe you want to protect your Root Accounts and IAM users, Use MFA = password you know + security device you own. Main benefit of MFA: if a password is stolen or hacked. the account is not compromised
 - MFA Device Options in AWS: Virtual MFA Device(Authy,Google Authenticator), Universal 2nd Factor (U2F) Security Key, Hardware Key Fob MFA Device.
-
-**How can users access AWS?**
-- To access AWS, you have three options:
-  - AWS Management Console (protected by password + MFA)
-  - AWS Command Line Interface (CLI): protected by access keys
-  - AWS Software Developer Kit (SDK) - for code: protected by access keys
-
-**Access Key Generation**
-- Access Key ID = username
-- Secret Access Key = password
-
-**AWS CLI** A tool that enables you to interact with AWS services using commands in your command-line shell
-- Direct access to the public APIs of AWS services
-- You can develop scripts to manage your resources
-- [AWS CLI](https://github.com/aws/aws-cli)
-
-**AWS SDK** AWS Software Development Kit (AWS SDK)
-- Language-specific APIs (set of libraries)
-- Enables you to access and manage AWS services programmatically
-- Embedded within your application
-- AWS CLI is built on AWS SDK for Python
-- It Supports
-  - JavaScript, Python, PHP, .NET, Ruby, Java, Go, Node.js, C++
-  - Mobile SDK (Android, iOS, ...)
-  - IoT Device SDK (Embeded C, Arduino, ...)
- 
-
-
-**Create Access Keys:**
-  IAM>Users>username>Create Access Key
-  
-**Configuration of AWS CLI:**
-[Install AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
-  on CMD type 'aws configure'
-  enter credentials
-
-**Commands AWS CLI**
-```
-aws --version     #To see the version of AWS CLI
-aws configure     #To configure AWS CLI
-aws iam list-users    #To list all users
-```
-
-**AWS CloudShell** is a browser based terminal provided by AWS to manage AWS console
 
 **IAM Roles and Services:**
 - Some AWS service will need to perform actions on your behalf
@@ -280,6 +227,47 @@ Summary chart for **AWS IAM**:
 | **Role Attachment** | Create role (`IAM` → `Roles`) & attach (`EC2` → `Actions` → `Security` → `Modify IAM role`) | Needs `iam:PassRole` when passing roles to services |
 | **Credentials Report** | **Account-level** audit of users & credential status | Shows passwords, MFA status, access key age/rotation |
 | **Access Advisor** | **Principal-level** view of granted vs. last-used services | Helps remove unused permissions over time |
+
+# Accessing AWS
+- To access AWS, you have three options:
+  - AWS Management Console (protected by password + MFA)
+  - **AWS CloudShell** is a browser based terminal provided by AWS to manage AWS console
+  - AWS Command Line Interface (CLI): protected by access keys
+  - AWS Software Developer Kit (SDK) - for code: protected by access keys
+
+**Create Access Keys:**
+IAM>Users>username>Create Access Key
+
+**Access Key Generation**
+- Access Key ID = username
+- Secret Access Key = password
+
+**AWS CLI** A tool that enables you to interact with AWS services using commands in your command-line shell
+- Direct access to the public APIs of AWS services
+- You can develop scripts to manage your resources
+- [AWS CLI](https://github.com/aws/aws-cli)
+
+**Configuration of AWS CLI:**
+[Install AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+  on CMD type 'aws configure'
+  enter credentials
+
+**Commands AWS CLI**
+```
+aws --version     #To see the version of AWS CLI
+aws configure     #To configure AWS CLI
+aws iam list-users    #To list all users
+```
+
+**AWS SDK** AWS Software Development Kit (AWS SDK)
+- Language-specific APIs (set of libraries)
+- Enables you to access and manage AWS services programmatically
+- Embedded within your application
+- AWS CLI is built on AWS SDK for Python
+- It Supports
+  - JavaScript, Python, PHP, .NET, Ruby, Java, Go, Node.js, C++
+  - Mobile SDK (Android, iOS, ...)
+  - IoT Device SDK (Embeded C, Arduino, ...)
 
 # EC2 (Elastic Compute Cloud/Infrastructure as a Service)
 This is the **core compute service** on AWS. When you launch an EC2 instance, you follow a specific process:
