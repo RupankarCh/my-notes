@@ -87,7 +87,7 @@ Common Data Migration Strategies at AWS:
 - **AWS Local Zone**s: Places core AWS compute, storage, and database infrastructure in major metro areas close to end users to deliver single-digit millisecond latency without needing your own physical data center
 - **AWS Snow Family**: Provides rugged, portable physical devices for offline bulk data migration and local edge computing in remote or disconnected environments with limited network connectivity
 
-## Billing and Cost Management:
+# Billing and Cost Management:
 AWS savings plans offer up to 72% savings compared to on-demand pricing.
 
 **Practicals:**
@@ -186,10 +186,14 @@ Common roles:
 - Roles for CloudFormation
 
 **Creating a Role**
+```
 IAM> Roles> Create Role>AWS Service> Select Service> Next> Attach Policy> Next> Name Role> Create Role
+```
 
 **Attaching a Role to a Instance**
+```
 Select the instance Actions> Security> Modify> Select the Role and Update IAM role
+```
 
 **IAM Security Tools**
 - IAM Credentials Report (account-level)
@@ -200,14 +204,14 @@ Select the instance Actions> Security> Modify> Select the Role and Update IAM ro
     - You can use this information to revise your policies.
 
 **Creating a Credential Report**
-
+```
 IAM> Credential Report> Download Credential Report>
-
+```
 
 **Creating IAM Access Advisor**
-
+```
 IAM> users> username> Access Advisor
-
+```
 Summary chart for **AWS IAM**:
 
 | Aspect / Feature | What It Means / Does | Key Detail or Rule |
@@ -283,7 +287,7 @@ It mainly consists in the capability of :
 - Scaling the services using an auto-scaling group (ASG)
 - you have stopped your EC2 instance and then started it again today. When you do so, **the public IP of your EC2 instance will change**. Therefore, in your command, or Putty configuration, please make sure to edit and save the new public IP.
 
-## EC2 User Data
+**EC2 User Data**
 - It is possible to bootstrap our instances using an EC2 User data script.
 - **bootstrapping means launching commands when a machine starts**
 - That script is only run once at the instance first start
@@ -293,8 +297,10 @@ It mainly consists in the capability of :
  - Downloading common files from the internet
  - Anything you can think of The EC2 User Data Script runs with the root user
 
-### User Data
+Practical
+```
 Advanced Detail> User Data (When Creating a new instance)
+```
 
 A Simple Bash Script to run a website on AWS's instance's public IP a static website using User Data
 ```
@@ -307,7 +313,6 @@ systemctl start httpd
 systemctl enable httpd
 echo "<h1>Hello World from $(hostname -f)</h1>" > /var/www/html/index.html
 ```
-[**EC2 Instance Types**](https://aws.amazon.com/ec2/instance-types/)
 
 [**EC2 Instances Info**](https://instances.vantage.sh/)
 
@@ -316,59 +321,36 @@ m: Instance Class
 5: Generation (AWS improves them over time)
 2xlarge: size within the instance class
 
+EC2 Instance Types: ([**EC2 Instance Types**](https://aws.amazon.com/ec2/instance-types/))
 - General Purpose-Web Servers/Code Repositories
 - Compute Optimized-Compute Intensive Tasks (Starting with C mainly)
 - Memory Optimized-Fast Performance to handle Large Data Sets
 - Storage Optimized-Storage intensive tasks that require high, sequencial read write access to large data sets on local storage.
+- Accelerated computing instances use hardware accelerators, or co-processors, to perform functions more efficiently. For example, they can perform floating point number calculations, graphics processing, or data pattern matching.
+- High-performance computing (HPC) instances ideal for applications that benefit from high-performance processors such as complex simulations, deep learning, and visual effects rendering.
 
-## Security Groups: 
-EC2> Network Security> Secrity Groups
-control how traffic is allowed into or out of our EC2 Instances.
-They regulate:
-- Access to Ports
-- Authorised IP ranges — IPv4 and IPv6
-- Control of inbound network (from other to the instance)
-- Control of outbound network (from the instance to other)
-- Can be attached to multiple instances
+**Practical: Connecting to Instance SSH (Secure Shell)**
+**Verify Your Setup Before Connecting:**
+- **Check the EC2 Instance OS**: In the AWS EC2 console, select your instance and check Platform or Platform details under the Details tab.
+- **Verify Inbound Security Group Rules**: Open the instance's Security tab, click its Security group, and inspect Inbound rules. Verification: Confirm a rule allows SSH (TCP 22) for Linux or RDP (TCP 3389) for Windows from your current IP address.
+- Pick Client Software: PuTTY or OpenSSH (ssh -i) for Linux, or Remote Desktop (mstsc) / an RDP client for Windows.
+- 
+**On Linux and MAC:**
+```
+1. Make sure the instance has SSH access (port 22) enabled on Security Groups.
+2. Remove if there is any space in the .pem file 
+3. Open the Terminal on the folder/directory where the .pem file is located
+4. chmod 0400 <file.pem>
+5. ssh -i <file.pem > <hostname@Public_IPoftheInstance>
+```
 
-###Good to Know Security Groups:
-- Locked down to a region /VPC combination
-- Does live "outside" the EC2 — if traffic is blocked the EC2 instance won't see it
-- It's good to maintain one separate security group for SSH access
-- All inbound traffic is blocked by default
-- All outbound traffic is authorised by default
-- A new security group is created everytime we create a new EC2 Instance
-- 0.0.0.0/0 means anywhere 
-
-## AWS Key Management Service:
-It is a managed service from Amazon Web Services used to create, store, manage, and control cryptographic keys that protect your data through encryption. KMS manages those keys safely.
-
-## Connecting to Instance SSH (Secure Shell):
-
-### On Linux or Mac
-It allows you to control a remote machine all using the command line.
-
-Usage:
-- Make sure the instance has SSH access (port 22) enabled on Security Groups.
-- Remove if there is any space in the .pem file 
-- Open the Terminal on the folder/directory where the .pem file is located
-- chmod 0400 <file.pem>
-- ssh -i <file.pem > <hostname@Public_IPoftheInstance>
-
-### On Windows >10 (PuTTY)
-
-#### PuTTY Key Generation:
-Open PuTTY gen load the .pem file> Save the Private Key> Save Key without Passphrase> Name It and Save.
-
-#### PuTTY login
-<hostname@Public_IPoftheInstance>
-Name a Session 
-SSH> Auth> Credentials> Upload the .ppk file under (Private key file for authentication)
-Save the session 
-
-### On Windows <11 
-ssh -i .\file.pem <hostname@Public_IPoftheInstance>  
-If any permission error then change the permission of the file on properties.
+**On Windows CLI access:**
+```
+Convert .pem to .ppk in PuTTYgen: Open PuTTYgen, click Load, change the file filter to All Files (.) to find file.pem, open it, click Save private key, confirm if prompted about saving without a passphrase, and save the .ppk file.
+Enter Host, Port, and Connection Type in PuTTY: pen PuTTY. Under Category > Session, enter username@public-ip (for example, ec2-user@203.0.113.10 or ubuntu@203.0.113.10) in Host Name (or IP address), keep Port at 22, and ensure Connection type is set to SSH.
+Attach the .ppk Key Under SSH Auth: Connection > SSH > Auth > Credentials (or SSH > Auth in older builds), click Browse next to Private key file for authentication, and select your .ppk file.
+Save, Open, and Accept Host Key: Go back to Session in the left menu, type a name under Saved Sessions, click Save, then select the saved session and click Open. On the first connection, click Accept on the PuTTY Security Alert window.
+```
 
 ### EC2 Instance Connect:
 There is no SSH key option because when we connect to it It's going to upload a temporary SSH key and establish a connection this way.
