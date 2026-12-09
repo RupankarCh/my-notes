@@ -360,16 +360,16 @@ There is no SSH key option because when we connect to it It's going to upload a 
 <img width="837" height="487" alt="image" src="https://github.com/user-attachments/assets/68d9d21b-2a50-420b-9d5d-301860c21afc" />
 <img width="1581" height="816" alt="image" src="https://github.com/user-attachments/assets/f21b289a-ad6c-44cb-aaea-d58b38de3d85" />
 
-## AMI (Amazon Machine Image)
+**AMI (Amazon Machine Image)**
 Amazon Machine Images (AMIs) in Amazon EC2 are **pre-configured, customizable templates** that include the** operating system, software, and settings**. They allow users to quickly launch instances without manual installation, ensuring faster boot time and consistent environments.
 - AMIs are built for a specific regeion, later it can be copied accross regions.
 
-### Types AMI EC2 Instances:
+**Types AMI EC2 Instances:**
 - A Public AMI: AWS provided
 - Your customized AMI: You make and maintain them yourself
 - An AWS Marketplace AMI: An AMI which is made by someone else. (It can also be sold)
 
-### AMI Setup Process(From an EC2 Instance):
+**AMI Setup Process(From an EC2 Instance):**
 1. Start an EC2 instance and customize it.
 2. Stop the Instance (for data intefrity)
 3. Build an AMI (this will also create EBS snapshot)
@@ -377,15 +377,14 @@ Amazon Machine Images (AMIs) in Amazon EC2 are **pre-configured, customizable te
   - Name It> Create Image 
 4. We can launch instances from other AMI
 
-## EC2 Image Builder:
+**EC2 Image Builder:**
 Automate the creation of VM or container Images.
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/59de08f0-ce15-43b0-8494-1646503a7c31" />
 
-
-## EC2 Instance Store: 
+**EC2 Instance Store:**
 A type of temporary storage that comes physically attached to the host machine running your EC2 instance.
 
-### Use Case:
+**Use Case:**
 ⚡ Temporary high-speed storage – For cache and short-term data
 🧠 Big data processing – Fast handling of large datasets (Hadoop, Spark)
 🔁 Scratch space – Working area for tasks like rendering or compiling
