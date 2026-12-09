@@ -397,6 +397,52 @@ A type of temporary storage that comes physically attached to the host machine r
 | Persistence | ❌ Temporary      | ✅ Permanent   |
 | Use Case    | Cache, temp data | OS, s |
 
+## EC2 Shared Responsibility Model:
+
+AWS Manages:
+- Infrastructure
+- Replication of data for EFS drives and EBS volumes.
+- Replacing faulty hardware
+- Ensureing their employees can't access your data.
+
+You Manage:
+- Setting for Backup/Snapshot procedues.
+- Setting up data encryption.
+- Responsibility of any data on drives.
+- Understanding the risks of using EC2 Instance store.
+
+## EBS(Elastic Block Store) Volumes
+- A **network drive you can attach to your instances while they run**. **Instances> Storage**
+- For a Instance By Default the root EBS volume is deleted and by default any other attached volume is not deleted after the instance is deleted they persist Data even after termination.
+- They can only be **mounted to one instances at a time** except io1 and io2 volume types: this is called the EBS Multi-Attach feature. but **two EBS volumes can be attached to one instance simultaniously**. It is also possible to create a EBS Volume and keep it unattached to any instance.
+- They are bound to a specific AZ (To move a volume accross zones you need to snapshot it)
+- It has a **scalable** capacity
+
+**Creating a Volume and Attach to a Instance:**
+EBS> Volumes> Create Volume 
+Select the volume> Actions> Attach a Volume> Select The Instance> Attach Volume
+
+**EBS Backups:**
+- Makes a **backup of your EBS volume** a point in time
+- Not Necessery to detach volume when doing snapshot but it is recomended
+- You can copy snapshots accross AZ or regeions
+
+**EBS Snapshot Features:**
+- EBS snapshot archive: to store a snapshot at cheaper cost, but takes 24-72 Hours to restore those snapshots
+- EBS Recycle Bin:  You can configure recycle bin to restore deleting snapshots
+
+**Creating a Snapshot and Archiving It:**
+Select> Actions> Create snapshot
+Select the snapshot> Actions> Archive the snapshot> 
+
+**Retrieving a Snapshot and Creating a Volume from a snapshot:**
+Select the snapshot> Right Click> Copy snapshot> Select Regeion> Copy snapshot
+Select the snapshot> Actions> Create volume from snapshot
+
+**Recycle Bin Config and Recover:**
+Snapshots> Recycle Bin> Create Retention Rule> Name it> Select Resource Type (EBS Snapshot)> Create Retention Rule.
+Select The resource> Recover Resources
+
 ## EFS (Elastic File System):
 - It is managed NFS (Network File System) that can be mounted on 100s of EC2 instances.
 - It can only be used with Linux EC2 instances and can be attached multiple instanced situated in myltiple Availability Zone.
@@ -412,26 +458,11 @@ A type of temporary storage that comes physically attached to the host machine r
 | 🌐 Use Case    | OS, s                             | Shared files, web apps                    |
 | 💾 Persistence | Permanent                                 | Permanent                                 |
 
-### EFS Infrequent Access (EFS-IA):
+**EFS Infrequent Access (EFS-IA):**
 - Storage class that is cost optimized for files that are not accessed everyday. upto 92% lower cost compared to other EFS standard.
 - If EFS-IA is enabled it will automatically move data to it based on access on last time they were accessed and Lifecycle policy.
 
-
-## EC2 Shared Responsibility Model:
-
-AWS Manages:
-- Infrastructure
-- Replication of data for EFS drives and EBS volumes.
-- Replacing faulty hardware
-- Ensureing their employees can't access your data.
-
-You Manage:
-- Setting for Backup/Snapshot procedues.
-- Setting up data encryption.
-- Responsibility of any data on drives.
-- Understanding the risks of using EC2 Instance store.
-
-## Amazon FSx:
+**Amazon FSx:**
 Launch 3rd Party high performance file system.
 Fully managed service.
 Types:
@@ -439,8 +470,7 @@ FSx for Lustre (Linux + Cluster= Luster): Fully managed, high performance, scala
 FSx for Windows file server: Fully managed, highly reliable, shared windows native shared file system, built on Windows file server.It supports all windows native protocols and Active Directory integrated.
 FSx for NetApp ONTAP
 
-
-## EC2 Summary:
+**EC2 Summary:**
 - EBS volumes:
     - network drives attached to one EC2 instance at a time
     - Mapped to an Availability Zones
