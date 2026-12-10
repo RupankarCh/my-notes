@@ -475,7 +475,7 @@ Select The resource> Recover Resources
 **Amazon Data Lifecycle Policies:**
 Help organizations automate the management of data retention and deletion, ensuring efficient storage utilization and compliance with regulatory requirements. cross-region and cross-account copy capabilities.
 
-# S3 (Amazon Simple Storage Service)
+## S3 (Amazon Simple Storage Service)
 
 - Unlike hierarchical file systems, **Amazon S3** uses a **flat namespace** where objects sit inside globally uniquely named buckets.
 - allows people to store objects in buckets.
@@ -708,7 +708,7 @@ User:
 - **S3 Storage Classes**
 - **Data encryption** at rest and in transit
 
-## AWS Snowball
+### AWS Snowball
 AWS Snowball Edge is essentially **a physical AWS storage/compute appliance that AWS ships to your location**. You use it when moving a very large amount of data over the internet would be too slow, unreliable, or impractical.
 - Highly-secure, portable devices to collect and process data at the edge, and migrate data into and out of AWS
 - Helps migrate up to Petabytes of data
@@ -1543,7 +1543,7 @@ CloudWatch> Metrics, All metrics, EC2 to check specific EC2 metrics.
 
 ---
 
-# Identity and Access Management (IAM)
+## Identity and Access Management (IAM)
 
 **AWS IAM**
 AWS Identity and Access Management (IAM) controls who can access AWS resources and what actions they can perform.
@@ -2000,12 +2000,61 @@ Amazon Connect is a cloud-based contact center solution that enables businesses 
 - High-quality audio and video
 - Global telephony coverage
 
-## Customer engagement services:
+# Customer engagement services:
 AWS Activate for Startups: support program designed to help early-stage startups build, launch, and scale on the cloud.
 
-## AWS Managed Services (AMS): an ongoing operational service where AWS engineers manage and maintain your cloud infrastructure on your behalf. Rather than building a full internal DevOps or CloudOps team, organizations use AMS to handle day-to-day tasks like monitoring, patching, backups, security guardrails, and incident response.
+## AWS Professional Services: 
+A global team of experts that helps organizations achieve their desired business outcomes by adopting and optimizing their use of the AWS Cloud.
 
-## AWS Support: technical support and proactive cloud guidance program, combining 24/7 access to Cloud Support Engineers, automated health checks, and AI-powered troubleshooting to help you build, optimize, and operate workloads on AWS.
+## AWS Solutions Architects:
+professionals who design and implement scalable, cost-effective, and secure cloud architectures using AWS services.
+
+## AWS Partner Network (APN):
+A global community of over 140,000 partners across more than 200 countries and territories that leverages AWS technologies, programs, and expertise to build and deliver customer solutions. They help customers design, architect, migrate, and
+manage their workloads on AWS.
+
+## AWS Support Center:
+your central hub for managing support cases, accessing documentation, and getting help with your AWS account.
+
+## AWS Whitepapers:
+authoritative technical documents published by AWS that provide in-depth guidance on cloud architecture, security, cost optimization, and best practices.
+
+## AWS Blogs:
+Official publications from Amazon Web Services that share insights, announcements, and technical guidance directly from AWS experts.
+
+## AWS Documentation:
+The official resource hub where users can find comprehensive guides, tutorials, API references, and code samples for all AWS services.
+
+## AWS Trusted Advisor:
+An online tool that inspects your AWS environment and gives you best-practice recommendations to cut costs, boost performance, tighten security, and increase resilience.
+
+## AWS Health Dashboard:
+the central place to monitor the real-time operational status of AWS services and see how outages, maintenance, or account notifications directly impact your specific cloud resources.
+- AWS Health API is a RESTful web service that gives you programmatic access to the same service disruption, scheduled maintenance, and account notification data shown in the AWS Health Dashboard. personal and developer account can't use this Health Dashboard feature. SubscriptionRequiredException error the user tries to access this feature with personal and developer account.
+
+## AWS Trust and Safety team:
+Responsible for investigating and addressing reports of abuse involving AWS resources, such as spam, phishing, malware distribution, or hosting prohibited content.Customers can report suspected abuse through the AWS Trust and Safety Center.
+**Workings:**
+- Investigation process
+- Abuse reporting
+- Collaboration with law enforcement
+- Customer guidance
+
+## AWS Marketplace:
+A curated digital catalog where organizations can find, test, buy, and deploy third-party software, data sets, and professional services that run on Amazon Web Services.
+
+## AWS Partner Central:
+A hub where AWS Partners manage their relationship with Amazon Web Services
+**Pricing**
+- Compute: Pay for compute time
+- Storage: Pay for data stored in the Cloud
+- Data transfer OUT of the Cloud: is charged, Data transfer IN is free
+
+## AWS Managed Services (AMS): 
+an ongoing operational service where AWS engineers manage and maintain your cloud infrastructure on your behalf. Rather than building a full internal DevOps or CloudOps team, organizations use AMS to handle day-to-day tasks like monitoring, patching, backups, security guardrails, and incident response.
+
+## AWS Support: 
+technical support and proactive cloud guidance program, combining 24/7 access to Cloud Support Engineers, automated health checks, and AI-powered troubleshooting to help you build, optimize, and operate workloads on AWS.
 
 **Quick Comparison**
 
@@ -2190,51 +2239,3 @@ for multiple AWS accounts, including:
 - Business is the minimum recommended tier if you have production workloads in AWS.
 - Enterprise On-Ramp is production or business critical.
 - Enterprise Business or Mission critical
-
-## AWS Professional Services: 
-A global team of experts that helps organizations achieve their desired business outcomes by adopting and optimizing their use of the AWS Cloud.
-
-## AWS Solutions Architects:
-professionals who design and implement scalable, cost-effective, and secure cloud architectures using AWS services.
-
-## AWS Partner Network (APN):
-A global community of over 140,000 partners across more than 200 countries and territories that leverages AWS technologies, programs, and expertise to build and deliver customer solutions. They help customers design, architect, migrate, and
-manage their workloads on AWS.
-
-## AWS Support Center:
-your central hub for managing support cases, accessing documentation, and getting help with your AWS account.
-
-## AWS Whitepapers:
-authoritative technical documents published by AWS that provide in-depth guidance on cloud architecture, security, cost optimization, and best practices.
-
-## AWS Blogs:
-Official publications from Amazon Web Services that share insights, announcements, and technical guidance directly from AWS experts.
-
-## AWS Documentation:
-The official resource hub where users can find comprehensive guides, tutorials, API references, and code samples for all AWS services.
-
-## AWS Trusted Advisor:
-An online tool that inspects your AWS environment and gives you best-practice recommendations to cut costs, boost performance, tighten security, and increase resilience.
-
-## AWS Health Dashboard:
-the central place to monitor the real-time operational status of AWS services and see how outages, maintenance, or account notifications directly impact your specific cloud resources.
-- AWS Health API is a RESTful web service that gives you programmatic access to the same service disruption, scheduled maintenance, and account notification data shown in the AWS Health Dashboard. personal and developer account can't use this Health Dashboard feature. SubscriptionRequiredException error the user tries to access this feature with personal and developer account.
-
-
-## AWS Trust and Safety team:
-Responsible for investigating and addressing reports of abuse involving AWS resources, such as spam, phishing, malware distribution, or hosting prohibited content.Customers can report suspected abuse through the AWS Trust and Safety Center.
-**Workings:**
-- Investigation process
-- Abuse reporting
-- Collaboration with law enforcement
-- Customer guidance
-
-## AWS Marketplace:
-A curated digital catalog where organizations can find, test, buy, and deploy third-party software, data sets, and professional services that run on Amazon Web Services.
-
-## AWS Partner Central:
-A hub where AWS Partners manage their relationship with Amazon Web Services
-**Pricing**
-- Compute: Pay for compute time
-- Storage: Pay for data stored in the Cloud
-- Data transfer OUT of the Cloud: is charged, Data transfer IN is free
