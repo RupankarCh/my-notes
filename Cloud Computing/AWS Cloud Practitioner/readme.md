@@ -287,6 +287,9 @@ You Manage:
 - Responsibility of any data on drives.
 - Understanding the risks of using EC2 Instance store.
 
+# File Storage Services:
+Amazon Elastic File System (EFS): A fully managed, scalable file storage service designed for AWS cloud environments. It supports NFS.
+Amazon FSx is a fully managed file storage service that enables organizations to deploy high-performance file systems in the cloud with minimal administrative overhead. for low latency, high troughput applications.
 
 
 ## EFS (Elastic File System):
@@ -308,7 +311,7 @@ You Manage:
 - Storage class that is cost optimized for files that are not accessed everyday. upto 92% lower cost compared to other EFS standard.
 - If EFS-IA is enabled it will automatically move data to it based on access on last time they were accessed and Lifecycle policy.
 
-**Amazon FSx:**
+## Amazon FSx:
 Launch 3rd Party high performance file system.
 Fully managed service.
 Types:
@@ -332,6 +335,9 @@ FSx for NetApp ONTAP
 - EFS-IA: cost-optimized storage class for infrequent accessed files
 - FSx for Windows: Network File System for Windows servers
 - FSx for Lustre: High Performance Computing Linux file system
+
+## Amazon File Cache: 
+A fully managed, high-speed cache service designed to accelerate file-based workloads in AWS. It automatically loads frequently accessed data into the cache and releases less-used files, ensuring optimal performance without manual intervention
 
 # AWS Batch: 
 AWS Batch is a fully managed service that plans, schedules, and executes large-scale, asynchronous batch computing workloads on AWS. a fully managed service that plans, schedules, and executes large-scale, asynchronous batch computing workloads on AWS. It automatically provisions and scales compute resources based on job volume and resource requirements.
