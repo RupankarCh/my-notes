@@ -993,10 +993,14 @@ Open source framework to Analyze prepare and integrate data for analytics. a ser
 - Machine learning data preparation
 
 ## Amazon EMR (Elastic MapReduce):
-Managed big-data clusters running **Apache Hadoop, Spark, Hive, HBase, Presto, and Flink** on EC2 (supports Spot Instances & auto-scaling) for large-scale data processing and ML.
+Managed big-data clusters running **Apache Hadoop, Spark, Hive, HBase, Presto, and Flink** on EC2 (supports Spot Instances & auto-scaling) for large-scale data processing and ML. Open source framework to Analyze prepare and integrate data for analytics.
 
 ## AWS Glue:
-Serverless **ETL** (Extract, Transform, Load) service and central **Glue Data Catalog** used by Athena, Redshift, and EMR to discover schemas.
+Serverless **ETL** (Extract, Transform, Load) service discover prepare integrate all your data from any data source in scale, manage your data in centralized data catalog.
+- Accelerate data pipeline development
+- Scale on demand
+- Reduce operational complexity
+- Generative Al assistance.
 
 ## Amazon QuickSight:
 Serverless, ML-powered **Business Intelligence (BI)** service for interactive dashboards (per-session pricing) integrating with S3, Athena, RDS, Aurora, and Redshift.
@@ -1931,7 +1935,13 @@ An **identity and user-management service** that handles sign-up, sign-in, acces
 A **dedicated, private physical network connection** from an on-premises data center to AWS that bypasses the public internet for more consistent bandwidth and lower latency.
 
 ## Amazon Kinesis:
-A **real-time streaming data service** used to collect, buffer, and process high-throughput data streams (like logs, clickstreams, or IoT telemetry) as they arrive.
+A **real-time streaming data service** used to collect, buffer, and process high-throughput data streams (like logs, clickstreams, or IoT telemetry) as they arrive, analyze real-time, streaming data to gain timely insights and react quickly to new information.
+**Use Cases:**
+- Fraud detection
+- Real-time data processing
+- Clickstream Anallytics (User behavious analysis)
+- IoT data streaming
+- ML model training
 
 ## AWS Resource Access Manager (AWS RAM): 
 A free AWS service that lets you securely share your AWS resources across multiple AWS accounts, within an AWS Organization or Organizational Units (OUs), or with specific IAM roles and users.
@@ -1974,3 +1984,13 @@ fully managed AWS service allows customers to build and scale generative Al appl
 
 ## Amazon Redshift:
 A fully managed, petabyte-scale cloud data warehouse service in AWS designed for fast business intelligence (BI) and large-scale data analytics using standard SQL.
+
+## Amazon Lex (Chatbots)
+A fully managed Al service with cutting-edge natural language models for designing, constructing, testing, and releasing conversational interfaces in applications and mobile apps.
+
+## Amazon Kendra:
+Intelligent search for websites and applications powered by ML.
+**Use Cases:**
+Deploy a fine-tuned and cohesive search experience across multiple structured and unstructured content sources.
+Use natural language processing (NLP) to attain decidedly accurate answers without any ML experience
+Provide ML-powered instant answers, FAQs, and document ranking using a fully managed service
