@@ -412,6 +412,9 @@ Select the snapshot> Actions> Create volume from snapshot
 Snapshots> Recycle Bin> Create Retention Rule> Name it> Select Resource Type (EBS Snapshot)> Create Retention Rule.
 Select The resource> Recover Resources
 
+**Amazon Data Lifecycle Policies:**
+Help organizations automate the management of data retention and deletion, ensuring efficient storage utilization and compliance with regulatory requirements. cross-region and cross-account copy capabilities.
+
 # S3 (Amazon Simple Storage Service)
 
 - Unlike hierarchical file systems, **Amazon S3** uses a **flat namespace** where objects sit inside globally uniquely named buckets.
@@ -981,7 +984,13 @@ petabyte-scale data warehouse using **columnar storage** and **Massively Paralle
 automatically provisions and scales compute for variable BI/reporting workloads without cluster management.
 
 ## Amazon Athena:
-Serverless interactive SQL query engine (built on Trino/Presto) that queries data directly in **Amazon S3** (CSV, JSON, ORC, Avro, **Parquet**). Priced at **$5.00 per TB scanned**—use columnar/compressed formats like Parquet and partitioning to cut scan costs.
+Open source framework to Analyze prepare and integrate data for analytics. a serverless query service that allows users to analyze data directly in Amazon S3 using standard SQL. Serverless interactive SQL query engine (built on Trino/Presto) that queries data directly in **Amazon S3** (CSV, JSON, ORC, Avro, **Parquet**). Priced at **$5.00 per TB scanned**—use columnar/compressed formats like Parquet and partitioning to cut scan costs.
+**Use Cases:**
+- Ad-hoc querying
+- Log analysis
+- Data lake analytics
+- Business intelligence reporting
+- Machine learning data preparation
 
 ## Amazon EMR (Elastic MapReduce):
 Managed big-data clusters running **Apache Hadoop, Spark, Hive, HBase, Presto, and Flink** on EC2 (supports Spot Instances & auto-scaling) for large-scale data processing and ML.
@@ -1878,6 +1887,12 @@ Acts as a virtual firewall for individual EC2 instance it control how traffic is
 
 ---
 
+## AWS Backup:
+Fully managed backup service that centralizes and automates data protection across AWS services and hybrid workloads.
+
+## AWS Elastic Disaster Recovery (DRS):
+A scalable, cost-effective disaster recovery service that minimizes downtime and data loss for on-premises and cloud-based applications.
+
 **Quick Comparison**
 
 | Service | Primary Scope | Stateful / Stateless | Rule Types | Best For |
@@ -1931,3 +1946,31 @@ Key Lightsail Features
 - Load balancers
 - Block & object storage
 - Integrated Firewall
+
+
+# ML and AI
+
+AI is a **technology that simulates human intelligence to solve problems.**
+Al Applications:
+- **Natural language processing (NLP)**: understand, interpret, and produce human language.
+- **Computer vision**: deduce and make decisions based on visual inputs, like images and videos.
+- **Predictive analytics**: examine data to predict future trends and behaviors.
+- **Automation**: automate repetitive tasks, thereby improving efficiency and reducing human error.
+
+ML is a type of artificial intelligence that performs data analysis tasks without explicit instructions or programming.
+
+Deep Learning a method in AI that teaches computers to process data in a way that is inspired by the human brain. Deep learning models can recognize complex patterns from pictures, text, sounds, and other data to produce accurate insights and predictions. automates tasks that require human intelligence.
+
+Generative Al is an advanced form of artificial intelligence designed to generate original content across various formats, such as text, images, videos, and music
+
+**Services:**
+## Amazon SageMaker: an AWS platform for data, analytics, and AI/machine learning that helps teams build, train, fine-tune, and deploy ML and generative AI models with a fully managed infrastructure.
+
+**Amazon SageMaker Jumpstart**: 
+Pre built ml solutions that you can deploy in just one or a few clicks. Use cases article summarization or generate images. Browse and experiment with foundational models before choosing a model for deployment. access and try public and proprietary model and customize and integrate them on your gen AI application.
+
+## Amazon Bedrock: 
+fully managed AWS service allows customers to build and scale generative Al applications and agents like Chatgpt. wide selection of high-performing foundation models from leading Al providers through a single API, with built-in tools for customization, security, and responsible AI.
+
+## Amazon Redshift:
+A fully managed, petabyte-scale cloud data warehouse service in AWS designed for fast business intelligence (BI) and large-scale data analytics using standard SQL.
