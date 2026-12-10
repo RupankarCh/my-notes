@@ -994,6 +994,13 @@ Open source framework to Analyze prepare and integrate data for analytics. a ser
 
 ## Amazon EMR (Elastic MapReduce):
 Managed big-data clusters running **Apache Hadoop, Spark, Hive, HBase, Presto, and Flink** on EC2 (supports Spot Instances & auto-scaling) for large-scale data processing and ML. Open source framework to Analyze prepare and integrate data for analytics.
+Use Cases:
+- Log processing and analytics
+- Large ETL data movement
+- Risk modeling and threat analytics
+- Ad targeting and Clickstream Analytics
+- Genomics data analysis
+- predictive analytics
 
 ## AWS Glue:
 Serverless **ETL** (Extract, Transform, Load) service discover prepare integrate all your data from any data source in scale, manage your data in centralized data catalog.
@@ -1003,7 +1010,14 @@ Serverless **ETL** (Extract, Transform, Load) service discover prepare integrate
 - Generative Al assistance.
 
 ## Amazon QuickSight:
-Serverless, ML-powered **Business Intelligence (BI)** service for interactive dashboards (per-session pricing) integrating with S3, Athena, RDS, Aurora, and Redshift.
+Popular cloud-native, serverless Business Intelligence (Bl) service Customers can easily embed analytics to differentiate their applications in a scalable way End-users can ask questions in their natural language and receive answers with pertinent visualizations and dashboards.
+**Use Cases:**
+- Interactive dashboards
+- Ad-hoc analysis
+- Embedded analytics
+- Automated data insights
+- Paginated reporting
+- IoT and big data analytics
 
 ## Amazon Timestream:
 Serverless **time-series database** for IoT telemetry, metrics, and event logs—automatically tiers recent data in memory and historical data to magnetic storage.
@@ -1123,6 +1137,25 @@ GCP Generation 1 (Gen 1) and Generation 2 (Gen 2) refer to two different runtime
 | Networking           | Simpler                          | Better VPC/network integration            |
 | Traffic Handling     | Less customizable                | More production-grade                     |
 
+# Application Integration Services:
+## Amazon EventBridge: 
+Amazon EventBridge is a serverless event bus designed to help customers build event-driven architectures and SaaS applications at scale.
+Features:
+- Application integration
+- DevOps automation
+- Monitoring and alerts
+- Data pipelines
+- Event-driven security
+- Resource scheduling
+
+## Amazon Simple Notification Service(Amazon SNS): 
+enables high-throughput, push-based messaging across distributed systems, microservices, and event-driven applications. SNS facilitates two types of notifications: A2A (Application-to-Application) for system communications and A2P for direct customer messaging.
+
+## Amazon Simple Email Service: 
+Amazon Simple Email Service (Amazon SES) is a cloud-based email platform designed for high-volume email sending and receiving.
+
+## Amazon Simple Queue Service (Amazon SQS): 
+provides fully managed message queuing for microservices, distributed systems, and serverless applications.
 
 # Load Balancer:
 servers that forward internet traffic to multiple servers downstream.
@@ -1893,6 +1926,17 @@ Acts as a virtual firewall for individual EC2 instance it control how traffic is
 
 ## AWS Backup:
 Fully managed backup service that centralizes and automates data protection across AWS services and hybrid workloads.
+
+# Amazon Connect: 
+Amazon Connect is a cloud-based contact center solution that enables businesses to deploy a scalable, omnichannel customer support system in minutes. It allows organizations to onboard agents quickly and efficiently, ensuring immediate customer assistance.
+**Features and Benefits:**
+- Omnichannel communication: voice, chat, SMS, email, and video interactions.
+- Al/ML-powered automation
+- Drag-and-drop workflow designer
+- Advanced analytics and insights
+- High-quality audio and video
+- Global telephony coverage
+
 
 ## AWS Elastic Disaster Recovery (DRS):
 A scalable, cost-effective disaster recovery service that minimizes downtime and data loss for on-premises and cloud-based applications.
