@@ -287,37 +287,7 @@ You Manage:
 - Responsibility of any data on drives.
 - Understanding the risks of using EC2 Instance store.
 
-## EBS(Elastic Block Store) Volumes
-- A **network drive you can attach to your instances while they run**. **Instances> Storage**
-- For a Instance By Default the root EBS volume is deleted and by default any other attached volume is not deleted after the instance is deleted they persist Data even after termination.
-- They can only be **mounted to one instances at a time** except io1 and io2 volume types: this is called the EBS Multi-Attach feature. but **two EBS volumes can be attached to one instance simultaniously**. It is also possible to create a EBS Volume and keep it unattached to any instance.
-- They are bound to a specific AZ (To move a volume accross zones you need to snapshot it)
-- It has a **scalable** capacity
 
-**Creating a Volume and Attach to a Instance:**
-EBS> Volumes> Create Volume 
-Select the volume> Actions> Attach a Volume> Select The Instance> Attach Volume
-
-**EBS Backups:**
-- Makes a **backup of your EBS volume** a point in time
-- Not Necessery to detach volume when doing snapshot but it is recomended
-- You can copy snapshots accross AZ or regeions
-
-**EBS Snapshot Features:**
-- EBS snapshot archive: to store a snapshot at cheaper cost, but takes 24-72 Hours to restore those snapshots
-- EBS Recycle Bin:  You can configure recycle bin to restore deleting snapshots
-
-**Creating a Snapshot and Archiving It:**
-Select> Actions> Create snapshot
-Select the snapshot> Actions> Archive the snapshot> 
-
-**Retrieving a Snapshot and Creating a Volume from a snapshot:**
-Select the snapshot> Right Click> Copy snapshot> Select Regeion> Copy snapshot
-Select the snapshot> Actions> Create volume from snapshot
-
-**Recycle Bin Config and Recover:**
-Snapshots> Recycle Bin> Create Retention Rule> Name it> Select Resource Type (EBS Snapshot)> Create Retention Rule.
-Select The resource> Recover Resources
 
 ## EFS (Elastic File System):
 - It is managed NFS (Network File System) that can be mounted on 100s of EC2 instances.
@@ -396,6 +366,321 @@ AWS Outposts is a fully managed service that extends AWS infrastructure, service
 
 ## AWS Wavelength: 
 Amazon Wavelength is a cloud computing service designed to bring AWS infrastructure closer to mobile users by deploying compute and storage resources at the edge of 5G networks
+# Storage
+
+Block (volume) storage stores data in fixed-sized blocks, like a traditional hard drive, low latency and high speed access.
+Use Cases:
+- Databases: ideal for structured data requiring fast read/write speeds
+- Virtual machines: used for boot volumes and persistent storage in cloud environments
+- Transactional applications: support workloads that require frequent updates
+
+## EBS(Elastic Block Store) Volumes
+- A **network drive you can attach to your instances while they run**. **Instances> Storage**
+- For a Instance By Default the root EBS volume is deleted and by default any other attached volume is not deleted after the instance is deleted they persist Data even after termination.
+- They can only be **mounted to one instances at a time** except io1 and io2 volume types: this is called the EBS Multi-Attach feature. but **two EBS volumes can be attached to one instance simultaniously**. It is also possible to create a EBS Volume and keep it unattached to any instance.
+- They are bound to a specific AZ (To move a volume accross zones you need to snapshot it)
+- It has a **scalable** capacity
+
+**Creating a Volume and Attach to a Instance:**
+EBS> Volumes> Create Volume 
+Select the volume> Actions> Attach a Volume> Select The Instance> Attach Volume
+
+**EBS Backups:**
+- Makes a **backup of your EBS volume** a point in time
+- Not Necessery to detach volume when doing snapshot but it is recomended
+- You can copy snapshots accross AZ or regeions
+
+**EBS Snapshot Features:**
+- EBS snapshot archive: to store a snapshot at cheaper cost, but takes 24-72 Hours to restore those snapshots
+- EBS Recycle Bin:  You can configure recycle bin to restore deleting snapshots
+
+**Creating a Snapshot and Archiving It:**
+Select> Actions> Create snapshot
+Select the snapshot> Actions> Archive the snapshot> 
+
+**Retrieving a Snapshot and Creating a Volume from a snapshot:**
+Select the snapshot> Right Click> Copy snapshot> Select Regeion> Copy snapshot
+Select the snapshot> Actions> Create volume from snapshot
+
+**Recycle Bin Config and Recover:**
+Snapshots> Recycle Bin> Create Retention Rule> Name it> Select Resource Type (EBS Snapshot)> Create Retention Rule.
+Select The resource> Recover Resources
+
+# S3 (Amazon Simple Storage Service)
+
+- Unlike hierarchical file systems, **Amazon S3** uses a **flat namespace** where objects sit inside globally uniquely named buckets.
+- allows people to store objects in buckets.
+- Buckets are defined at the region level but it's a global service.
+-  Naming
+  - Shared Global Namespace - has a globally unique name (across all regions all accounts)
+  - Account Regional Namespace - allows for "reuse" of the same bucket name across regions.
+- * **Durability & Availability:** S3 Standard automatically replicates objects across **at least 3 Availability Zones** within a region (99.999999999% — 11 nines of durability).
+- **Core Features:**
+- **Versioning:** Preserves, retrieves, and restores every version of an object (protects against accidental deletes/overwrites).
+- **Access Control:** Managed via **IAM Policies** (user/role permissions) and **S3 Bucket Policies** (resource-based JSON policies); **Block Public Access** is enabled by default.
+- **CORS (Cross-Origin Resource Sharing):** Browser security mechanism allowing a web page hosted in one origin/bucket to request resources from another origin/bucket.
+
+**Terms:**
+- **Durability: How many times a object is going to be available and not lost by Amazon S3**. It's 11 9s which means (99.999999999% Durability for all storage classes)
+- **Availability: Measures how readily available a S3 service is**. S3 has 99.99% availability which means not available 53 minutes a year.
+
+
+**Use Cases:**
+- Backup and storage
+- Disaster Recovery
+- Archive
+- Hybrid Cloud Storage
+- Application Hosting
+- Media hosting
+- Data lakes and big data analytics
+- Software Delivery
+
+**Objects:**
+Every file is the key there is no concepts of directories here. Max object size is 50TB, if uploading more than 5GB must use multi-part upload.
+- Objects(files) have a key
+- Object Anatomy: Key (full object path/name) + Value/Data (0 bytes up to 5 TB per object) + Metadata (system & custom key-value tags) + optional Version ID.
+- **The key IS the full path to the object**.:
+  - s3://my-bucket/my_file.txt
+- The key is composed of prefix + object name
+- Metadata (list of text key / value pairs — system or user metadata)
+- Tags (Unicode key / value pair — up to IO) — useful for security / lifecycle
+- Version ID (if versioning is enabled) 
+
+**Practical S3 Bucket Creation :**
+```
+Create bucket>
+General for Normal use case
+Directory for lowlatency use cases>
+Global namespace - Must be unique across all AWS accounts and Regions (Worldwide)
+Account regional namespace	- Must be unique only within your AWS account and Region(Account + Region)>
+Block all Public Access is recommended>
+Bucket Versioning Disable
+Bucket Versioning Enable (To restore previous version of the objects>
+Tags - track storage costs and organize buckets>
+Default encryption - Server side encryption is automatically applied to new objects stored in this bucket>
+Bucket Key reduces encryption costs as it lowers calls to aws KMS(Key management system)
+create>
+```
+
+S3 Security:
+- User-Based
+    - IAM Policies — which API calls should be allowed for a specific user from IAM
+- Resource-Based
+    - Bucket Policies — bucket wide rules from the S3 console - allows cross account
+    - Object Access Control List (ACL) — finer grain (can be disabled)
+    - Bucket Access Control List (ACL) — less common (can be disabled)
+- Encryption: encrypt objects in Amazon S3 using encryption keys.
+- Bucket Settings to Block all Public access.
+
+S3 Bucket Policies:
+<img width="458" height="382" alt="image" src="https://github.com/user-attachments/assets/595a9ff1-2135-4ef5-84ec-c515fbfdee90" />
+
+- JSON based policies
+    - Resources: buckets and objects
+    - Effect: Allow / Deny
+    - Actions: Set of API to Allow or Deny
+    - Principal: The account or user to apply the policy to
+- Use S3 bucket for policy to:
+    - Grant public access to the bucket
+    - Force objects to be encrypted at upload
+    - Grant access to another account (Cross Account)
+    - EC2 Instance Roles can connect to a S3 Bucket
+
+Practical Bucket Security:
+```
+Bucket><Bucket_name>>Permissions> Block public access(bucket settings) Edit>
+```
+```
+Bucket><Bucket_name>>Permissions> Bucket Policy, Edit> Write JSON or use Policy generator>
+Select Type of Policy - S3 Bucket Policy
+Principal - whom?
+Actions - GetObject
+Amazon Resource Name (ARN) - Copy and paste the ARN from the Edit bucket policy tab and add "/*" to let all the objects of the bucket to be accessed.
+Paste it into your Policy and Save Changes
+```
+
+**Practical S3 - Static Website Hosting:**
+- S3 can host static websites and have them accessible on the Internet
+- The website URL will be (depending on the region)
+- You need to make your bucket public readable otherwise you will get 403 error.
+
+* **Static Website Hosting Steps:**
+1. Create a bucket and upload `index.html` and static assets.
+2. Open `Bucket` → `Properties` → **Static website hosting** → `Enable` → specify `index.html`.
+3. Open `Bucket` → `Permissions` → edit **Block public access** and uncheck *Block all public access*.
+4. Attach a public read **Bucket Policy** (recommended over legacy ACLs):
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::BUCKET_NAME/*"
+    }
+  ]
+}
+
+```
+
+
+**Amazon S3 -Versioning**
+- You can version your files in Amazon S3
+- It is enabled at the bucket level
+- Same key overwrite will change the "version": l, 2, 3.
+- It is best practice to version your buckets
+    - Protect against unintended deletes (ability to restore a version)
+    - • Easy roll back to previous version
+• Notes:
+- Any file that is not versioned prior to enabling versioning, will have version ID as "null"
+- Suspending versioning does not delete the previous versions
+
+**Practical Versioning:**
+```
+Buckets > <Bucket_name> > Properties, Bucket Versioning Edit > Enable (To enable versioning in a bucket
+
+Buckets > <Bucket_Name>, Objects > Show versions (To see object versions)
+
+Buckets > <Bucket_Name>, Objects, select the object versioned > Delete (To roll back to previous version, If bucket versioning is enabled object will provide a delete marker on it when attempted to deleted and if the marker is removed we can get back the object)
+```
+
+**S3 Replication (CRR & SRR)**
+
+- Must **enable Versioning** in source and destination buckets
+- CRR Cross Region Replication
+- SRR Same Region Replication
+- Buckets can be in different AWS accounts
+- Coping is asynchronous
+- Must give proper IAM permissions to S3
+
+**Use case**:
+- CRR - compliance, lower latency access, replication across accounts
+- SRR - log aggregation, live replication between production and test accounts
+
+**Practical**
+```
+Create <origin> bucket, Name it, Select Region, Enable Versioning  > Create <target> Bucket, Name it, Select Region(Same or different), Enable Versioning (To create the two bucket)
+
+Management, Create Replication rule > Name it, Status Enabled, Source Bucket Apply to all objects in the bucket, Choose a bucket in this account, Browse Buckets Select the <target_bucket_name>, IAM role create new role, save  (Now you can upload object to the origin bucket and it will be replicated to the target bucket, with same version ID)
+```
+
+**S3 Storage Classes**
+- Amazon S3 Standard-General Purpose
+- Amazon S3 Standard-Infrequent Access (IA)
+- Amazon S3 One Zone-Infrequent Access
+- Amazon S3 Glacier Instant Retrieval
+- Amazon S3 Glacier Flexible Retrieval
+- Amazon S3 Glacier Deep Archive
+- Amazon S3 Intelligent Tiering
+
+**Use Case of each Class:** (Can move between classes manually or using S3 Lifecycle configurations)
+- **Infrequent** Access: **data that is less frequently accessed, but requires rapid access when needed**, Lower cost than S3 Standard.
+ - Amazon **S3 Infrequent Access (IA)**: 99.9% Availability, Disaster Recovery, Backups etc.
+ - Amazon **S3 One Zone-Infrequent Access**: High Durability in a single AZ but data lost when AZ is destroyed. 99.5% Availability
+- **Glacier** Storage Classes: **Low-cost** object storage, for archiving/backup, Pay for **price for storage + object retrieval cost**, **Minimum storage duration of 90 days**
+ - Amazon S3 Glacier **Instant Retrieval**: **Millisecond Retrieval**, great for **data accessed once a quarter.**
+ - Amazon S3 Glacier **Flexible Retrieval**: Expedited (l to 5 minutes), Standard (3 to 5 hours), Bulk (5 to 12 hours) — free 
+ - Amazon S3 Glacier **Deep Archive**: Amazon Glacier Deep Archive is the **most cost-effective option if you want to archive data and do not have a retrieval time requirement**. You can retrieve data in 12 or 48 hours.
+
+**S3 Intelligent-Tiering:**
+- Small **monthly monitoring and auto-tiering fee**
+- **Moves objects automatically between Access Tiers based on usage**
+- There are **no retrieval charges** in S3 Intelligent-Tiering
+- Frequent Access tier (automatic): default tier
+- Infrequent Access tier (automatic): objects not accessed for 30 days
+- Archive Instant Access tier (automatic): objects not accessed for 90 days
+- Archive Access tier (optional): configurable from 90 days to 700+ days
+- Deep Archive Access tier (optional): config. from 1 80 days to 700+ days
+
+<img width="1165" height="565" alt="image" src="https://github.com/user-attachments/assets/accff1f8-40d0-4401-8afc-2d3362762439" />
+
+<img width="1173" height="577" alt="image" src="https://github.com/user-attachments/assets/aa25ab05-7854-4146-9cff-6c19a352249f" />
+
+**Practical S3 Storage Classes:**
+```
+Create a Bucket, Name it > Add files for upload, properties, Select the Class > Upload
+
+Buckets > <Bucket_name> > <Object_name>, properties, Edit Storage class > Save Changes (To modify the storage class of an existing object)
+
+Buckets > <Bucket_name>, Management > Create Life Cycle Rule > Name it, Apply to all objects in the bucket, Move current versions of objects between storage classes, Select the class transitions and days after object creation, Add transition to add more (To change storage class based on rules created by you)
+```
+
+**S3 Express One Zone Storage Class**: High performance single AZ storage class
+- Objects stored in a Directory Bucket (bucket in a single AZ)
+- **Handle 100,000s requests per second with single-digit millisecond latency**
+- Up to **1Ox better performance than S3 Standard (50% lower costs)**
+- High Durability (99.999999999%) and Availability (99.95%)
+- **Co-locate your storage and compute resources in the same AZ (reduces latency)**
+- Use cases: **latency-sensitive apps, data-intensive apps,Al & ML training, financial modeling, media processing, HPC**... Best integrated with SageMaker Model Training, Athena, EMR, Glue...
+
+**S3 Encryption**
+- **Server Side** Encryption(Default): Each **uploaded object will be encrypted by amazon S3**
+- **Client Side** Encryption: **User encrypts the file before uploading it**.
+
+**IAM Access Analyzer for S3** 
+**Find resources in your account which is shared with other entities.**
+- Ensures that only intended people have access to your S3 buckets
+- Example: publicly accessible bucket, bucket shared with other AWS account...
+- Evaluates S3 Bucket Policies, S3 ACLs, S3 Access Point Policies
+
+**Shared Responsibility Model for S3**
+
+AWS:
+- **Infrastructure** (global security, durability, availability, sustain concurrent loss of data in two facilities)
+- **Configuration and vulnerability analysis**
+- **Compliance validation**
+
+User:
+- **S3 Versioning**
+- **S3 Bucket Policies**
+- **S3 Replication Setup**
+- **Logging and Monitoring**
+- **S3 Storage Classes**
+- **Data encryption** at rest and in transit
+
+## AWS Snowball
+AWS Snowball Edge is essentially **a physical AWS storage/compute appliance that AWS ships to your location**. You use it when moving a very large amount of data over the internet would be too slow, unreliable, or impractical.
+- Highly-secure, portable devices to collect and process data at the edge, and migrate data into and out of AWS
+- Helps migrate up to Petabytes of data
+
+Object Storage Use Case AWS Snow Family:
+Large scale data migration: AWS Snowmobile can transfer petabytes of data to S3, when the bandwidth is insufficient.
+Edge computing and IoT data collection: AWS Snowcone enables local storage and processing for IoT devices in remote locations, such as oil rigs, disaster zones, and military operations.
+Disaster recovery and backup: enterprises leverage Snow Family devices to securely store backups in disconnected environments, ensuring data integrity and compliance
+Digital forensics and cybersecurity: law enforcement agencies use AWS Snowball to securely transfer forensic data from compromised environments while maintaining chain-of-custody tracking
+Historical data preservation: research institutions migrate decades of climate models, genomic databases, and astronomical data using AWS Snowmobile for long-term cloud storage
+
+**Edge Computing**: 
+- Edge computing means **processing data close to where the data is generated**, instead of always sending raw data to a centralized AWS Region first.
+ - A truck on the road, a ship on the sea, a mining station underground... These locations may have limited intemet and no access to computing power
+- We setup a Snowball Edge device to do edge computing
+ -  Snowball Edge Compute Optimized (dedicated for that use case) & Storage Optimized
+ -  Run EC2 Instances or Lambda functions at the edge
+- **Use cases: preprocess data, machine learning, transcoding media**
+
+**Practical Snow Family**
+```
+Snow family > Create new job, Name it, Choose Job type > Next, Select the Snow device, Select Bucket > Next > Next > Shipping Address > Save
+```
+
+**Pricing**:
+- You **pay for device usage and data transfer out of AWS**
+- **Data transfer IN to Amazon S3 is $0.00 per GB**
+
+**S3 Storage Gateway:**
+**Bridge between on-premises data and clouud data** in S3. Used for **exposing cloud storage data to on-premises you have to use aws storage gateway**.
+
+**S3 Summary**
+- Buckets vs Objects: Buckets have global unique name, tied to a region
+- S3 security: IAM policy, S3 Bucket Policy (public access), S3 Encryption
+- S3 Websites: host a static website on Amazon S3
+- S3 Versioning: multiple versions for files, prevent accidental deletes
+- S3 Replication: same-region or cross-region, must enable versioning
+- S3 Storage Classes: Standard, IA, I Z-IA, Intelligent, Glacier (Instant, Flexible, Deep)
+- Snowball: import data onto S3 through a physical device, edge computing
+- Storage Gateway: hybrid solution to extend on-premises storage to S3
+
 
 # Containerization and Orchastration
 ## ECS (Elastic Container Service)
@@ -477,6 +762,9 @@ A serverless compute engine that enables users to run containers without managin
 - **DHCP options set:** A group of network configuration settings—such as DNS servers, domain names, and NTP time servers—that are automatically passed to EC2 instances when they launch or renew their IP lease
 - **Internet Gateway(IPv6):** A dual stack IPv4, IPv6 logical gateway, and configure subnet specifically to operate with IPv6.
 - **VPC peering connection:** A direct, one-to-one networking link between two Virtual Private Clouds (VPCs) that lets resources in either network communicate using private IP addresses as if they were on the same network.
+- **Endpoint:** Virtual interface which allows private conversations between your VPC instances and supported aws services. Without having Public IP, IGW, NAT, and still have asecure and scalable communication within AWS network cloud.
+- VPC Endpoint Service: what you create when you host an application in your VPC and want to share it privately with other AWS accounts or VPCs. Custom applications or aws services that are exposed via private link.
+
 
 ## VPC: 
 your own private, logically isolated virtual network inside the AWS cloud where you launch and connect your resources
@@ -494,6 +782,12 @@ Create EC2 instance with the VPC and Subnet created
 
 **AWS Internet Access Flow for a VPC:**
 Create internet gateway> Name tag> create > attach to VPC> Auto assign public IP> Name the security group>
+
+**VPC Endpoint** 
+is the resource you create inside your VPC to privately connect to an AWS service or a third-party/internal Endpoint Service.
+**Two Types:**
+- Interface Endpoint (powered by PrivateLink): Creates an Elastic Network Interface (ENI) with a private IP address directly inside your subnet. You attach security groups to it and use it to privately reach most AWS services (like SQS, KMS, Secrets Manager, CloudWatch)
+- Gateway Endpoint (does not use PrivateLink): A free, route-table-based target used exclusively for Amazon S3 and Amazon DynamoDB. You add an entry in your route table pointing S3/DynamoDB traffic to the gateway endpoint ID instead of creating an ENI in your subnet.
 
 **Network Security**
 - AWS-Security Groups
@@ -527,9 +821,14 @@ Establishes a dedicated, private physical network connection between your on-pre
 **AWS Support for Multi-Region Deployments:**
 ## Amazon Route 53: 
 A scalable **cloud DNS (Domain Name System)** Routes user DNS traffic across multiple AWS Regions using latency, geolocation, or failover routing policies and health checks.
+**Features:**
+- Domain Registration & DNS Management
+- Traffic Routing & Load Balancing
+- Health Checks & Monitoring
+- Security & Compliance
 
 ## AWS Global Accelerator: 
-Directs user traffic over the low-latency AWS private backbone to healthy multi-region endpoints using static anycast IP addresses.
+A networking service that improves the availability and performance of applications for global users by directing user traffic over the low-latency AWS private global network to healthy multi-region endpoints using static anycast IP addresses, instead of the public internet.
 
 ## AWS Transit Gateway:
 A **central network hub (cloud router)** fully managed, regional Layer 3 virtual router that connects multiple VPCs, AWS accounts, on-premises networks, and VPNs across multiple AWS Regions via inter-region peering to centralize multi-region routing, together in one place instead of wiring up dozens of separate point-to-point connections, in a clean hub-and-spoke topology.
@@ -544,6 +843,16 @@ A **central network hub (cloud router)** fully managed, regional Layer 3 virtual
 **Elastic Network Interface (ENI)** is a logical networking component in an Amazon VPC that represents a virtual network card, giving AWS resources like EC2 instances network connectivity.
 
 **Carrier Gateway:** specialized VPC networking component used exclusively with AWS Wavelength to connect edge compute workloads inside a telecom carrier's 5G network to mobile devices and the public internet.
+
+
+
+## AWS PrivateLink: 
+it establishes secure, private, one-way connections between VPCs, AWS services, and on-premises networks.
+
+**Practical Configuration:**
+```
+VPC> PrivateLink and Lattice, Create endpoint>
+```
 
 ---
 
@@ -880,272 +1189,7 @@ EC2> Auto Scaling groups, Select the ASG and Delete (To terminate the instances)
 
 <img width="1117" height="425" alt="image" src="https://github.com/user-attachments/assets/03f5cd9d-79e0-456e-b483-7134a1bba0c0" />
 
-# S3
-- Unlike hierarchical file systems, **Amazon S3** uses a **flat namespace** where objects sit inside globally uniquely named buckets.
-- allows people to store objects in buckets.
-- Buckets are defined at the region level but it's a global service.
--  Naming
-  - Shared Global Namespace - has a globally unique name (across all regions all accounts)
-  - Account Regional Namespace - allows for "reuse" of the same bucket name across regions.
-- * **Durability & Availability:** S3 Standard automatically replicates objects across **at least 3 Availability Zones** within a region (99.999999999% — 11 nines of durability).
-- **Core Features:**
-- **Versioning:** Preserves, retrieves, and restores every version of an object (protects against accidental deletes/overwrites).
-- **Access Control:** Managed via **IAM Policies** (user/role permissions) and **S3 Bucket Policies** (resource-based JSON policies); **Block Public Access** is enabled by default.
-- **CORS (Cross-Origin Resource Sharing):** Browser security mechanism allowing a web page hosted in one origin/bucket to request resources from another origin/bucket.
 
-**Terms:**
-- **Durability: How many times a object is going to be available and not lost by Amazon S3**. It's 11 9s which means (99.999999999% Durability for all storage classes)
-- **Availability: Measures how readily available a S3 service is**. S3 has 99.99% availability which means not available 53 minutes a year.
-
-
-**Use Cases:**
-- Backup and storage
-- Disaster Recovery
-- Archive
-- Hybrid Cloud Storage
-- Application Hosting
-- Media hosting
-- Data lakes and big data analytics
-- Software Delivery
-
-**Objects:**
-Every file is the key there is no concepts of directories here. Max object size is 50TB, if uploading more than 5GB must use multi-part upload.
-- Objects(files) have a key
-- Object Anatomy: Key (full object path/name) + Value/Data (0 bytes up to 5 TB per object) + Metadata (system & custom key-value tags) + optional Version ID.
-- **The key IS the full path to the object**.:
-  - s3://my-bucket/my_file.txt
-- The key is composed of prefix + object name
-- Metadata (list of text key / value pairs — system or user metadata)
-- Tags (Unicode key / value pair — up to IO) — useful for security / lifecycle
-- Version ID (if versioning is enabled) 
-
-**Practical S3 Bucket Creation :**
-```
-Create bucket>
-General for Normal use case
-Directory for lowlatency use cases>
-Global namespace - Must be unique across all AWS accounts and Regions (Worldwide)
-Account regional namespace	- Must be unique only within your AWS account and Region(Account + Region)>
-Block all Public Access is recommended>
-Bucket Versioning Disable
-Bucket Versioning Enable (To restore previous version of the objects>
-Tags - track storage costs and organize buckets>
-Default encryption - Server side encryption is automatically applied to new objects stored in this bucket>
-Bucket Key reduces encryption costs as it lowers calls to aws KMS(Key management system)
-create>
-```
-
-S3 Security:
-- User-Based
-    - IAM Policies — which API calls should be allowed for a specific user from IAM
-- Resource-Based
-    - Bucket Policies — bucket wide rules from the S3 console - allows cross account
-    - Object Access Control List (ACL) — finer grain (can be disabled)
-    - Bucket Access Control List (ACL) — less common (can be disabled)
-- Encryption: encrypt objects in Amazon S3 using encryption keys.
-- Bucket Settings to Block all Public access.
-
-S3 Bucket Policies:
-<img width="458" height="382" alt="image" src="https://github.com/user-attachments/assets/595a9ff1-2135-4ef5-84ec-c515fbfdee90" />
-
-- JSON based policies
-    - Resources: buckets and objects
-    - Effect: Allow / Deny
-    - Actions: Set of API to Allow or Deny
-    - Principal: The account or user to apply the policy to
-- Use S3 bucket for policy to:
-    - Grant public access to the bucket
-    - Force objects to be encrypted at upload
-    - Grant access to another account (Cross Account)
-    - EC2 Instance Roles can connect to a S3 Bucket
-
-Practical Bucket Security:
-```
-Bucket><Bucket_name>>Permissions> Block public access(bucket settings) Edit>
-```
-```
-Bucket><Bucket_name>>Permissions> Bucket Policy, Edit> Write JSON or use Policy generator>
-Select Type of Policy - S3 Bucket Policy
-Principal - whom?
-Actions - GetObject
-Amazon Resource Name (ARN) - Copy and paste the ARN from the Edit bucket policy tab and add "/*" to let all the objects of the bucket to be accessed.
-Paste it into your Policy and Save Changes
-```
-
-**Practical S3 - Static Website Hosting:**
-- S3 can host static websites and have them accessible on the Internet
-- The website URL will be (depending on the region)
-- You need to make your bucket public readable otherwise you will get 403 error.
-
-* **Static Website Hosting Steps:**
-1. Create a bucket and upload `index.html` and static assets.
-2. Open `Bucket` → `Properties` → **Static website hosting** → `Enable` → specify `index.html`.
-3. Open `Bucket` → `Permissions` → edit **Block public access** and uncheck *Block all public access*.
-4. Attach a public read **Bucket Policy** (recommended over legacy ACLs):
-```json
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": "*",
-      "Action": "s3:GetObject",
-      "Resource": "arn:aws:s3:::BUCKET_NAME/*"
-    }
-  ]
-}
-
-```
-
-
-**Amazon S3 -Versioning**
-- You can version your files in Amazon S3
-- It is enabled at the bucket level
-- Same key overwrite will change the "version": l, 2, 3.
-- It is best practice to version your buckets
-    - Protect against unintended deletes (ability to restore a version)
-    - • Easy roll back to previous version
-• Notes:
-- Any file that is not versioned prior to enabling versioning, will have version ID as "null"
-- Suspending versioning does not delete the previous versions
-
-**Practical Versioning:**
-```
-Buckets > <Bucket_name> > Properties, Bucket Versioning Edit > Enable (To enable versioning in a bucket
-
-Buckets > <Bucket_Name>, Objects > Show versions (To see object versions)
-
-Buckets > <Bucket_Name>, Objects, select the object versioned > Delete (To roll back to previous version, If bucket versioning is enabled object will provide a delete marker on it when attempted to deleted and if the marker is removed we can get back the object)
-```
-
-**S3 Replication (CRR & SRR)**
-
-- Must **enable Versioning** in source and destination buckets
-- CRR Cross Region Replication
-- SRR Same Region Replication
-- Buckets can be in different AWS accounts
-- Coping is asynchronous
-- Must give proper IAM permissions to S3
-
-**Use case**:
-- CRR - compliance, lower latency access, replication across accounts
-- SRR - log aggregation, live replication between production and test accounts
-
-**Practical**
-```
-Create <origin> bucket, Name it, Select Region, Enable Versioning  > Create <target> Bucket, Name it, Select Region(Same or different), Enable Versioning (To create the two bucket)
-
-Management, Create Replication rule > Name it, Status Enabled, Source Bucket Apply to all objects in the bucket, Choose a bucket in this account, Browse Buckets Select the <target_bucket_name>, IAM role create new role, save  (Now you can upload object to the origin bucket and it will be replicated to the target bucket, with same version ID)
-```
-
-**S3 Storage Classes**
-- Amazon S3 Standard-General Purpose
-- Amazon S3 Standard-Infrequent Access (IA)
-- Amazon S3 One Zone-Infrequent Access
-- Amazon S3 Glacier Instant Retrieval
-- Amazon S3 Glacier Flexible Retrieval
-- Amazon S3 Glacier Deep Archive
-- Amazon S3 Intelligent Tiering
-
-**Use Case of each Class:** (Can move between classes manually or using S3 Lifecycle configurations)
-- **Infrequent** Access: **data that is less frequently accessed, but requires rapid access when needed**, Lower cost than S3 Standard.
- - Amazon **S3 Infrequent Access (IA)**: 99.9% Availability, Disaster Recovery, Backups etc.
- - Amazon **S3 One Zone-Infrequent Access**: High Durability in a single AZ but data lost when AZ is destroyed. 99.5% Availability
-- **Glacier** Storage Classes: **Low-cost** object storage, for archiving/backup, Pay for **price for storage + object retrieval cost**, **Minimum storage duration of 90 days**
- - Amazon S3 Glacier **Instant Retrieval**: **Millisecond Retrieval**, great for **data accessed once a quarter.**
- - Amazon S3 Glacier **Flexible Retrieval**: Expedited (l to 5 minutes), Standard (3 to 5 hours), Bulk (5 to 12 hours) — free 
- - Amazon S3 Glacier **Deep Archive**: Amazon Glacier Deep Archive is the **most cost-effective option if you want to archive data and do not have a retrieval time requirement**. You can retrieve data in 12 or 48 hours.
-
-S3 **Intelligent-Tiering**: 
-- Small **monthly monitoring and auto-tiering fee**
-- **Moves objects automatically between Access Tiers based on usage**
-- There are **no retrieval charges** in S3 Intelligent-Tiering
-- Frequent Access tier (automatic): default tier
-- Infrequent Access tier (automatic): objects not accessed for 30 days
-- Archive Instant Access tier (automatic): objects not accessed for 90 days
-- Archive Access tier (optional): configurable from 90 days to 700+ days
-- Deep Archive Access tier (optional): config. from 1 80 days to 700+ days
-
-<img width="1165" height="565" alt="image" src="https://github.com/user-attachments/assets/accff1f8-40d0-4401-8afc-2d3362762439" />
-
-<img width="1173" height="577" alt="image" src="https://github.com/user-attachments/assets/aa25ab05-7854-4146-9cff-6c19a352249f" />
-
-**Practical S3 Storage Classes:**
-```
-Create a Bucket, Name it > Add files for upload, properties, Select the Class > Upload
-
-Buckets > <Bucket_name> > <Object_name>, properties, Edit Storage class > Save Changes (To modify the storage class of an existing object)
-
-Buckets > <Bucket_name>, Management > Create Life Cycle Rule > Name it, Apply to all objects in the bucket, Move current versions of objects between storage classes, Select the class transitions and days after object creation, Add transition to add more (To change storage class based on rules created by you)
-```
-
-**S3 Express One Zone Storage Class**: High performance single AZ storage class
-- Objects stored in a Directory Bucket (bucket in a single AZ)
-- **Handle 100,000s requests per second with single-digit millisecond latency**
-- Up to **1Ox better performance than S3 Standard (50% lower costs)**
-- High Durability (99.999999999%) and Availability (99.95%)
-- **Co-locate your storage and compute resources in the same AZ (reduces latency)**
-- Use cases: **latency-sensitive apps, data-intensive apps,Al & ML training, financial modeling, media processing, HPC**... Best integrated with SageMaker Model Training, Athena, EMR, Glue...
-
-**S3 Encryption**
-- **Server Side** Encryption(Default): Each **uploaded object will be encrypted by amazon S3**
-- **Client Side** Encryption: **User encrypts the file before uploading it**.
-
-**IAM Access Analyzer for S3** 
-**Find resources in your account which is shared with other entities.**
-- Ensures that only intended people have access to your S3 buckets
-- Example: publicly accessible bucket, bucket shared with other AWS account...
-- Evaluates S3 Bucket Policies, S3 ACLs, S3 Access Point Policies
-
-**Shared Responsibility Model for S3**
-
-AWS:
-- **Infrastructure** (global security, durability, availability, sustain concurrent loss of data in two facilities)
-- **Configuration and vulnerability analysis**
-- **Compliance validation**
-
-User:
-- **S3 Versioning**
-- **S3 Bucket Policies**
-- **S3 Replication Setup**
-- **Logging and Monitoring**
-- **S3 Storage Classes**
-- **Data encryption** at rest and in transit
-
-## AWS Snowball
-AWS Snowball Edge is essentially **a physical AWS storage/compute appliance that AWS ships to your location**. You use it when moving a very large amount of data over the internet would be too slow, unreliable, or impractical.
-- Highly-secure, portable devices to collect and process data at the edge, and migrate data into and out of AWS
-- Helps migrate up to Petabytes of data
-
-**Edge Computing**: 
-- Edge computing means **processing data close to where the data is generated**, instead of always sending raw data to a centralized AWS Region first.
- - A truck on the road, a ship on the sea, a mining station underground... These locations may have limited intemet and no access to computing power
-- We setup a Snowball Edge device to do edge computing
- -  Snowball Edge Compute Optimized (dedicated for that use case) & Storage Optimized
- -  Run EC2 Instances or Lambda functions at the edge
-- **Use cases: preprocess data, machine learning, transcoding media**
-
-**Practical Snow Family**
-```
-Snow family > Create new job, Name it, Choose Job type > Next, Select the Snow device, Select Bucket > Next > Next > Shipping Address > Save
-```
-
-**Pricing**:
-- You **pay for device usage and data transfer out of AWS**
-- **Data transfer IN to Amazon S3 is $0.00 per GB**
-
-**S3 Storage Gateway:**
-**Bridge between on-premises data and clouud data** in S3. Used for **exposing cloud storage data to on-premises you have to use aws storage gateway**.
-
-**S3 Summary**
-- Buckets vs Objects: Buckets have global unique name, tied to a region
-- S3 security: IAM policy, S3 Bucket Policy (public access), S3 Encryption
-- S3 Websites: host a static website on Amazon S3
-- S3 Versioning: multiple versions for files, prevent accidental deletes
-- S3 Replication: same-region or cross-region, must enable versioning
-- S3 Storage Classes: Standard, IA, I Z-IA, Intelligent, Glacier (Instant, Flexible, Deep)
-- Snowball: import data onto S3 through a physical device, edge computing
-- Storage Gateway: hybrid solution to extend on-premises storage to S3
 
 
 # AWS Governance Concepts
