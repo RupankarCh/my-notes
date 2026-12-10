@@ -4,6 +4,14 @@ A service that are **core, standalone, or foundational. can be used independentl
 
 **Right sizing Concept:** the process of optimizing cloud resources by ensuring that instance types and sizes match workload performance and capacity requirements at the lowest possible cost. e.g., tolls CloudWatch, Cost Explorer(Explore right sizing recommendation)
 
+**Cost Management and Billing:**
+AWS also offers flexibility in payment options: all upfront, partial upfront, and no upfront, The more you pay upfront, the greater the discount received.
+
+**Data Transfer Charges**
+- There is no charge for inbound data transfer across all services in all regions at AWS
+- Data transfer from AWS to the Internet is charged per service, with rates specific to the initiating region.
+- Data transfer within AWS can be from the customer's workload to other AWS services, or it could be between different components of the customer workload, When a customer workload accesses AWS services, they may invite data transfer charges
+
 **Value Proposition:**
 - Trading Fixed Expenses for Variable Expenses: Pay for only what you use, On demand pricing.
 - Massive Economies of Scale: AWS can buy hardware and run data centers much more cheaply per unit that a single mid-sized company could never negotiate.
@@ -157,12 +165,58 @@ This is the **core compute service** on AWS. When you launch an EC2 instance, yo
 - Select an Instance Type: This determines the virtual hardware of your instance, such as the number of vCPUs and the amount of RAM. AWS has a wide variety of instance types optimized for different workloads (e.g., general purpose, compute-optimized, memory-optimized).
 - Configure Security and Networking: You must configure a **security group**, which acts as a virtual firewall, defining which inbound and outbound network traffic is allowed. You also manage a key pair for secure SSH access to your Linux instances.
 
-It mainly consists in the capability of :
+**It mainly consists in the capability of:**
 - Renting virtual machines (EC2)
 - Storing data on virtual drives (EBS)
 - Distributing load across machines (ELB)
 - Scaling the services using an auto-scaling group (ASG)
 - you have stopped your EC2 instance and then started it again today. When you do so, **the public IP of your EC2 instance will change**. Therefore, in your command, or Putty configuration, please make sure to edit and save the new public IP.
+
+**AWS compute purchasing options:**
+
+**On-Demand Instances:**
+- Pricing model: pay-as-you-go, charged per second or per hour
+- Flexibility: no long-term commitment; ideal for unpredictable workloads.
+- Use case: best for applications with variable demand or short-term projects
+- Cost considerations: higher cost compared to reserved or spot instances
+
+**Reserved Instances (RI)**
+- Pricing model: commit to a specific instance type for 1 or 3 years
+- Flexibility: standard RIS offer the highest discount but limited flexibility.
+- Convertible RIs: allow instance type changes
+- Use case: suitable for steady-state workloads with predictable usage\
+- Cost considerations: up to 72% savings compared to on-demand pricing
+
+**Types:**
+- Standard RIS offer the highest discount but are less flexible, they can only be modified in limited
+- ways, such as changing Availability Zones within the same region.
+- Convertible Rls, on the other hand, allow users to exchange their reservation for another with
+- different instance attributes, as long as the new configuration is of equal or greater value
+
+**Spot Instances**
+- Pricing model: uses spare EC2 capacity at discounts up to 90%
+- Flexibility: can be interrupted by AWS with short notice
+- Use case: ideal for fault-tolerant workloads like batch processing and big data analytics
+- Cost considerations: lowest-cost option but requires workload adaptability
+
+**Savings Plans**
+- Pricing model: commit to a consistent hourly spend for 1 or 3 years
+- Flexibility: applies across EC2, AWS Lambda, and AWS Fargate
+- Use case: best for organizations needing flexibility across compute services
+- Cost considerations: up to 66% savings compared to on-demand pricing
+
+**Dedicated Hosts and Instances**
+- Pricing model: provides physical servers dedicated to a single customer
+- Flexibility: dedicated hosts allow control over instance placement
+- Dedicated instances: ensure hardware isolation
+- Use case: required for compliance-heavy workloads (e.g., financial or healthcare applications)
+- Cost considerations: higher cost but necessary for regulatory compliance
+
+**Capacity Reservations**
+- Pricing model: reserve capacity in a specific Availability Zone without long-term commitment
+- Flexibility: can be combined with savings plans or reserved instances
+- Use case: ensures availability for critical workloads during peak demand
+- Cost considerations: no upfront cost, but requires careful planning
 
 **EC2 User Data**
 - It is possible to bootstrap our instances using an EC2 User data script.
@@ -372,6 +426,7 @@ AWS Outposts is a fully managed service that extends AWS infrastructure, service
 
 ## AWS Wavelength: 
 Amazon Wavelength is a cloud computing service designed to bring AWS infrastructure closer to mobile users by deploying compute and storage resources at the edge of 5G networks
+
 # Storage
 
 Block (volume) storage stores data in fixed-sized blocks, like a traditional hard drive, low latency and high speed access.
@@ -379,6 +434,11 @@ Use Cases:
 - Databases: ideal for structured data requiring fast read/write speeds
 - Virtual machines: used for boot volumes and persistent storage in cloud environments
 - Transactional applications: support workloads that require frequent updates
+
+Volumes: High Availability( Percentage of time a service is up, reachable, and responding to requests over a year)
+- Throughput Optimized HDD (st1) BigData
+- Cold HDD (sc1) Lowest
+- Provisioned IOPS SSD (i02) premium
 
 ## EBS(Elastic Block Store) Volumes
 - A **network drive you can attach to your instances while they run**. **Instances> Storage**
@@ -1927,7 +1987,10 @@ Acts as a virtual firewall for individual EC2 instance it control how traffic is
 ## AWS Backup:
 Fully managed backup service that centralizes and automates data protection across AWS services and hybrid workloads.
 
-# Amazon Connect: 
+## AWS Elastic Disaster Recovery (DRS):
+A scalable, cost-effective disaster recovery service that minimizes downtime and data loss for on-premises and cloud-based applications.
+
+## Amazon Connect: 
 Amazon Connect is a cloud-based contact center solution that enables businesses to deploy a scalable, omnichannel customer support system in minutes. It allows organizations to onboard agents quickly and efficiently, ensuring immediate customer assistance.
 **Features and Benefits:**
 - Omnichannel communication: voice, chat, SMS, email, and video interactions.
@@ -1937,9 +2000,12 @@ Amazon Connect is a cloud-based contact center solution that enables businesses 
 - High-quality audio and video
 - Global telephony coverage
 
+## Customer engagement services:
+AWS Activate for Startups: support program designed to help early-stage startups build, launch, and scale on the cloud.
 
-## AWS Elastic Disaster Recovery (DRS):
-A scalable, cost-effective disaster recovery service that minimizes downtime and data loss for on-premises and cloud-based applications.
+## AWS Managed Services (AMS): an ongoing operational service where AWS engineers manage and maintain your cloud infrastructure on your behalf. Rather than building a full internal DevOps or CloudOps team, organizations use AMS to handle day-to-day tasks like monitoring, patching, backups, security guardrails, and incident response.
+
+## AWS Support: technical support and proactive cloud guidance program, combining 24/7 access to Cloud Support Engineers, automated health checks, and AI-powered troubleshooting to help you build, optimize, and operate workloads on AWS.
 
 **Quick Comparison**
 
@@ -1991,7 +2057,8 @@ A **real-time streaming data service** used to collect, buffer, and process high
 A free AWS service that lets you securely share your AWS resources across multiple AWS accounts, within an AWS Organization or Organizational Units (OUs), or with specific IAM roles and users.
 
 # Automation:
-## Amazon Lightsail: A simplified cloud computing service designed to help users quickly deploy and manage applications and websites
+## Amazon Lightsail: 
+A simplified cloud computing service designed to help users quickly deploy and manage applications and websites
 
 Key Lightsail Features
 - Easy-to-use instances
@@ -2018,7 +2085,8 @@ Deep Learning a method in AI that teaches computers to process data in a way tha
 Generative Al is an advanced form of artificial intelligence designed to generate original content across various formats, such as text, images, videos, and music
 
 **Services:**
-## Amazon SageMaker: an AWS platform for data, analytics, and AI/machine learning that helps teams build, train, fine-tune, and deploy ML and generative AI models with a fully managed infrastructure.
+## Amazon SageMaker: 
+an AWS platform for data, analytics, and AI/machine learning that helps teams build, train, fine-tune, and deploy ML and generative AI models with a fully managed infrastructure.
 
 **Amazon SageMaker Jumpstart**: 
 Pre built ml solutions that you can deploy in just one or a few clicks. Use cases article summarization or generate images. Browse and experiment with foundational models before choosing a model for deployment. access and try public and proprietary model and customize and integrate them on your gen AI application.
@@ -2038,3 +2106,135 @@ Intelligent search for websites and applications powered by ML.
 Deploy a fine-tuned and cohesive search experience across multiple structured and unstructured content sources.
 Use natural language processing (NLP) to attain decidedly accurate answers without any ML experience
 Provide ML-powered instant answers, FAQs, and document ranking using a fully managed service
+
+# Developer Tool Services:
+AWS AppConfig: A feature of AWS Systems Manager that enables dynamic application configuration without requiring full code deployments.
+
+## AWS Cloud9: 
+AWS Cloud9 is a cloud-based integrated development environment (IDE) that enables DevOps professionals to construct, run, and debug the code with only a browser.
+
+## AWS CloudShell: 
+AWS CloudShell is a browser-based shell environment that allows users to run AWS CLI commands and manage cloud resources without installing local tools.
+
+## AWS CodeArtifact: 
+A managed artifact repository service that lets you securely store, publish, and share software packages.
+
+## AWS CodeBuild: 
+A fully-managed continuous integration service that compiles source code, runs tests, and produces ready-to-deploy software.
+
+## AWS CodeCommit: 
+A managed source control service that makes it easier to securely host highly scalable private Git repositories.
+
+## AWS CodeDeploy: 
+A fully-managed deployment service that automates software deployments to various compute services, such as EC2.
+
+## AWS CodePipeline: 
+A fully managed continuous delivery service that automates release pipelines for fast and reliable application and infrastructure updates.
+
+## AWS CodeStar: 
+Enables rapid developing, building, and deploying applications with a unified user interface.
+
+## AWS x-Ray: 
+Offers a complete view of requests as they travel through the application and filters visual data across payloads, functions, traces, services, APIs, and more.
+
+# Frontend Web and Mobile Services:
+## AWS Amplify: 
+A comprehensive development platform designed to streamline the creation, deployment, and hosting of full-stack applications for frontend web and mobile developers.
+
+## AWS AppSync: 
+AWS AppSync is a managed service that simplifies application development by providing serverless GraphQL and pub/sub APIs.
+
+## AWS IoT Core: 
+AWS IoT Core enables seamless connectivity for billions of IoT devices, allowing them to transmit trillions of messages to AWS services without the need for infrastructure management.
+
+## AWS IoT Greengrass: 
+A powerful open-source edge runtime and cloud service designed for building, deploying, and managing intelligent device software.
+
+# Amazon WorkSpaces:
+A fully managed AWS service for streaming desktop applications and non-persistent virtual desktops to any web browser.
+
+# Tools for managing cloud expenses:
+
+## Billing and Cost Management: 
+the central suite of tools inside the AWS Console used to view invoices, track real-time cloud spending, set budget alerts, and optimize infrastructure costs.
+
+## AWS Billing Conductor:
+A customizable billing service within AWS Billing and Cost Management that lets organizations and AWS Partners create a second, "pro forma" version of their monthly AWS billing data
+
+**Tags:**
+A tag is a label that a customer or AWS assigns to an AWS resource, Every tag is made up of a key and a value.
+
+**Workings**
+Customers must activate both types of tags separately before they can appear in AWS Cost Explorer or on a cost allocation report. After the tag is applied to AWS resources and the customer activates the tags in the Billing and Cost Management console. AWS then generates a cost allocation report as a comma-separated value (CSV) file with the usage and costs grouped by the active tags
+
+Types:
+- Cost Allocation Tags
+- AWS-generated tags
+- User-defined tags
+
+## AWS Organizations:
+Customers can centrally manage service control policies SCPs) across multiple accounts without using manual processes, SCP allows administrators to place guardrails on highly privileged principals with "deny" statements in JSON-managed security policies. It provide policy-based management
+for multiple AWS accounts, including:
+- Creating groups of accounts
+- Automating account creation using console and application programming interfaces (APIs)
+- Applying and managing policies for account groups.
+
+---
+
+**AWS Support Plans**
+**Types of Account:**
+- Personal Account(Personal/Developer/Business Plan)
+- Business Account(Business/Enterprise On-Ramp/Enterprise Plan)
+
+**Developer is recommended if you are experimenting or testing in AWS.**
+- Business is the minimum recommended tier if you have production workloads in AWS.
+- Enterprise On-Ramp is production or business critical.
+- Enterprise Business or Mission critical
+
+## AWS Professional Services: 
+A global team of experts that helps organizations achieve their desired business outcomes by adopting and optimizing their use of the AWS Cloud.
+
+## AWS Solutions Architects:
+professionals who design and implement scalable, cost-effective, and secure cloud architectures using AWS services.
+
+## AWS Partner Network (APN):
+A global community of over 140,000 partners across more than 200 countries and territories that leverages AWS technologies, programs, and expertise to build and deliver customer solutions. They help customers design, architect, migrate, and
+manage their workloads on AWS.
+
+## AWS Support Center:
+your central hub for managing support cases, accessing documentation, and getting help with your AWS account.
+
+## AWS Whitepapers:
+authoritative technical documents published by AWS that provide in-depth guidance on cloud architecture, security, cost optimization, and best practices.
+
+## AWS Blogs:
+Official publications from Amazon Web Services that share insights, announcements, and technical guidance directly from AWS experts.
+
+## AWS Documentation:
+The official resource hub where users can find comprehensive guides, tutorials, API references, and code samples for all AWS services.
+
+## AWS Trusted Advisor:
+An online tool that inspects your AWS environment and gives you best-practice recommendations to cut costs, boost performance, tighten security, and increase resilience.
+
+## AWS Health Dashboard:
+the central place to monitor the real-time operational status of AWS services and see how outages, maintenance, or account notifications directly impact your specific cloud resources.
+- AWS Health API is a RESTful web service that gives you programmatic access to the same service disruption, scheduled maintenance, and account notification data shown in the AWS Health Dashboard. personal and developer account can't use this Health Dashboard feature. SubscriptionRequiredException error the user tries to access this feature with personal and developer account.
+
+
+## AWS Trust and Safety team:
+Responsible for investigating and addressing reports of abuse involving AWS resources, such as spam, phishing, malware distribution, or hosting prohibited content.Customers can report suspected abuse through the AWS Trust and Safety Center.
+**Workings:**
+- Investigation process
+- Abuse reporting
+- Collaboration with law enforcement
+- Customer guidance
+
+## AWS Marketplace:
+A curated digital catalog where organizations can find, test, buy, and deploy third-party software, data sets, and professional services that run on Amazon Web Services.
+
+## AWS Partner Central:
+A hub where AWS Partners manage their relationship with Amazon Web Services
+**Pricing**
+- Compute: Pay for compute time
+- Storage: Pay for data stored in the Cloud
+- Data transfer OUT of the Cloud: is charged, Data transfer IN is free
