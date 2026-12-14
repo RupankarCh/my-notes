@@ -2239,3 +2239,179 @@ for multiple AWS accounts, including:
 - Business is the minimum recommended tier if you have production workloads in AWS.
 - Enterprise On-Ramp is production or business critical.
 - Enterprise Business or Mission critical
+
+# Cheet Sheet
+## AWS Quick Revision Cheat Sheet
+
+### 1. Security, Identity & Compliance
+
+* **Security Group:** Stateful firewall at the **instance level** (allow rules only; return traffic is automatically allowed).
+* **NACL (Network ACL):** Stateless firewall at the **subnet level** (requires explicit inbound and outbound rules).
+* **IAM Policy:** JSON document defining permissions (`Effect` section manages `Allow` or `Deny`). **Inline policies** are embedded directly into a single user, group, or role.
+* **IAM Role:** Temporary identity with specific permissions assumed by trusted users, apps, or AWS services.
+* **IAM Identity Center:** Single sign-on (SSO) for multiple AWS accounts and applications.
+* **STS (Security Token Service):** Generates temporary security credentials for resource access.
+* **Passkeys:** Secure, passwordless authentication.
+* **CloudHSM:** Dedicated hardware security module for cryptographic keys.
+* **AWS Encryption SDK:** Client-side encryption library to encrypt data before sending it to AWS.
+* **Secrets Manager:** Protects, rotates, and manages passwords and database secrets.
+* **GuardDuty:** Continuous threat detection monitoring AWS accounts, workloads, and logs.
+* **Inspector:** Automated vulnerability management scanning AWS workloads continuously.
+* **Shield:** Managed DDoS protection service.
+* **Config:** Tracks, records, and evaluates AWS resource configurations over time.
+* **CloudTrail:** Records account API activity and management events for auditing.
+* **Audit Manager:** Automates evidence collection to simplify audits and compliance.
+* **Artifact:** On-demand portal for AWS security and compliance reports.
+* **Security Center:** Comprehensive set of security tools and best practices.
+* **Trust and Safety Team:** Investigates and addresses reports of abuse involving AWS resources.
+
+---
+
+### 2. Networking & Content Delivery
+
+* **Availability Zone (AZ):** One or more discrete data centers (each AWS Region has a minimum of 3 and maximum of 6 AZs).
+* **Load Balancers:**
+* **Application Load Balancer (ALB):** Layer 7 (HTTP/HTTPS traffic).
+* **Network Load Balancer (NLB):** Layer 4 (TCP/UDP/TLS traffic; used for internal load balancing within the same network).
+* **Classic Load Balancer (CLB):** Legacy load balancer for EC2.
+* **Gateway Load Balancer (GLB):** Deploys and manages 3rd-party virtual network appliances.
+
+
+* **AWS Global Accelerator:** Directs global user traffic over the AWS private network to healthy multi-region endpoints using static anycast IP addresses.
+* **Transit Gateway:** Layer 3 virtual router connecting VPCs and on-premises networks.
+* **Local Gateway (LGW):** Layer 3 virtual router connecting AWS Outposts rack subnets to an on-premises network.
+* **AWS PrivateLink:** Secure, private, one-way connections between VPCs, AWS services, and on-premises networks.
+* **CloudFront:** Content Delivery Network (CDN).
+
+---
+
+### 3. Compute, Containers & Scaling
+
+* **EC2 Instance Store:** High-performance temporary hardware disk attached to EC2 (data is lost if the instance stops or terminates).
+* **EC2 Image Builder:** Automates building, testing, and distributing AMIs.
+* **AWS Fargate:** Serverless compute engine for running Docker containers.
+* **AWS Batch:** Plans, schedules, and executes large-scale, asynchronous batch computing jobs.
+* **Elastic Beanstalk:** Simplifies deployment and scaling of web applications and services.
+* **Lightsail:** Easy-to-use virtual private servers to quickly deploy and manage apps and websites.
+* **Auto Scaling:**
+* **Auto-Scaling Group (ASG):** Manages EC2 fleet scaling; the *Maintain Current Level* option keeps a fixed number of instances running 24/7.
+* **Launch Template:** Defines instance configuration parameters (used for predictive/automated scaling).
+* **On-Demand:** Pay-as-you-go compute capacity.
+
+
+* **Hybrid Cloud:**
+* **AWS Local Zones:** Places compute/storage closer to end-users for single-digit millisecond latency.
+* **AWS Outposts:** Brings native AWS infrastructure and services on-premises.
+
+
+
+---
+
+### 4. Storage & Data Exchange
+
+* **S3 Express One Zone:** High-performance storage class delivering 100,000s requests/sec with single-digit millisecond latency (up to 10x faster and 50% lower request costs than S3 Standard).
+* **S3 Storage Gateway:** Hybrid cloud bridge connecting on-premises environments with cloud storage.
+* **EBS Magnetic Volumes:** Cost-effective block storage for infrequent access (~100 IOPS).
+* **AWS Data Exchange:** Find, subscribe to, and use third-party data (e.g., climate risk datasets).
+
+---
+
+### 5. Application Integration & Event-Driven Architecture
+
+* **Event Channels (SQS / Kinesis):** Transport and buffer events.
+* **Amazon SQS:** Managed message queuing for decoupling microservices and serverless apps.
+* **Amazon Kinesis:** Real-time streaming data processing.
+
+
+* **Event Routers (EventBridge):** Intelligent hubs that filter and route events to specific targets.
+* **Consumers (Lambda / Azure Functions):** Serverless workers executing logic on incoming events.
+* **Simple Workflow Service (SWF):** Coordinates distributed tasks; the **Decider** schedules activity tasks and passes input data to activity workers.
+* **AppSync:** Serverless GraphQL and pub/sub APIs.
+* **AppConfig:** Dynamic application configuration updates without full code deployments.
+
+---
+
+### 6. Management, Governance & Cost Optimization
+
+* **CloudFormation:** Infrastructure as Code (IaC) service for provisioning resources.
+* **Systems Manager:** Centralized operations hub for managing and automating tasks across AWS and on-premises; **Parameter Store** holds configuration data and secrets.
+* **AWS Organizations:** Standalone multi-account management service; sets up a **Management (Payer) Account** for consolidated billing.
+* **Control Tower:** Automates setting up and governing a secure, multi-account AWS environment.
+* **Migration Hub:** Centralizes tracking, resource grouping, and management of cloud migrations.
+* **Trusted Advisor:** Online tool inspecting your AWS environment for cost, security, and performance best practices.
+* **Tags:**
+* **Cost Allocation Tags:** Track cloud costs in billing reports.
+* **AWS-Generated Tags:** Automatically created by AWS.
+* **User-Defined Tags:** Custom key-value pairs created by users.
+
+
+* **Cloud Economics:** Reduces upfront capital expenditure (**Less CapEx**) and lowers Total Cost of Ownership (**Lesser TCO**); **Expenditure Awareness** tracks entity lifecycle costs.
+
+---
+
+### 7. Frameworks & Cloud Adoption
+
+* **AWS Well-Architected Framework:** Evaluates cloud architecture pros/cons across **6 Pillars**:
+1. **Operational Excellence**
+2. **Security**
+3. **Reliability**
+4. **Performance Efficiency** *(supports adapting to compute changes)*
+5. **Cost Optimization** *(continuous improvement over the lifecycle)*
+6. **Sustainability**
+
+
+* **AWS Cloud Adoption Framework (CAF) — 4 Phases:**
+1. **Envision**
+2. **Align**
+3. **Launch**
+4. **Scale**
+
+
+
+---
+
+### 8. Developer Tools & End-User Computing
+
+* **Cloud9:** Browser-based cloud IDE to write, run, and debug code.
+* **CodeArtifact:** Secure software package/artifact repository.
+* **CodeBuild:** Continuous Integration (CI) service that compiles code and runs tests.
+* **CodePipeline:** Continuous Delivery (CD) service automating release pipelines.
+* **CodeStar:** Unified UI for developing, building, and deploying apps.
+* **Amplify:** Full-stack web and mobile app development and hosting.
+* **AWS X-Ray:** Distributed tracing for end-to-end visibility into application requests.
+* **WorkSpaces:** Managed, cloud-based virtual desktops streamed to a browser/client.
+* **AppStream 2.0:** Secure application streaming to a web browser.
+
+---
+
+### 9. AI, Machine Learning, IoT & Business Apps
+
+* **SageMaker:** Fully managed service to build, train, fine-tune, and deploy ML/GenAI models.
+* **Amazon Bedrock:** Build and scale generative AI applications and agents using foundation models.
+* **Amazon Lex:** Conversational AI for building chatbots.
+* **Amazon Kendra:** ML-powered intelligent enterprise search.
+* **Amazon Polly:** Text-to-speech service.
+* **Amazon Connect:** Omnichannel cloud contact center / customer support system.
+* **Cognito:** User sign-up, sign-in, and access control (supports social/SAML login) for web/mobile apps.
+* **IoT Core:** Connects billions of IoT devices to the cloud.
+* **IoT Greengrass:** Extends cloud capabilities to local edge devices.
+
+---
+
+### 10. Support Plans & AWS Ecosystem
+
+* **Support Tiers:**
+* **AWS Support:** 24/7 access to Cloud Support Engineers.
+* **Business Support+:** 24/7 engineer access for production workloads.
+* **Enterprise Support:** Includes a designated **Technical Account Manager (TAM)**.
+
+
+* **AWS Managed Services (AMS):** AWS engineers operate and maintain your cloud infrastructure.
+* **Resources & Community:**
+* **Support Center:** Hub for managing support cases and account help.
+* **Documentation:** Official guides, tutorials, API references, and code samples.
+* **Whitepapers:** Technical guidance documents published by AWS.
+* **Blogs:** Announcements, insights, and technical walkthroughs.
+* **re:Post:** Community-driven Q&A knowledge service for builders.
+* **Knowledge Center:** Official FAQs addressing common technical issues.
+* **AWS Partner Network (APN) & Partner Central:** Global partner community helping design/migrate workloads, managed via Partner Central.
