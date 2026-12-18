@@ -307,3 +307,72 @@ Router(config)# show ip protocols (showing every interface currently muted)
 Router(config)# show ip ospf neighbor or show ip eigrp neighbors (checks if neighbors are successfully forming 
 peers.)
 ```
+
+# # Policy based routing:
+```
+PC1 :
+#trace 8.8.8.8    [ping command <pc>] 
+ROUTER2:
+r2(config)#ip access-list extended <name1>  [access-list creat]
+#permit ip any host 8.8.8.8    [access-list permit]
+#exit
+r2(config)#route-map <new name2> permit 10 [10= route-map no  
+#set ip next-hop 10.0.0.2 
+#match ip address <name1>
+R2(config)# int g 0/0
+#ip policy route-map <name2>
+#exit
+#wr
+PC1 :
+#traceroute 8.8.8.8 (To check)
+```
+
+
+# VLAN Creation
+Layer 3Switch needed to perform VLAN
+```
+sw#show mac-address-table
+sw(conf)#vlan <ID(1-1005)>
+sw(conf-vlan)#name <name>
+sw(conf)#vlan <ID(1-1005)>
+sw(conf-vlan)#name <name>
+sw(conf)#int f 0/1 
+sw(conf-if)#switchport mode access 
+sw(conf-if)#switchport access vlan 10
+sw(conf)#int f 0/2
+sw(conf-if)#switchport mode access
+sw(conf-if)#switchport access vlan 10
+sw(conf)#int f 0/3
+sw(conf-if)#switchport mode access
+sw(conf-if)#switchport access vlan 20
+sw(conf)#int f 0/4 
+sw(conf-if)#switchport mode access
+sw(conf-if)#switchport access vlan 10
+```
+
+# Inter VLAN Routing
+A L3 device is needed, add default gateway 
+```
+sw(conf)#int f 0/5
+sw(conf-if)#switchport mode trunk
+sw(conf-if)#switchport trunk allow vlan 10,20
+
+ro(conf)#int g 0/0.10
+ro(conf-subif)#encapsulation dot1Q 10
+ro(conf-subif)#ip add 192.168.10.1 255.255.255.0
+ro(conf)#int g 0/0.20
+ro(conf-subif)#encapsulation dot1Q 20
+ro(conf-subif)#ip add 192.168.20.1 255.255.255.0
+ro(conf)#int g 0/0
+ro(conf-if)#no shut
+```
+# Ether Channel
+**Multiple Physical Channel into one logical channel** for data transmission
+Connect two switches having more than one channel, typically
+On Both Switches
+```
+sw(conf)#int range f 0/1 - 2
+sw(conf-if-range)#shutdown
+sw(conf-if-range)#channel-group 1 mode active
+sw(conf-if-range)#no shutdown
+```
