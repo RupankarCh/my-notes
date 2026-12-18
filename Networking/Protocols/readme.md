@@ -25,6 +25,13 @@ A cryptographic **protocol securing communication over the internet.** Successor
 # SSH
 It allows to connect to a remote machine all using the CLI.
 
+SSH from a local machine to remote server:
+- Your home Wi-Fi router replaces your laptop's private IP with your home public IP, picks a tracking port, and saves that mapping in its NAT translation table so it knows where replies belong.
+- The packet travels across BGP routes until it reaches the network edge where the server's public IP lives.
+- Server side maps public IP to private IP (DNAT)The server's edge router or cloud gateway translates the destination public IP to the server's private IP and forwards the packet to the SSH daemon (sshd).
+- Return traffic follows the reverse path
+- Over that established TCP stream, your client and sshd verify host keys, authenticate you (via SSH key or password), and open an encrypted session.
+
 **Types of SSH**:
 - Password based Authentication
 - Passwordless Authentication
@@ -543,3 +550,45 @@ Block multiple port
 Switch(config)# interface range fastethernet 0/1 - 24
 Switch(config-if-range)# spanning-tree bpduguard enable
 ```
+
+# **Network Time Protocol (NTP)** 
+A networking protocol used to synchronize the clocks of computer systems over packet-switched, variable-latency networks (like the internet) to within a few milliseconds of **Coordinated Universal Time (UTC)**. Kerberos and digital certificates are time dependent so NTP sync is needed.
+
+### 1. The Stratum Hierarchy
+
+NTP organizes time servers into layers called **strata** to distribute the load and prevent overload:
+
+* **Stratum 0:** High-precision reference clocks (atomic clocks, GPS receivers, radio clocks). These are not directly connected to the internet.
+* **Stratum 1:** Primary servers directly attached to Stratum 0 devices.
+* **Stratum 2:** Servers that synchronize their time over the network from Stratum 1 servers.
+* **Stratum 3+:** Lower tiers that sync from the stratum directly above them (up to Stratum 15; Stratum 16 means unsynchronized).
+
+### 2. How Time Synchronization Works
+
+NTP operates over **UDP port 123** using a client-server model. Because network packets take time to travel, a client can't just ask, *"What time is it?"*—the answer would be outdated by the time it arrived. Instead, NTP exchanges **four timestamps** in a single round trip:
+
+1. **$T_1$:** Time the client sends the request (client's clock).
+2. **$T_2$:** Time the server receives the request (server's clock).
+3. **$T_3$:** Time the server sends the reply (server's clock).
+4. **$T_4$:** Time the client receives the reply (client's clock).
+
+From these four timestamps, the client calculates two values:
+
+* **Round-Trip Delay ($\delta$):** The total time the packet spent in transit, minus the server's processing time:
+
+$$\delta = (T_4 - T_1) - (T_3 - T_2)$$
+
+
+* **Clock Offset ($\theta$):** How far ahead or behind the client's clock is compared to the server (assuming symmetric travel time in both directions):
+
+$$\theta = \frac{(T_2 - T_1) + (T_3 - T_4)}{2}$$
+
+
+
+### 3. Adjusting the Clock
+
+To prevent breaking running applications or database logs with sudden time jumps, NTP prefers **slewing** (gradually speeding up or slowing down the local clock frequency) rather than **stepping** (instantly resetting the clock). Stepping is typically only used if the offset is very large (e.g., more than 128 milliseconds).
+
+### Why It Matters
+
+Accurate, synchronized timestamps are essential for **cryptography and TLS certificates**, **log correlation** during debugging or security audits, **distributed databases**, and **financial transactions**.
