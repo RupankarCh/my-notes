@@ -5,6 +5,7 @@ NFS Enumeration:
 ```
 #nmap -sV -p111,2049 <target_IP> (To Check If NFS is running on the target system)
 #nmap -p111,2049 --script=nfs* <target_IP> (To run all scripts named nfs from NSE)
+```
 
 # STP (Spanning Tree Protocol):
 **Prevents network loops in switched networks** by dynamically selecting the best data transmission path while blocking redundant links. 
