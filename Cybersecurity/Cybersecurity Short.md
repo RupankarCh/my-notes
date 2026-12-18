@@ -21,3 +21,5 @@ OWASP Framework: Best practices and standards for securing web applications.
 OSINT: Open Source Intelligence gathering from public sources.
 
 Post-Exploitation (Pivoting & Persistence): Moving across compromised networks and maintaining long-term access.
+
+Typosquatting: a technique where attackers register domain names that look almost identical to legitimate ones to trick people into trusting them.
