@@ -18,3 +18,6 @@
 # Direct email login
 (If u have a valid email of target) 
 His Phone Model name, and if he have installed gmail app in his phone you can directly
+
+# Name
+Sherlock is a free, open-source OSINT command-line tool that checks hundreds of social networks and websites (400+ in recent builds) to see where a given username exists, it relies on public profile URLs rather than logins or API keys.
