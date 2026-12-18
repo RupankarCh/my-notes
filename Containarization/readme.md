@@ -20,6 +20,9 @@ The software that actually runs containers on a computer or server.
 3. Limits resources (Example: only 1GB RAM, only 1 CPU core)
 4. Starts the app process (Keeps it separate from other apps)
 
+**Microservice vs Containers**
+- Microservices are about the design of software
+- Containers are about packaging software for deployment
 
 
 # Vagrant:
