@@ -119,7 +119,13 @@ A GPU, a G**raphics Processing Unit, is hardware that can perform math operation
 **Skill stacking** is the idea that you can stand out by being pretty **good at two or more unique sets of skills**, as an alternative to being really, really good at one set of skills.
 
 
+# Large Language Models are trained on billions of sentences, It understand which words tend to follow which other words. Teams use it research or automate routine tasks. LLMs can also use external search and "google" the question for you to get up-to-date information.
 
+Mechanism:
+- Next-Token Prediction: The mechanism by which a large language model generates text. The model reads all preceding tokens, selects the single most probable next token, and repeats the process until the output is complete. A token is roughly one word.
+- The Transformer: Large language models are built on an architecture called the transformer. The one thing worth knowing about it at this stage is that, unlike older systems that read text word by word from left to right, the transformer reads the whole input at once.
+- Attention: In each word, the transformer works out how strongly every other word in the input relates to it, how it keeps track of who "she" or "your manager" refers to several sentences later.
+- Hallucination: Because the model is predicting probable text rather than looking up facts it may provide wrong info.
 
 
 
