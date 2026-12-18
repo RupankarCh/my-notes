@@ -2297,8 +2297,6 @@ for multiple AWS accounts, including:
 * **Auto-Scaling Group (ASG):** Manages EC2 fleet scaling; the *Maintain Current Level* option keeps a fixed number of instances running 24/7.
 * **Launch Template:** Defines instance configuration parameters (used for predictive/automated scaling).
 * **On-Demand:** Pay-as-you-go compute capacity.
-
-
 * **Hybrid Cloud:**
 * **AWS Local Zones:** Places compute/storage closer to end-users for single-digit millisecond latency.
 * **AWS Outposts:** Brings native AWS infrastructure and services on-premises.
@@ -2321,8 +2319,6 @@ for multiple AWS accounts, including:
 * **Event Channels (SQS / Kinesis):** Transport and buffer events.
 * **Amazon SQS:** Managed message queuing for decoupling microservices and serverless apps.
 * **Amazon Kinesis:** Real-time streaming data processing.
-
-
 * **Event Routers (EventBridge):** Intelligent hubs that filter and route events to specific targets.
 * **Consumers (Lambda / Azure Functions):** Serverless workers executing logic on incoming events.
 * **Simple Workflow Service (SWF):** Coordinates distributed tasks; the **Decider** schedules activity tasks and passes input data to activity workers.
@@ -2334,7 +2330,8 @@ for multiple AWS accounts, including:
 ### 6. Management, Governance & Cost Optimization
 
 * **CloudFormation:** Infrastructure as Code (IaC) service for provisioning resources.
-* **Systems Manager:** Centralized operations hub for managing and automating tasks across AWS and on-premises; **Parameter Store** holds configuration data and secrets.
+* **Systems Manager:** Centralized operations hub for managing, monitoring, and automating operational tasks across AWS, on-premises, and supported multicloud resources.
+* **Parameter Store** holds configuration data and secrets.
 * **AWS Organizations:** Standalone multi-account management service; sets up a **Management (Payer) Account** for consolidated billing.
 * **Control Tower:** Automates setting up and governing a secure, multi-account AWS environment.
 * **Migration Hub:** Centralizes tracking, resource grouping, and management of cloud migrations.
@@ -2394,7 +2391,7 @@ for multiple AWS accounts, including:
 * **Amazon Connect:** Omnichannel cloud contact center / customer support system.
 * **Cognito:** User sign-up, sign-in, and access control (supports social/SAML login) for web/mobile apps.
 * **IoT Core:** Connects billions of IoT devices to the cloud.
-* **IoT Greengrass:** Extends cloud capabilities to local edge devices.
+* **IoT Greengrass:** Extends cloud capabilities to local edge devices, building, deploying, and managing intelligent device software.
 
 ---
 
@@ -2404,8 +2401,6 @@ for multiple AWS accounts, including:
 * **AWS Support:** 24/7 access to Cloud Support Engineers.
 * **Business Support+:** 24/7 engineer access for production workloads.
 * **Enterprise Support:** Includes a designated **Technical Account Manager (TAM)**.
-
-
 * **AWS Managed Services (AMS):** AWS engineers operate and maintain your cloud infrastructure.
 * **Resources & Community:**
 * **Support Center:** Hub for managing support cases and account help.
@@ -2414,6 +2409,7 @@ for multiple AWS accounts, including:
 * **Blogs:** Announcements, insights, and technical walkthroughs.
 * **re:Post:** Community-driven Q&A knowledge service for builders.
 * **Knowledge Center:** Official FAQs addressing common technical issues.
+* **Trust and Safety team:** Responsible for investigating and addressing reports of abuse involving AWS resources
 * **AWS Partner Network (APN) & Partner Central:** Global partner community helping design/migrate workloads, managed via Partner Central.
 
 
