@@ -175,7 +175,6 @@ Once Git is configured, initialize or link a project folder:
 | `git stash pop` | Restore your most recently stashed work. |
 
 ---
-## No—only **25 of the 83 unique commands** in the image are already in your earlier tables, leaving **58 missing**.
 
 ### Little Advanced commands 
 (58)
