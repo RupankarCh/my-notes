@@ -121,6 +121,7 @@ Once Git is configured, initialize or link a project folder:
 | Command | Use Case |
 | --- | --- |
 | `git commit -m "message"` | Save staged changes as a snapshot in Git history with a message. |
+| `git commit --amend` | Fix a typo in the last commit message or fold staged changes into it. |
 
 ### 5️⃣ Branch management
 
@@ -130,12 +131,14 @@ Once Git is configured, initialize or link a project folder:
 | `git checkout branch-name` | Switch to an existing branch. |
 | `git switch branch-name` | Modern command to switch to an existing branch. |
 | `git checkout -b new-branch` | Create and switch to a new branch in one step. |
+| `git branch -d <branch>` | Delete a branch after it has been merged. |
 
 ### 6️⃣ Push & pull (remote repositories)
 
 | Command | Use Case |
 | --- | --- |
 | `git push origin branch-name` | Upload local commits to a remote repository (GitHub, GitLab, Codeberg). |
+| `git push -u origin <branch>` | Push a new branch and link it as upstream so future `git push` calls need no args. |
 | `git pull` | Download and integrate remote changes into your current branch. |
 | `git fetch` | Download remote changes without applying them to your branch. |
 
@@ -151,7 +154,9 @@ Once Git is configured, initialize or link a project folder:
 | Command | Use Case |
 | --- | --- |
 | `git reset filename` | Unstage a file (moves branch back / rewrites local history). |
+| `git restore --staged <file>` | Modern replacement to unstage a file while keeping local edits. |
 | `git checkout -- filename` | Discard uncommitted local changes in a file. |
+| `git restore <file>` | Modern replacement to discard uncommitted edits in a file. |
 | `git reset --soft HEAD~1` | Undo the last commit while keeping your changes. |
 | `git revert` | Create a new commit that undoes an earlier commit. |
 
