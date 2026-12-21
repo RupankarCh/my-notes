@@ -1,26 +1,7 @@
 Terraform: **Open-source IaC tool**.
 
-# IaC: Tools allow you to **manage infrastructure with configuration files rather than through a graphical user interface**.
-
-## Features: 
-- Reusable
-- Consistent(Same Configuration)
-- Collaboration
-- Fast as no repeatable work
-
-<img width="653" height="360" alt="image" src="https://github.com/user-attachments/assets/2cb2c60a-576b-447b-b143-95a2d04fb163" />
-
-## Commands: 
-**terraform init** (initializes a working directory by **downloading necessary provider plugins, setting up the backend for storing state, and downloading any required modules**.)
-
-**terraform validate** (checks the configuration files in a directory to ensure they are syntactically valid and internally consistent**.)
-
-**terraform fmt** (automatically formats your HCL configuration files into a standard, canonical format and style.)
-
-**terraform plan** (compares your configuration code against the current real-world state and creates an execution plan showing the exact changes Terraform will make to your infrastructure.)
-
-**terraform apply** (executes the changes proposed in your plan to create, update, or destroy real-world infrastructure to match your configuration files.)
-
+# IaC: 
+Tools allow you to **manage infrastructure with configuration files rather than through a graphical user interface**. Terraform files uses HCL.
 
 The Revolution of Infrastructure as Code
 - From Console to Code: Replacing manual clicks and physical configurations with automated, version-controlled scripts.
@@ -91,3 +72,45 @@ Iac Best Practices
 - Continuous Testing: Use "Linters" and security scanners to check your Iac code for errors and vulnerabilities before deployment.
 - Remote State Storage: Store the state file in a secure, shared location (like an S3 bucket with locking) to allow team collaboration.
 - Tag Everything: Use code to apply consistent tags to all resources for easier cost tracking and organization.
+
+## Features: 
+- Reusable
+- Consistent(Same Configuration)
+- Collaboration
+- Fast as no repeatable work
+
+<img width="653" height="360" alt="image" src="https://github.com/user-attachments/assets/2cb2c60a-576b-447b-b143-95a2d04fb163" />
+
+## How Terraform Works Under the Hood
+- Configuration (HCL): You define resources (resource "aws_instance" "web"), variables, outputs, and required_providers in .tf files.
+- Providers & Plugins: Each cloud or platform (AWS, Azure, Kubernetes, GitHub) ships as a binary plugin in .terraform/providers/. Providers translate Terraform's schema into authenticated API calls.
+- Dependency Graph (DAG): Terraform parses all .tf files and builds a Directed Acyclic Graph so independent resources provision in parallel while dependent ones wait.
+- State (terraform.tfstate): Maps resource addresses in HCL to real remote IDs (for example, an EC2 instance ID) and caches attributes. State enables drift detection and safe updates—and always contains secrets, so keep it out of Git and use a remote backend with locking (such as S3 + DynamoDB or native S3 lockfiles).
+
+Refresh & Diff Engine: Before mutating anything, Terraform queries current remote state (or reads cached state during targeted/refresh-skipped runs) and computes a create/update/replace/destroy plan.
+
+## Commands: 
+```
+terraform fmt -recursive (fmt normalizes indentation and alignment.)
+
+**terraform init (initializes a working directory by downloading necessary provider plugins, setting up the backend for storing state, and downloading any required modules.)
+
+terraform validate (checks the configuration files in a directory to ensure they are syntactically valid and internally consistent.)
+
+terraform fmt (automatically formats your HCL configuration files into a standard, canonical format and style.)
+
+terraform plan (compares your configuration code against the current real-world state and creates an execution plan showing the exact changes Terraform will make to your infrastructure. add -out=tfplan to the exact diff you reviewed.)
+
+terraform apply (executes the changes proposed in your plan to create, update, or destroy real-world infrastructure to match your configuration files.)
+
+terraform destroy (Removes everything tracked in the current state. Prefer removing blocks from HCL and running plan/apply for surgical changes)
+```
+
+## Files:
+- .terraform.lock.hcl – Locks the Terraform provider versions to ensure consistent installations.
+- main.tf – Defines the main AWS infrastructure resources, such as VPC, subnet, EC2, and security groups.
+- outputs.tf – Displays important values after deployment, such as instance ID and public IP.
+- provider.tf – Configures the AWS provider and the AWS region.
+- variables.tf – Defines input variables so configurations can be customized easily.
+- versions.tf – Specifies the required Terraform version and provider version constraints.
+
