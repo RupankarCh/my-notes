@@ -37,9 +37,12 @@ Object
 Array (Collection of objects)
 Each value pair ended with } creates a separate object.
 
+Terms
+```
 - HTML(HyperText Markup Language): defines the structure of web pages, wrapping content in tags like <h1>, <p>, and <img> 
 - CSS (Cascading Style Sheets): defines the style of HTML elements: colors, fonts, sizes, alignment, and backgrounds. . CSS syntax is different from HTML: instead of tags, you write rules.
 - JavaScript is at the core of modern websites. Without it, sites are static: no animations, no pop-ups, no sounds and notifications, no interactivity.
+```
 
 Browser Website Opening Workflow:
 1. Type and Enter the website
