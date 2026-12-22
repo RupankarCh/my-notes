@@ -37,13 +37,13 @@ Object
 Array (Collection of objects)
 Each value pair ended with } creates a separate object.
 
-HTML(HyperText Markup Language): defines the structure of web pages, wrapping content in tags like <h1>, <p>, and <img> 
-CSS (Cascading Style Sheets): defines the style of HTML elements: colors, fonts, sizes, alignment, and backgrounds. . CSS syntax is different from HTML: instead of tags, you write rules.
-JavaScript is at the core of modern websites. Without it, sites are static: no animations, no pop-ups, no sounds and notifications, no interactivity.
+- HTML(HyperText Markup Language): defines the structure of web pages, wrapping content in tags like <h1>, <p>, and <img> 
+- CSS (Cascading Style Sheets): defines the style of HTML elements: colors, fonts, sizes, alignment, and backgrounds. . CSS syntax is different from HTML: instead of tags, you write rules.
+- JavaScript is at the core of modern websites. Without it, sites are static: no animations, no pop-ups, no sounds and notifications, no interactivity.
 
-Browser Website Opening:
-Type and Enter the website
-DNS resolution and Connection
+Browser Website Opening Workflow:
+1. Type and Enter the website
+2. DNS resolution and Connection
 <img width="1800" height="2007" alt="678ecc92c80aa206339f0f23-1795443461218" src="https://github.com/user-attachments/assets/a1e95f04-b7d1-47ca-88f0-290186140648" />
 
 
