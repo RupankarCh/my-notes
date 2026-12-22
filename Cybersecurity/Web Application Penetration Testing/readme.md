@@ -11,3 +11,33 @@ Theory: IDOR stands for Insecure Direct Object Reference, which is a mouthful fo
 When a developer finds out their site has an IDOR, the tempting fix is to make the number harder to read. It does not work, and it is worth knowing why.
 
 The first attempt is usually to disguise it. Instead of user_id=54, the site sends user_id=NTQ=, which certainly looks like it means something.
+
+# SQL Injection:
+Most web apps store their data (usernames, passwords, account balances) inside a database. To talk to that database, they use a language called SQL (Structured Query Language).
+When you log in, the application usually takes what you typed and drops it straight into a SQL query. A typical login check looks something like this:
+
+SELECT * FROM users WHERE username = 'mcskidy' AND password = 'letmein';
+If the database finds a matching row, you're in. Simple enough.
+
+Our input rewrites it into this:
+
+SELECT * FROM users WHERE username = '' OR 1=1 -- ' AND password = '';
+
+Piece by piece, here's what we've done:
+
+    username = '': the opening ' we typed closes off the username early, leaving it empty.
+    OR 1=1: the important bit. 1=1 is always true (a tautology), and joining it with OR makes the whole condition true regardless of the username or password.
+    -- ' AND password = '': the -- starts a SQL comment, so the database throws away everything after it, the password check included.
+
+Prevention:
+parameterised queries
+
+Authentication Bypass Methods:
+- Default or weak credentials: leftover accounts like admin / admin that nobody ever got around to changing.
+- Logic flaws: browsing straight to a page that forgets to check whether you logged in, or tampering with a value like isAdmin=false on its way to the server.
+- Session and token tricks: guessing, replaying, or forging the cookie or token the app uses to remember who you are.
+- SQL injection: feeding the login form input that rewrites the database query behind it, so the query approves you anyway. This is our focus today.
+
+
+
+
