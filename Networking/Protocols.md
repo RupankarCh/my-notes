@@ -418,6 +418,13 @@ Install SNMP Service on Windows 7
 Control Panel> Programms> Programms and Features> Turn Windows features on or off> SNMP,SNMP Provider>OK
 Run> services.msc> Search SNMP service, Right CLick, Properties, Security Options> Accept SNMP Packet from any Host> Add Community Name>Read Only Name it> Add Read Write Name it Apply>OK
 
+## SNMP Cheetsheet:
+```
+UDP 161 Polling Data request using OID and gather from MIB of agent.
+UDP 162 TRAP/Inform SNMP agent sends a message to SNMP manager due to error 
+MIB (Management Information Base)
+OID(Unique identifier)
+```
 
 # IPv6
 R1------R2------R3
