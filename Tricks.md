@@ -22,3 +22,7 @@ Termux-setup-storage (And provide storage permission)
 cd /storage/emulated/0/Ebook (To go to the Directory)
 python3 -m http.server 8080 (To host the current directory’s files over HTTP )(port 8080 can be changed)
 ```
+
+# Connect TryHackMe through OpenVPN:
+tryhackme.com/access to download the vpn configuration file (Download the connection file)
+sudo openvpn ~/Downloads/<file_name>.OpenVPN (To connect to the vpn)
