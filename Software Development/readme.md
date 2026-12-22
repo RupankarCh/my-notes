@@ -36,3 +36,20 @@ Null
 Object
 Array (Collection of objects)
 Each value pair ended with } creates a separate object.
+
+HTML(HyperText Markup Language): defines the structure of web pages, wrapping content in tags like <h1>, <p>, and <img> 
+CSS (Cascading Style Sheets): defines the style of HTML elements: colors, fonts, sizes, alignment, and backgrounds. . CSS syntax is different from HTML: instead of tags, you write rules.
+JavaScript is at the core of modern websites. Without it, sites are static: no animations, no pop-ups, no sounds and notifications, no interactivity.
+
+Browser Website Opening:
+Type and Enter the website
+DNS resolution and Connection
+<img width="1800" height="2007" alt="678ecc92c80aa206339f0f23-1795443461218" src="https://github.com/user-attachments/assets/a1e95f04-b7d1-47ca-88f0-290186140648" />
+
+
+HTTP Requests:
+GET: Used when you simply open the page in a web browser
+- User-Agent header describes your browser and OS
+POST: Used when you log in, send a form, add a comment, etc.
+DELETE: Used when you want to delete a comment, user, etc.
+
