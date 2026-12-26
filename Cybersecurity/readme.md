@@ -10,4 +10,5 @@ nmap <victim's_IP> (To scan 1000 most commonly used TCP ports)
 -sF (FIN Scan) only the FIN flag
 -sN (Null Scan) zero flag set
 -sX (Xmas Scan) 3 flags FIN, PSH, URG
+--script=ftp-anon.nse (To scan with NSE)
 ```
