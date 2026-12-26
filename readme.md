@@ -35,6 +35,13 @@
 - Vertical Scaling: Upgrading the resources, the process of increasing the capacity of an existing resource, such as a virtual machine (VM) or , by adding more power to it.
 - Horizontal Scaling: the process of adding more machines or instances to your infrastructure to handle increased traffic or workloads.
 
+## AWS
+- A role is an identity with its own permissions, but no password or login of its own. Instead, its trust policy lists exactly who is allowed to "become" it, a user, another role, or an AWS service. That's the key difference from a user, a role always has to be handed to you by something that trusts you.
+- Switch Role (the console version of sts:AssumeRole) temporarily swaps your active permissions for a role's, without logging out. Everything you do next happens as the role instead, until you switch back or the session expires.
+- AWS Lambda runs a small piece of code on demand, without you managing a server. The console's Test form lets you run that code directly, feeding it whatever input you want and watching what it returns.
+
+
+
 ```
 SNMP
 Win7 Control Panel>On WMI SNMP provider under SNMP, run(services.msc)>add community strings public,private
