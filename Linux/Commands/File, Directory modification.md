@@ -524,3 +524,18 @@ Escape Sequences
 | `cat abc.txt tiger.txt 2> error.log` | Sends errors to file                                          | `2>` = **error output**    |
 
 
+
+# sudo
+| Command | What It Does | Easy Way to Remember |
+| --- | --- | --- |
+| `sudo <command>` | Runs a single command with root privileges | Superuser do |
+| `sudo -l` | Lists the commands your user is allowed to run with sudo | list privileges |
+| `sudo -R /dir <command>` | Changes the root directory (chroot) before running the command | Root directory change |
+| `sudo -u <user> <command>` | Runs a command as a specific user instead of root | user target |
+| `sudo -i` | Starts an interactive login shell as root (loads root's environment) | interactive root login |
+| `sudo -s` | Starts a root shell while keeping your current environment variables | shell as root |
+| `sudo !!` | Re-runs the previous command with sudo in front of it | Repeat last as root |
+| `sudo -k` | Invalidates your cached credentials so the next sudo asks for a password | kill cached session |
+| `sudo -v` | Refreshes your sudo timestamp without running any command | validate / extend timer |
+| `sudo -b <command>` | Runs the privileged command in the background | background execution |
+| `sudo -e <file>` | Safely edits a protected file using your default editor (sudoedit) | edit safely |
