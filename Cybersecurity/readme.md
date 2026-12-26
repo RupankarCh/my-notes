@@ -12,3 +12,6 @@ nmap <victim's_IP> (To scan 1000 most commonly used TCP ports)
 -sX (Xmas Scan) 3 flags FIN, PSH, URG
 --script=ftp-anon.nse (To scan with NSE)
 ```
+
+# Netcat
+nc <victim's_IP> 3000 (Banner Grabbing)
