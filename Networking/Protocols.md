@@ -74,6 +74,10 @@ Connect with Router:
 #ssh -l <user_name> <IP>
 ```
 
+- hydra -l username -P passwords.txt ssh://server_ip (SSH Brute Force Syntax)
+- SSH authentication events are stored in the /var/log/auth.log file on linux
+- grep "Accepted password" /var/log/auth.log.1 to check for ssh connection
+
 # Telnet
 Port 23 – Telnet is a **terminal emulation program that enables you to access IOS through the network and configure the device remotely**. The device that is being configured needs to have a Telnet server installed and an IP address configured.
 Telnet was used before SSH and offers the same functionality, One of the biggest disadvantages of this protocol is that it **sends all data as clear text**, which includes the passwords! This is the reason why this type of access is usually not used anymore. Instead, SSH is usually used.
