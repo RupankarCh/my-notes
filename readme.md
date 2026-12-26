@@ -4,6 +4,9 @@
 - Hadoop: Open source technology they allow **multiple servers that work in a cluster to analyze the data together**.
 - Backup: A snapshot of the data you restore when something breaks
 
+## Security:
+- **Privilege Escalation act of moving from a lower-permission account to a higher-permission one** by abusing a flaw or a leftover misconfiguration.
+
 ## Networking
 - Forward Proxy: Protects the client while making the request, it hides who is making the request.
 - Reverse Proxy: A reverse proxy is a server that sits in front of your backend servers and receives requests from users on their behalf. It Protects the server it hides where the request is going.
