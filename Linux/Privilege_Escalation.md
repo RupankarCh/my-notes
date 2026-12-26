@@ -15,6 +15,10 @@ sudo -l
 find . -exec /bin/bash \; -quit (You can get the command using gtfobins.org)
 ```
 
+# Using sudo
+1.9.14 through 1.9.17 is vulnerable sudo versions
+sudo -l (To list the commands your current account is allowed to run through sudo)
+
 
 # Using SUID
 On Victim's Machine
