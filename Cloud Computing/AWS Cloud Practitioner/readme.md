@@ -48,6 +48,9 @@ Operational Excellence Design Principles:
 **Shared Responsibility Model:**
 It splits cloud security and compliance into two parts: AWS handles security of the cloud, while you handle security in the cloud. Your exact duties depend on which AWS services you use and how much infrastructure you manage yourself.
 <img width="1746" height="813" alt="Screenshot 2026-03-20 212330" src="https://github.com/user-attachments/assets/9e2f0c6e-1e57-4d12-a79e-a27b066327f9" />
+<img width="1691" height="888" alt="Screenshot 2026-11-23 113927" src="https://github.com/user-attachments/assets/f3e4e12a-f2e7-49c1-937b-04576444603b" />
+<img width="1070" height="560" alt="Screenshot 2026-11-23 115723" src="https://github.com/user-attachments/assets/497b242f-8b6b-47de-bf9d-22863951c240" />
+
 
 # Cloud Adoption and Migration
 **Cloud Adoption Resources**
@@ -404,6 +407,8 @@ AWS Batch is a fully managed service that plans, schedules, and executes large-s
 
 # AWS Elastic Beanstalk: 
 A fully managed service that simplifies the deployment and scaling of web applications and services. so that developers can focus on coding rather than managing infra.
+<img width="1182" height="513" alt="Screenshot 2026-11-27 094335" src="https://github.com/user-attachments/assets/6b5cf868-eb6c-4fba-aab3-604119d213f3" />
+
 
 ## AWS Auto Scaling / EC2 Auto Scaling: 
 A Compute / Management service that scales resources (and Auto Scaling Groups and Launch Templates are features inside Amazon EC2).
@@ -423,6 +428,8 @@ A Compute / Management service that scales resources (and Auto Scaling Groups an
 
 ## AWS Outposts:
 AWS Outposts is a fully managed service that extends AWS infrastructure, services, and APIs to on-premises locations, providing a consistent hybrid cloud experience
+<img width="1239" height="589" alt="Screenshot 2026-11-27 145516" src="https://github.com/user-attachments/assets/cd3216b4-0f45-4f3a-81d8-06090e19e192" />
+
 
 ## AWS Wavelength: 
 Amazon Wavelength is a cloud computing service designed to bring AWS infrastructure closer to mobile users by deploying compute and storage resources at the edge of 5G networks
@@ -754,6 +761,11 @@ Snow family > Create new job, Name it, Choose Job type > Next, Select the Snow d
 # Containerization and Orchastration
 ## ECS (Elastic Container Service)
 An AWS-managed container orchestration service that lets you deploy, run, scale, and manage containerized applications without managing your own container control plane. Developers can define and run multi-container applications using Docker Compose, making it easy to transition existing workflows to AWS.
+<img width="1170" height="528" alt="Screenshot 2026-11-27 094717" src="https://github.com/user-attachments/assets/1e9ed632-838e-4f04-b92c-927d5fc4fa7b" />
+<img width="905" height="369" alt="Screenshot 2026-11-27 125021" src="https://github.com/user-attachments/assets/2be653cd-f790-4634-8e55-71dd4eb5ce46" />
+<img width="1207" height="487" alt="Screenshot 2026-11-22 114853" src="https://github.com/user-attachments/assets/376308b6-533b-43e9-a297-45d239683743" />
+<img width="1184" height="567" alt="Screenshot 2026-11-22 115816" src="https://github.com/user-attachments/assets/3d411d46-6bcf-4b75-80ff-856d95fee82c" />
+
 
 ## Fargate
 **Launch Docker containers** on AWS, without managing the underlying infrastructure. Serverless offering, AWS just runs containers for you based on the CPU, RAM you need.
@@ -766,6 +778,8 @@ features: image lifecycle management, image vulnerability scanning, Cross Region
 
 ## EKS (Elastic Kubernetes Service)
 Allows you to **launch managed Kubernetes clusters on AWS**, Kubernetes is an **open-source system for management, deployment, and scaling of containerized apps** (Docker), EKS supports hybrid and multi-cloud deployments.
+
+<img width="1115" height="558" alt="Screenshot 2026-11-22 122451" src="https://github.com/user-attachments/assets/ad0db813-5488-4512-9e7c-26a9132b9b81" />
 
 # Serverless
 - Serverless is a new paradigm in which the developers don't have to manage servers anymore, They just deploy code/functions
@@ -883,6 +897,11 @@ A static public IPv4 address in AWS that you can associate with an EC2 instance 
 
 ## AWS Site-to-Site VPN (Managed)
 a fully managed service that creates a secure, encrypted IPsec connection between your on-premises network (such as a data center or branch office) and your Amazon VPCs or AWS Transit Gateway over the public internet using IPsec tunnels. Put Virtual Private Gateway on the route table of a private subnet it will become VPN only subnet.
+<img width="1857" height="969" alt="Screenshot 2026-11-29 115052" src="https://github.com/user-attachments/assets/9a5965fe-7318-40ec-a698-833ad7a8222d" />
+<img width="913" height="416" alt="Screenshot 2026-11-29 115135" src="https://github.com/user-attachments/assets/cc96ad1c-66e5-4ae6-8510-58f2317aa748" />
+
+<img width="1852" height="960" alt="Screenshot 2026-11-26 232809" src="https://github.com/user-attachments/assets/ae70e799-a303-48e2-95b7-13c6bc63608d" />
+
 
 ## AWS Direct Connect:
 Establishes a dedicated, private physical network connection between your on-premises data center, office, or colocation environment and AWS—completely bypassing the public internet.
@@ -898,9 +917,15 @@ A scalable **cloud DNS (Domain Name System)** Routes user DNS traffic across mul
 
 ## AWS Global Accelerator: 
 A networking service that improves the availability and performance of applications for global users by directing user traffic over the low-latency AWS private global network to healthy multi-region endpoints using static anycast IP addresses, instead of the public internet.
+<img width="1580" height="900" alt="Screenshot 2026-11-29 114611" src="https://github.com/user-attachments/assets/f9dae519-f1d4-4429-97f0-37bdb9fcf9b5" />
+
+<img width="787" height="432" alt="Screenshot 2026-11-26 234657" src="https://github.com/user-attachments/assets/a0aa0ca4-3cbf-4948-b256-1d7cc590f812" />
+
 
 ## AWS Transit Gateway:
 A **central network hub (cloud router)** fully managed, regional Layer 3 virtual router that connects multiple VPCs, AWS accounts, on-premises networks, and VPNs across multiple AWS Regions via inter-region peering to centralize multi-region routing, together in one place instead of wiring up dozens of separate point-to-point connections, in a clean hub-and-spoke topology.
+<img width="873" height="499" alt="Screenshot 2026-11-26 234021" src="https://github.com/user-attachments/assets/e800a56a-e0cc-4629-80d5-a73596725aba" />
+
 
 - S3 Cross-Region Replication: Automatically copies new or updated S3 objects across different AWS Regions for low-latency regional access, compliance, or disaster recovery.
 - AWS CloudTrail: Records account API activity and management events across all AWS Regions into a central audit log for multi-region visibility and governance.
@@ -1829,6 +1854,8 @@ Summary chart for **AWS IAM**:
 
 # AWS CloudFormation
 **Definition:** AWS CloudFormation is an Infrastructure as Code (IaC) service that creates and manages AWS resources using using JSON or YAML templates.
+<img width="1196" height="575" alt="Screenshot 2026-11-26 222445" src="https://github.com/user-attachments/assets/93e129fb-e003-4570-be23-3f1d1bd3686d" />
+
 
 **Security Benefits:**
 - Defines infrastructure consistently.
@@ -1977,6 +2004,7 @@ Acts as a virtual firewall for individual EC2 instance it control how traffic is
 * Supports both **stateless** and **stateful** rule groups (including Suricata-compatible IPS rules).
 * Performs **domain/FQDN/SNI filtering** and **TLS inspection** (decrypting and re-encrypting HTTPS traffic for deeper inspection).
 * Useful for filtering east-west traffic between VPCs/subnets and north-south egress/ingress traffic.
+<img width="1196" height="557" alt="Screenshot 2026-11-25 110139" src="https://github.com/user-attachments/assets/1f7f7e1b-9495-498a-9316-3c348a3930c1" />
 
 
 ## AWS WAF (Web Application Firewall)
@@ -1984,6 +2012,8 @@ Acts as a virtual firewall for individual EC2 instance it control how traffic is
 * **Scope & Layer:** Protects **Layer 7 (HTTP/HTTPS)** web traffic on resources such as **Application Load Balancers (ALBs)**, **Amazon CloudFront**, **API Gateway**, and **AWS AppSync**.
 * **What It Inspects:** Deep packet/request inspection to mitigate **SQL injection (SQLi)**, **cross-site scripting (XSS)**, request smuggling/forgeries, bots, and volumetric/HTTP flood patterns (often paired with **AWS Shield** for DDoS protection).
 * **Matching Conditions:** IPv4/IPv6 addresses, originating countries (geo-match), headers/cookies/query strings/body, string or regex patterns, request size constraints, and managed rule groups (including SQLi and XSS rules).
+<img width="1846" height="831" alt="Screenshot 2026-11-25 105603" src="https://github.com/user-attachments/assets/235c40db-ed44-48a1-b8c9-99559088a062" />
+
 
 ## AWS Firewall Manager
 
@@ -2098,12 +2128,16 @@ An official AWS resource that provides insights, best practices, and technical g
 
 ## Amazon CloudFront (CDN):
 A global **Content Delivery Network** that caches static and dynamic web content (images, videos, APIs, scripts) at edge locations worldwide so users get fast, low-latency delivery closer to them.
+<img width="1167" height="566" alt="Screenshot 2026-11-29 114236" src="https://github.com/user-attachments/assets/aacba73c-e6f3-41dc-9ff7-7c6a6ea15c17" />
+
 
 ## Amazon Cognito: 
 An **identity and user-management service** that handles sign-up, sign-in, access control, and social/enterprise login (like Google or SAML) for web and mobile apps.
 
 ## AWS Direct Connect:
 A **dedicated, private physical network connection** from an on-premises data center to AWS that bypasses the public internet for more consistent bandwidth and lower latency.
+<img width="1840" height="898" alt="Screenshot 2026-11-26 233105" src="https://github.com/user-attachments/assets/03285d44-e2b4-4831-bb9a-8b933aca99c2" />
+
 
 ## Amazon Kinesis:
 A **real-time streaming data service** used to collect, buffer, and process high-throughput data streams (like logs, clickstreams, or IoT telemetry) as they arrive, analyze real-time, streaming data to gain timely insights and react quickly to new information.
@@ -2116,6 +2150,8 @@ A **real-time streaming data service** used to collect, buffer, and process high
 
 ## AWS Resource Access Manager (AWS RAM): 
 A free AWS service that lets you securely share your AWS resources across multiple AWS accounts, within an AWS Organization or Organizational Units (OUs), or with specific IAM roles and users.
+<img width="1170" height="516" alt="Screenshot 2026-11-29 104612" src="https://github.com/user-attachments/assets/0350fcc1-6519-41a0-83cf-61d4829d205e" />
+
 
 # Automation:
 ## Amazon Lightsail: 
