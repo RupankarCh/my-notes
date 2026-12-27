@@ -29,6 +29,8 @@
 - API Gateway: A service that acts as a single entry point between clients and backend APIs, handling routing, authentication, rate limiting, etc.
 - API endpoint: A specific URL/address where a client can access a particular API resource or operation.
 - A DMZ (demilitarized zone): A subnetwork that acts as a secure buffer between a private internal network and untrusted external networks like the internet.
+<img width="874" height="648" alt="634636396-ca8d53d4-467a-44a6-a170-b32353a43c80" src="https://github.com/user-attachments/assets/7f074668-c351-4585-951c-7502b9fa0b4d" />
+
 
 ## Virtualization
 - Container: runs your application continuously on an infrastructure you manage.
