@@ -39,5 +39,7 @@ Authentication Bypass Methods:
 - SQL injection: feeding the login form input that rewrites the database query behind it, so the query approves you anyway. This is our focus today.
 
 
+# Race Condition:
+A race condition (or race hazard) happens when a system's behavior or output depends on the timing or order of uncontrollable events
 
-
+<img width="513" height="300" alt="Screenshot 2026-12-12 225617" src="https://github.com/user-attachments/assets/d08b3cbc-c811-485a-b8a1-dc25a5410748" />
