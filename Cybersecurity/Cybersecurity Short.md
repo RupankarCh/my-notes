@@ -44,5 +44,8 @@ binwalk <captured_image.jpg> (To searches through a file looking for the signatu
 unzip <captured_image.jpg> (To recover the zipped file, people sometimes hide a .zip archive inside a .jpg file)
 
 
-# Log Inspection:
+## Log Inspection:
+
+# Types of Malware (Malicious Software):
+<img width="1183" height="477" alt="Screenshot 2026-12-24 145901" src="https://github.com/user-attachments/assets/79655280-7651-496c-b674-6580580fb95d" />
 
