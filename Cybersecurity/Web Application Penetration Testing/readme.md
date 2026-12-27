@@ -1,3 +1,7 @@
+<img width="1800" height="2007" alt="678ecc92c80aa206339f0f23-1795443461218" src="https://github.com/user-attachments/assets/fb065c2c-ecff-4444-8b7b-b3d864972efb" />
+
+
+
 **Robots.txt**:
 Most websites have a file called  robots.txt sitting at the root of the site. It is a polite note to search engines like Google, listing the pages the site owner would rather not have appear in search results.
 
