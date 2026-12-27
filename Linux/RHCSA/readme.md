@@ -49,8 +49,8 @@ Save and close the file (in vim, press Esc, type :wq, and press Enter).
 Step 3: Verify and Clean the Cache
 Once the file is saved, clear the package manager cache and verify that the new repositories are correctly detected and enabled:
 ```
-#sudo dnf clean all (cleans out the cached data that your system downloaded from those sources)
-#sudo dnf repolist (Status Checker: It looks through all the configuration files inside /etc/yum.repos.d/ and prints out a clean summary of every repository your system is currently allowed to use.)
+#dnf clean all (cleans out the cached data that your system downloaded from those sources)
+#dnf repolist -v (Verify active repositories and package counts. List the enabled repos to confirm your local repo appears and shows available packages)
 ```
 **Note:**
 
