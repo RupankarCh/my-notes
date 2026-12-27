@@ -1051,6 +1051,8 @@ Open source framework to Analyze prepare and integrate data for analytics. a ser
 - Data lake analytics
 - Business intelligence reporting
 - Machine learning data preparation
+<img width="1151" height="611" alt="Screenshot 2026-12-02 091120" src="https://github.com/user-attachments/assets/c3393580-8082-4273-8e43-9fcea4bd5424" />
+
 
 ## Amazon EMR (Elastic MapReduce):
 Managed big-data clusters running **Apache Hadoop, Spark, Hive, HBase, Presto, and Flink** on EC2 (supports Spot Instances & auto-scaling) for large-scale data processing and ML. Open source framework to Analyze prepare and integrate data for analytics.
@@ -1061,6 +1063,8 @@ Use Cases:
 - Ad targeting and Clickstream Analytics
 - Genomics data analysis
 - predictive analytics
+<img width="1158" height="571" alt="Screenshot 2026-12-02 092648" src="https://github.com/user-attachments/assets/fb2b7f24-d809-48c6-8e74-5cf549e8fee9" />
+
 
 ## AWS Glue:
 Serverless **ETL** (Extract, Transform, Load) service discover prepare integrate all your data from any data source in scale, manage your data in centralized data catalog.
@@ -1210,12 +1214,16 @@ Features:
 
 ## Amazon Simple Notification Service(Amazon SNS): 
 enables high-throughput, push-based messaging across distributed systems, microservices, and event-driven applications. SNS facilitates two types of notifications: A2A (Application-to-Application) for system communications and A2P for direct customer messaging.
+<img width="1817" height="810" alt="Screenshot 2026-12-06 092814" src="https://github.com/user-attachments/assets/3249f3e3-1644-4d17-b4ae-58f4e9463d1c" />
 
 ## Amazon Simple Email Service: 
 Amazon Simple Email Service (Amazon SES) is a cloud-based email platform designed for high-volume email sending and receiving.
+<img width="1209" height="550" alt="Screenshot 2026-12-06 102125" src="https://github.com/user-attachments/assets/e1fb17d2-fabe-4e8d-be62-b295edc9c969" />
 
 ## Amazon Simple Queue Service (Amazon SQS): 
 provides fully managed message queuing for microservices, distributed systems, and serverless applications.
+<img width="1138" height="544" alt="Screenshot 2026-12-06 093317" src="https://github.com/user-attachments/assets/a83b6828-d8b0-4087-b4f6-0531cee61ae1" />
+
 
 # Load Balancer:
 servers that forward internet traffic to multiple servers downstream.
@@ -1989,6 +1997,8 @@ Fully managed backup service that centralizes and automates data protection acro
 
 ## AWS Elastic Disaster Recovery (DRS):
 A scalable, cost-effective disaster recovery service that minimizes downtime and data loss for on-premises and cloud-based applications.
+<img width="833" height="418" alt="Screenshot 2026-12-02 001610" src="https://github.com/user-attachments/assets/35bf2277-4379-49e5-bc9e-5e72632d7b6e" />
+
 
 ## Amazon Connect: 
 Amazon Connect is a cloud-based contact center solution that enables businesses to deploy a scalable, omnichannel customer support system in minutes. It allows organizations to onboard agents quickly and efficiently, ensuring immediate customer assistance.
@@ -1999,6 +2009,8 @@ Amazon Connect is a cloud-based contact center solution that enables businesses 
 - Advanced analytics and insights
 - High-quality audio and video
 - Global telephony coverage
+<img width="1165" height="500" alt="Screenshot 2026-12-06 100445" src="https://github.com/user-attachments/assets/b8cdca5b-3ea2-4aa2-a8e6-e77abc92a609" />
+
 
 # Customer engagement services:
 AWS Activate for Startups: support program designed to help early-stage startups build, launch, and scale on the cloud.
@@ -2148,6 +2160,8 @@ A fully managed, petabyte-scale cloud data warehouse service in AWS designed for
 
 ## Amazon Lex (Chatbots)
 A fully managed Al service with cutting-edge natural language models for designing, constructing, testing, and releasing conversational interfaces in applications and mobile apps.
+<img width="1203" height="501" alt="Screenshot 2026-12-02 090315" src="https://github.com/user-attachments/assets/84385c89-0910-4c7d-8dd7-9638b9f9b006" />
+
 
 ## Amazon Kendra:
 Intelligent search for websites and applications powered by ML.
@@ -2155,6 +2169,8 @@ Intelligent search for websites and applications powered by ML.
 Deploy a fine-tuned and cohesive search experience across multiple structured and unstructured content sources.
 Use natural language processing (NLP) to attain decidedly accurate answers without any ML experience
 Provide ML-powered instant answers, FAQs, and document ranking using a fully managed service
+<img width="1201" height="503" alt="Screenshot 2026-12-02 090634" src="https://github.com/user-attachments/assets/6e6d5af7-22fb-4e8d-8dee-c9f213e8cbea" />
+
 
 # Developer Tool Services:
 AWS AppConfig: A feature of AWS Systems Manager that enables dynamic application configuration without requiring full code deployments.
@@ -2176,6 +2192,8 @@ A managed source control service that makes it easier to securely host highly sc
 
 ## AWS CodeDeploy: 
 A fully-managed deployment service that automates software deployments to various compute services, such as EC2.
+<img width="1144" height="503" alt="Screenshot 2026-12-06 104150" src="https://github.com/user-attachments/assets/aaf2b76e-95ee-421f-b86e-4ccaff1ecd41" />
+
 
 ## AWS CodePipeline: 
 A fully managed continuous delivery service that automates release pipelines for fast and reliable application and infrastructure updates.
@@ -2186,15 +2204,23 @@ Enables rapid developing, building, and deploying applications with a unified us
 ## AWS x-Ray: 
 Offers a complete view of requests as they travel through the application and filters visual data across payloads, functions, traces, services, APIs, and more.
 
+<img width="897" height="429" alt="Screenshot 2026-12-06 104924" src="https://github.com/user-attachments/assets/49d225d8-3be3-45d3-90f2-bf38a2d24247" />
+
 # Frontend Web and Mobile Services:
-## AWS Amplify: 
+## AWS Amplyfy:
 A comprehensive development platform designed to streamline the creation, deployment, and hosting of full-stack applications for frontend web and mobile developers.
+<img width="1195" height="535" alt="Screenshot 2026-12-06 115308" src="https://github.com/user-attachments/assets/aa7ef47b-56a3-437c-8b66-f563367e59f0" />
+
 
 ## AWS AppSync: 
 AWS AppSync is a managed service that simplifies application development by providing serverless GraphQL and pub/sub APIs.
+<img width="1200" height="588" alt="Screenshot 2026-12-06 120245" src="https://github.com/user-attachments/assets/71f86257-6f07-4dda-864b-05862376673a" />
+
 
 ## AWS IoT Core: 
 AWS IoT Core enables seamless connectivity for billions of IoT devices, allowing them to transmit trillions of messages to AWS services without the need for infrastructure management.
+<img width="1123" height="524" alt="Screenshot 2026-12-06 120947" src="https://github.com/user-attachments/assets/dd443a6b-74bd-4f41-9215-85c3465a5b54" />
+
 
 ## AWS IoT Greengrass: 
 A powerful open-source edge runtime and cloud service designed for building, deploying, and managing intelligent device software.
@@ -2227,6 +2253,8 @@ for multiple AWS accounts, including:
 - Creating groups of accounts
 - Automating account creation using console and application programming interfaces (APIs)
 - Applying and managing policies for account groups.
+
+<img width="1666" height="875" alt="Screenshot 2026-12-06 214821" src="https://github.com/user-attachments/assets/6214cec3-eba5-4a66-b2f8-75866381c3ec" />
 
 ---
 
@@ -2343,6 +2371,9 @@ for multiple AWS accounts, including:
 
 
 * **Cloud Economics:** Reduces upfront capital expenditure (**Less CapEx**) and lowers Total Cost of Ownership (**Lesser TCO**); **Expenditure Awareness** tracks entity lifecycle costs.
+
+<img width="1100" height="550" alt="Screenshot 2026-12-06 210618" src="https://github.com/user-attachments/assets/b9d7e0b1-e428-47d9-8f84-27e809ab1e56" />
+<img width="1098" height="431" alt="Screenshot 2026-12-06 210636" src="https://github.com/user-attachments/assets/2ee6b3a8-f96f-4ac5-af52-4705ceba425c" />
 
 ---
 
