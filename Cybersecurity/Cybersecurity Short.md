@@ -25,7 +25,7 @@ Post-Exploitation (Pivoting & Persistence): Moving across compromised networks a
 Typosquatting: a technique where attackers register domain names that look almost identical to legitimate ones to trick people into trusting them.
 
 # Forensics
-**Files:**
+## **Files:**
 A file type can be identified by It's Signature/Magic Bytes and Readable Marker
 - Magic Bytes/File Signature: forensics tools reads very first few bytes of the file, a hidden signature called the magic bytes (sometimes called a "file signature").
 - Readable Marker: If an attacker damages the signature then we can identify the file using the readable marker.
@@ -43,4 +43,6 @@ strings <captured_image.jpg> (scans through a file's raw bytes and prints out an
 binwalk <captured_image.jpg> (To searches through a file looking for the signatures of other files buried inside it)
 unzip <captured_image.jpg> (To recover the zipped file, people sometimes hide a .zip archive inside a .jpg file)
 
+
+# Log Inspection:
 
