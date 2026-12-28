@@ -1,4 +1,4 @@
-# [RHCSA] (https://github.com/RupankarCh/my-notes/tree/main/Linux/RHCSA)
+# [RHCSA](https://github.com/RupankarCh/my-notes/tree/main/Linux/RHCSA)
 
 
 # Terms
