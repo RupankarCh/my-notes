@@ -6,6 +6,7 @@
 - Hadoop: Open source technology they allow **multiple servers that work in a cluster to analyze the data together**.
 - Backup: A snapshot of the data you restore when something breaks
 - **Privilege Escalation act of moving from a lower-permission account to a higher-permission one** by abusing a flaw or a leftover misconfiguration.
+- CGNAT allows an ISP to let many customers share a limited number of public IPv4 addresses by performing NAT inside the ISP's network.Hundreds or thousands of customers can potentially share the same public IPv4 address, differentiated by TCP/UDP port numbers.
 - Forward Proxy: Protects the client while making the request, it hides who is making the request.
 - Reverse Proxy: A reverse proxy is a server that sits in front of your backend servers and receives requests from users on their behalf. It Protects the server it hides where the request is going.
 - CDN: Network of Distributed servers, that delivers content to the user from the location closest to them.
@@ -30,12 +31,18 @@
 - FLSM (**Fixed Length Subnet Mask**): Subnetting method where **all subnets use the same subnet mask and have equal size**.
 - VLSM (**Variable Length Subnet Mask**): Subnetting method where **subnets use different subnet masks to create subnets of varying sizes**.
 - Automatic Private IP Addressing (APIPA): A networking feature that **automatically assigns an IP address (range 169.254.0.1 - 169.254.255.254) to a device when it cannot connect to a DHCP server.** It acts as a failover to enable **local network communication** when automatic address assignment fails. Useful for temporary or emergency connectivity.
+- - Upstream/Uplink: **Data traveling from you → toward the internet/server**. Example: uploading a photo, sending a message, or making a video call.
+- Downstream/Downlink: **Data traveling from the internet/server → to you**. Example: downloading a movie or receiving a webpage.
+- WAN = the network your router connects to
+- LAN = the network your router provides to your devices
 - Container: runs your application continuously on an infrastructure you manage.
 - Vertical Scaling: Upgrading the resources, the process of increasing the capacity of an existing resource, such as a virtual machine (VM) or , by adding more power to it.
 - Horizontal Scaling: the process of adding more machines or instances to your infrastructure to handle increased traffic or workloads.
 - A role is an identity with its own permissions, but no password or login of its own. Instead, its trust policy lists exactly who is allowed to "become" it, a user, another role, or an AWS service. That's the key difference from a user, a role always has to be handed to you by something that trusts you.
 - Switch Role (the console version of sts:AssumeRole) temporarily swaps your active permissions for a role's, without logging out. Everything you do next happens as the role instead, until you switch back or the session expires.
 - AWS Lambda runs a small piece of code on demand, without you managing a server. The console's Test form lets you run that code directly, feeding it whatever input you want and watching what it returns.
+- **Beacon** is a stealthy background **program** on a compromised device that checks in with an attacker's control server on a schedule, runs any waiting commands, sends back the results, and goes quiet again.
+- **Port knocking** is a **firewall technique** where a specific sequence of connection attempts to closed ports triggers a firewall rule that temporarily opens a new port. The firewall daemon watches silently for the pattern. When it sees the right ports hit in the right order, it opens the gated port for your IP address only.
 
 # OSI Layer:
 <img width="874" height="648" alt="634636396-ca8d53d4-467a-44a6-a170-b32353a43c80" src="https://github.com/user-attachments/assets/7f074668-c351-4585-951c-7502b9fa0b4d" />
