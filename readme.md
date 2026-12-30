@@ -62,6 +62,14 @@
 - AWS Lambda runs a small piece of code on demand, without you managing a server. The console's Test form lets you run that code directly, feeding it whatever input you want and watching what it returns.
 - **Beacon** is a stealthy background **program** on a compromised device that checks in with an attacker's control server on a schedule, runs any waiting commands, sends back the results, and goes quiet again.
 - **Port knocking** is a **firewall technique** where a specific sequence of connection attempts to closed ports triggers a firewall rule that temporarily opens a new port. The firewall daemon watches silently for the pattern. When it sees the right ports hit in the right order, it opens the gated port for your IP address only.
+- Kernel: The core program of an operating system that acts as the bridge between software applications and physical hardware, managing resources and enforcing access control.
+- Shell: Command line interpreter that interprets the command line input and instructs the operating system to perform any necessary tasks and commands.
+- Distribution: Collection of software making up a Linux-based OS.
+- Boot loader: Program that boots the operating system. e.g., GRUB, ISOLINUX.
+- Service: Program that runs as a background process.
+- Filesystem: Method for storing and organizing files.
+- X Window System: provides standard toolkit and protocol to build GUI on nearly all Linux systems.
+- Desktop Environment: Graphical user interface on top of the operating system. e.g., GNOME, KDE, Xfce and Fluxbox
 
 # OSI Layer:
 <img width="874" height="648" alt="634636396-ca8d53d4-467a-44a6-a170-b32353a43c80" src="https://github.com/user-attachments/assets/7f074668-c351-4585-951c-7502b9fa0b4d" />
