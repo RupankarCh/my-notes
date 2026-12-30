@@ -69,7 +69,8 @@
 - Service: Program that runs as a background process.
 - Filesystem: Method for storing and organizing files.
 - X Window System: provides standard toolkit and protocol to build GUI on nearly all Linux systems.
-- Desktop Environment: Graphical user interface on top of the operating system. e.g., GNOME, KDE, Xfce and Fluxbox
+- Desktop Environment: Graphical user interface on top of the operating system. e.g., GNOME, KDE, Xfce and Fluxbox.
+- Boot Process: Procedure for initializing the system.
 
 # OSI Layer:
 <img width="874" height="648" alt="634636396-ca8d53d4-467a-44a6-a170-b32353a43c80" src="https://github.com/user-attachments/assets/7f074668-c351-4585-951c-7502b9fa0b4d" />
