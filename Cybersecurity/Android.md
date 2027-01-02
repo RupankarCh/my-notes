@@ -57,4 +57,8 @@ msfconsole
 >sessions -i <ID> (to connect to the session)
 ```
 
+- To Establish **Persistent Connection** choose an application which runs at every boot in background.
+- To bypass google play protect use ZipSigner (Android Application) but if the new signature is added to google's database the application will still show google play protect notification.
+- 
+
 
